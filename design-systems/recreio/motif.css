@@ -1,0 +1,63 @@
+/* Recreio: signature motif. Playground pieces in plastic colours, each with a
+   5 px navy outline and a hard navy shadow underneath: a sun with rays, clouds,
+   stars and a four-band arch; a coloured cap on every card; a sun-yellow
+   awning as the divider. Shapes are SVG, around the text, never under it. Hooks: the hero and band motifs are .ds-motif--hero and .ds-motif--band. */
+
+[data-mw-ds="recreio"] .ds-motif.ds-motif--hero {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='300' viewBox='0 0 440 300' %3E%3Cpath d='M404.0 120.0L424.0 120.0' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M388.0 169.4L404.1 181.1' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M346.0 199.9L352.1 218.9' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M294.0 199.9L287.9 218.9' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M252.0 169.4L235.9 181.1' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M236.0 120.0L216.0 120.0' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M252.0 70.6L235.9 58.9' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M294.0 40.1L287.9 21.1' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M346.0 40.1L352.1 21.1' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M388.0 70.6L404.1 58.9' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='320' cy='127' r='70' fill='%23233D7B'/%3E%3Ccircle cx='320' cy='120' r='70' fill='%23FFC93C' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M70 210a32.199999999999996 32.199999999999996 0 0 1 57.49999999999999 -20.7a41.4 41.4 0 0 1 75.89999999999999 6.8999999999999995a29.9 29.9 0 0 1 20.7 55.199999999999996H63.1a25.299999999999997 25.299999999999997 0 0 1 6.8999999999999995 -41.4z' transform='translate(0 7)' fill='%23233D7B'/%3E%3Cpath d='M70 210a32.199999999999996 32.199999999999996 0 0 1 57.49999999999999 -20.7a41.4 41.4 0 0 1 75.89999999999999 6.8999999999999995a29.9 29.9 0 0 1 20.7 55.199999999999996H63.1a25.299999999999997 25.299999999999997 0 0 1 6.8999999999999995 -41.4z' fill='%23FFFFFF' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpolygon points='400.0,240.0 406.2,253.5 420.9,255.2 410.0,265.3 412.9,279.8 400.0,272.6 387.1,279.8 390.0,265.3 379.1,255.2 393.8,253.5' transform='translate(0 6)' fill='%23233D7B' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpolygon points='400.0,240.0 406.2,253.5 420.9,255.2 410.0,265.3 412.9,279.8 400.0,272.6 387.1,279.8 390.0,265.3 379.1,255.2 393.8,253.5' fill='%232EC4B6' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right max(0px, calc(50% - 720px)) top 0 / 400px auto,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='290' viewBox='0 0 560 290' %3E%3Cpath d='M10 286A270 270 0 0 1 550 286H516A236 236 0 0 0 44 286Z' fill='%23D22B3B' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M44 286A236 236 0 0 1 516 286H482A202 202 0 0 0 78 286Z' fill='%23FFC93C' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M78 286A202 202 0 0 1 482 286H448A168 168 0 0 0 112 286Z' fill='%236EC1FF' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M112 286A168 168 0 0 1 448 286H414A134 134 0 0 0 146 286Z' fill='%237BCB5A' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right max(-40px, calc(50% - 700px)) bottom 0 / 600px auto,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='300' viewBox='0 0 120 300' %3E%3Cpolygon points='60.0,24.0 67.3,39.9 84.7,42.0 71.9,53.9 75.3,71.0 60.0,62.5 44.7,71.0 48.1,53.9 35.3,42.0 52.7,39.9' transform='translate(0 6)' fill='%23233D7B' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpolygon points='60.0,24.0 67.3,39.9 84.7,42.0 71.9,53.9 75.3,71.0 60.0,62.5 44.7,71.0 48.1,53.9 35.3,42.0 52.7,39.9' fill='%23FFC93C' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='54' cy='200' r='22' fill='%23233D7B' transform='translate(0 6)'/%3E%3Ccircle cx='54' cy='200' r='22' fill='%232EC4B6' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat left max(4px, calc(50% - 716px)) bottom 22% / 104px auto;
+}
+[data-mw-ds="recreio"] .ds-motif {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' viewBox='0 0 220 120' %3E%3Cpolygon points='60.0,26.0 69.6,46.8 92.3,49.5 75.5,65.0 80.0,87.5 60.0,76.3 40.0,87.5 44.5,65.0 27.7,49.5 50.4,46.8' transform='translate(0 6)' fill='%23233D7B' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpolygon points='60.0,26.0 69.6,46.8 92.3,49.5 75.5,65.0 80.0,87.5 60.0,76.3 40.0,87.5 44.5,65.0 27.7,49.5 50.4,46.8' fill='%23FFC93C' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='160' cy='64' r='30' fill='%23233D7B' transform='translate(0 6)'/%3E%3Ccircle cx='160' cy='64' r='30' fill='%23D22B3B' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right max(12px, calc(50% - 620px)) top 32px / 200px auto;
+}
+[data-mw-ds="recreio"] .ds-motif.ds-motif--band {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='300' viewBox='0 0 460 300' %3E%3Cpath d='M412.0 150.0L432.0 150.0' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M394.4 204.1L410.6 215.8' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M348.4 237.5L354.6 256.5' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M291.6 237.5L285.4 256.5' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M245.6 204.1L229.4 215.8' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M228.0 150.0L208.0 150.0' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M245.6 95.9L229.4 84.2' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M291.6 62.5L285.4 43.5' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M348.4 62.5L354.6 43.5' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M394.4 95.9L410.6 84.2' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='320' cy='157' r='78' fill='%23233D7B'/%3E%3Ccircle cx='320' cy='150' r='78' fill='%23FFC93C' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M40 250a28.0 28.0 0 0 1 50.0 -18.0a36.0 36.0 0 0 1 66.0 6.0a26.0 26.0 0 0 1 18.0 48.0H34.0a22.0 22.0 0 0 1 6.0 -36.0z' transform='translate(0 7)' fill='%23233D7B'/%3E%3Cpath d='M40 250a28.0 28.0 0 0 1 50.0 -18.0a36.0 36.0 0 0 1 66.0 6.0a26.0 26.0 0 0 1 18.0 48.0H34.0a22.0 22.0 0 0 1 6.0 -36.0z' fill='%23FFFFFF' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpolygon points='120.0,44.0 127.3,59.9 144.7,62.0 131.9,73.9 135.3,91.0 120.0,82.5 104.7,91.0 108.1,73.9 95.3,62.0 112.7,59.9' transform='translate(0 6)' fill='%23233D7B' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpolygon points='120.0,44.0 127.3,59.9 144.7,62.0 131.9,73.9 135.3,91.0 120.0,82.5 104.7,91.0 108.1,73.9 95.3,62.0 112.7,59.9' fill='%236EC1FF' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right max(8px, calc(50% - 660px)) center / 420px auto;
+}
+@media (max-width: 959px) {
+  [data-mw-ds="recreio"] .ds-motif.ds-motif--hero {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='290' viewBox='0 0 560 290' %3E%3Cpath d='M10 286A270 270 0 0 1 550 286H516A236 236 0 0 0 44 286Z' fill='%23D22B3B' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M44 286A236 236 0 0 1 516 286H482A202 202 0 0 0 78 286Z' fill='%23FFC93C' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M78 286A202 202 0 0 1 482 286H448A168 168 0 0 0 112 286Z' fill='%236EC1FF' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M112 286A168 168 0 0 1 448 286H414A134 134 0 0 0 146 286Z' fill='%237BCB5A' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right -60px bottom 0 / 380px auto;
+  }
+  [data-mw-ds="recreio"] .ds-motif { background: none; }
+  [data-mw-ds="recreio"] .ds-motif.ds-motif--band {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='300' viewBox='0 0 460 300' %3E%3Cpath d='M412.0 150.0L432.0 150.0' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M394.4 204.1L410.6 215.8' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M348.4 237.5L354.6 256.5' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M291.6 237.5L285.4 256.5' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M245.6 204.1L229.4 215.8' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M228.0 150.0L208.0 150.0' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M245.6 95.9L229.4 84.2' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M291.6 62.5L285.4 43.5' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M348.4 62.5L354.6 43.5' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M394.4 95.9L410.6 84.2' stroke='%23233D7B' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='320' cy='157' r='78' fill='%23233D7B'/%3E%3Ccircle cx='320' cy='150' r='78' fill='%23FFC93C' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M40 250a28.0 28.0 0 0 1 50.0 -18.0a36.0 36.0 0 0 1 66.0 6.0a26.0 26.0 0 0 1 18.0 48.0H34.0a22.0 22.0 0 0 1 6.0 -36.0z' transform='translate(0 7)' fill='%23233D7B'/%3E%3Cpath d='M40 250a28.0 28.0 0 0 1 50.0 -18.0a36.0 36.0 0 0 1 66.0 6.0a26.0 26.0 0 0 1 18.0 48.0H34.0a22.0 22.0 0 0 1 6.0 -36.0z' fill='%23FFFFFF' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpolygon points='120.0,44.0 127.3,59.9 144.7,62.0 131.9,73.9 135.3,91.0 120.0,82.5 104.7,91.0 108.1,73.9 95.3,62.0 112.7,59.9' transform='translate(0 6)' fill='%23233D7B' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpolygon points='120.0,44.0 127.3,59.9 144.7,62.0 131.9,73.9 135.3,91.0 120.0,82.5 104.7,91.0 108.1,73.9 95.3,62.0 112.7,59.9' fill='%236EC1FF' stroke='%23233D7B' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right -120px bottom -40px / 260px auto;
+  }
+}
+
+/* Cards: a coloured cap across the top, red, blue, yellow and pool in turn,
+   closed by a navy line like the seam of a plastic part. */
+[data-mw-ds="recreio"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16px;
+  z-index: -1;
+  border-radius: calc(var(--ds-radius-md) - 3px) calc(var(--ds-radius-md) - 3px) 0 0;
+  background: var(--ds-accent);
+  box-shadow: 0 3px 0 #233D7B;
+  pointer-events: none;
+}
+[data-mw-ds="recreio"] .ds-card:nth-child(4n + 2)::before { background: var(--ds-data-2); }
+[data-mw-ds="recreio"] .ds-card:nth-child(4n + 3)::before { background: #FFC93C; }
+[data-mw-ds="recreio"] .ds-card:nth-child(4n)::before { background: #2EC4B6; }
+
+/* The divider: a sun-yellow awning with a navy edge. */
+[data-mw-ds="recreio"] .ds-rule {
+  height: 22px;
+  border: 0;
+  border-top: 3px solid #233D7B;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22' viewBox='0 0 40 22' %3E%3Cpath d='M2 2A18 18 0 0 0 38 2' fill='%23FFC93C' stroke='%23233D7B' stroke-width='3'/%3E%3C/svg%3E") repeat-x left top / 40px 22px;
+}
+
+/* The emphasised word: a sun-yellow piece behind the letters, with a navy
+   outline and a hard navy shadow below (three gradient bands, so it keeps to
+   the letters and not to the font's tall line box). */
+[data-mw-ds="recreio"] .ds-em {
+  padding-inline: .16em;
+  margin-inline: .02em;
+  background:
+    linear-gradient(#FFC93C, #FFC93C) no-repeat 50% 50% / calc(100% - .08em) .62em,
+    linear-gradient(#233D7B, #233D7B) no-repeat 50% 50.6% / 100% .7em,
+    linear-gradient(#233D7B, #233D7B) no-repeat 50% 56% / 100% .74em;
+}

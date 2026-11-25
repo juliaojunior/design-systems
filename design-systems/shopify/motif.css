@@ -1,0 +1,33 @@
+/* Shopify: signature motif. Behind the hero image, a 20 px frame lit like a
+   film still, from a dark teal corner into pure black, standing in for the
+   full-bleed merchant photography; on the pricing track (light mode), the
+   frame turns to a pistachio band and every card gets the stack of tiny
+   shadows that makes the brand's paper halo. Light and shadow only. */
+
+[data-mw-ds="shopify"] .ds-visual__backdrop {
+  inset: -7% -2% -9% 4%;
+  border-radius: 20px;
+  -webkit-mask-image: none;
+  mask-image: none;
+  background-image: radial-gradient(120% 95% at 74% 10%, #2b3f46 0%, #13201f 36%, #050707 70%, #000000 100%);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06);
+}
+[data-mw-ds="shopify"][data-mw-mode="light"] .ds-visual__backdrop,
+[data-mw-ds="shopify"] [data-mw-mode="light"] .ds-visual__backdrop {
+  background-image: radial-gradient(120% 95% at 74% 10%, #e3fcea 0%, #d4f9e0 46%, #fbfbf5 100%);
+  box-shadow: none;
+}
+
+/* Pricing track: the layered tiny shadows (8, 4 and 2 px at 10 %). */
+[data-mw-ds="shopify"][data-mw-mode="light"] .ds-card::after,
+[data-mw-ds="shopify"] [data-mw-mode="light"] .ds-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 8px 8px rgb(0 0 0 / .1), 0 4px 4px rgb(0 0 0 / .1), 0 2px 2px rgb(0 0 0 / .1);
+  pointer-events: none;
+}

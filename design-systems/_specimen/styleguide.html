@@ -1,0 +1,1414 @@
+<!doctype html>
+<!-- Guia de estilo dos design systems do Masterpiece Web Studio, aberto por "Ver ao vivo" na biblioteca do laboratório (../../lab/design-systems.html), que é uma demonstração vinculada à página de anúncio em ../../index.html. O conteúdo é do squad (lib/design-systems/_specimen/styleguide.html, versão 1.6.0); tools/design_systems.py trocou só os caminhos das três folhas de primitivas pelas cópias do site. Não edite. Esta página faz parte de site/, entregue inteiro. Fora de site/, na mesma entrega: spec/spec.md, qa/gate-report.md, qa/gate.json (cada critério com a sua evidência), qa/primitives-inventory.json (cada primitiva, as demos que a usam e o relatório do verificador de cada demo) e media/source/sources.json (procedência das imagens geradas no runtime codex). -->
+<html lang="pt-BR" data-mw-ds="papel-e-tinta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Guia de estilo · Masterpiece</title>
+<script>
+  // The UI style guide of one design system: styleguide.html?ds=<id>[&mode=light|dark].
+  // Tokens before the first paint; the system's data (guide.js, written by tools/build.ts)
+  // comes in a classic script, so the page also opens from disk.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var id = (q.get('ds') || 'papel-e-tinta').replace(/[^a-z0-9-]/g, '');
+    document.documentElement.setAttribute('data-mw-ds', id);
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.id = 'ds-tokens';
+    link.href = '../' + id + '/tokens.css';
+    document.head.appendChild(link);
+    var data = document.createElement('script');
+    data.id = 'ds-guide';
+    data.src = '../' + id + '/guide.js';
+    data.async = false;
+    document.head.appendChild(data);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../assets/js/mw/surface.css">
+<link rel="stylesheet" href="../../assets/js/mw/relief.css">
+<link rel="stylesheet" href="../../assets/js/mw/cell-grid.css">
+<link rel="stylesheet" href="../ds-base.css">
+<link rel="stylesheet" href="../ds-components.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+  body { margin: 0; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4, p, figure, blockquote, ol, ul, dl, dd { margin: 0; }
+  ol[role="list"], ul[role="list"] { padding: 0; list-style: none; }
+  svg { display: block; }
+  code { font-family: var(--ds-mono-family, ui-monospace, monospace); font-size: .875em; }
+  [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .muted { color: var(--ds-text-muted); }
+
+  /* ---- Bar ---- */
+  /* The bar scrolls with the page; only the index stays, in its own column (nothing passes under it). */
+  .sg-bar { position: relative; z-index: var(--ds-layer-sticky); background: linear-gradient(var(--ds-nav-bg) 0 0), var(--ds-background); }
+  .sg-bar__row { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; }
+  .brand svg { width: 16px; height: 16px; fill: var(--ds-accent); }
+  .brand__name { font-family: var(--ds-title-family); font-weight: var(--ds-title-weight); font-size: 1.25rem; letter-spacing: var(--ds-title-tracking); line-height: 1; }
+  .brand__dot { color: var(--ds-accent-text); }
+  .brand__section { margin-left: 4px; padding-left: 12px; border-left: 1px solid var(--ds-line-strong); color: var(--ds-text-muted); font-size: var(--ds-body-sm-size); }
+  .sg-bar__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .sg-bar .ds-segmented span { padding: 0 14px; }
+  @media (max-width: 599px) { .brand__section { display: none; } .sg-bar__actions .ds-btn--ghost { display: none; } }
+
+  /* ---- Cover: the thumbnail of the library ---- */
+  .sg-cover { overflow-x: clip; padding-block: clamp(40px, 5vw, 64px) clamp(56px, 7vw, 88px); }
+  .sg-cover__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 6vw, 56px); align-items: center; }
+  @media (min-width: 1100px) {
+    .sg-cover { display: grid; align-items: center; min-height: calc(100svh - var(--sg-bar-h, 80px)); padding-block: 32px 40px; }
+    .sg-cover__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 80px); }
+  }
+  /* The hero motifs are drawn for a two-column hero; below 1100 px the cover runs in one column, so the motif stays out. */
+  @media (max-width: 1099px) { .sg-cover > .ds-motif--hero { display: none; } }
+  .sg-cover__title { margin-top: 22px; font-size: min(var(--ds-display-size), 5.25rem); overflow-wrap: break-word; }
+  /* Over the system's hero motif: the lead and the facts take the text colour, the ink every motif keeps readable. */
+  .sg-cover__lead { margin-top: 22px; max-width: 32em; color: var(--ds-text); }
+  .sg-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin-top: 30px; padding-top: 22px; border-top: var(--ds-border-width) solid var(--ds-line); }
+  .sg-facts dt { color: var(--ds-text); font-size: var(--ds-label-size); font-family: var(--ds-label-family); font-weight: var(--ds-label-weight); letter-spacing: var(--ds-label-tracking); text-transform: var(--ds-label-case); }
+  .sg-facts dd { margin-top: 2px; font-size: var(--ds-body-sm-size); }
+  .sg-cover .ds-btn-group { margin-top: 30px; }
+
+  .board { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 699px) { .board { grid-template-columns: minmax(0, 1fr); } }
+  .board .ds-card { padding: clamp(18px, 1.7vw, 24px); display: grid; align-content: start; gap: 14px; }
+  .board__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .board__aa { font-family: var(--ds-display-family); font-weight: var(--ds-display-weight); font-style: var(--ds-display-style); letter-spacing: var(--ds-display-tracking); font-size: clamp(4.5rem, 3rem + 4vw, 7rem); line-height: .9; }
+  .board__fonts { display: grid; gap: 2px; font-size: var(--ds-body-sm-size); }
+  .board__swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .board__swatches span { aspect-ratio: 1; border-radius: clamp(0px, var(--ds-radius-sm), 12px); box-shadow: inset 0 0 0 1px rgb(var(--ds-text-rgb) / .14); }
+  .board__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .board .ds-check, .board .ds-switch { font-size: var(--ds-body-sm-size); }
+  .board .ds-chip { padding: 0 14px; }
+
+  /* ---- Layout with the index ---- */
+  .sg-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 56px; }
+  @media (min-width: 1100px) { .sg-layout { grid-template-columns: 200px minmax(0, 1fr); } }
+  .sg-toc { margin-inline: calc(-1 * var(--ds-space-gutter)); padding: 8px var(--ds-space-gutter); border-bottom: var(--ds-border-width) solid var(--ds-line); }
+  .sg-toc ol { display: flex; gap: 4px 14px; overflow-x: auto; scrollbar-width: none; }
+  .sg-toc ol::-webkit-scrollbar { display: none; }
+  .sg-toc a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--ds-text-muted); font-size: var(--ds-body-sm-size); text-decoration: none; white-space: nowrap; }
+  .sg-toc a:hover, .sg-toc a[aria-current="true"] { color: var(--ds-text); }
+  .sg-toc a[aria-current="true"] { text-decoration: underline; text-decoration-color: var(--ds-accent-text); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  @media (min-width: 1100px) {
+    .sg-toc { position: sticky; top: 24px; align-self: start; margin: 0; padding: 0; background: none; border: 0; }
+    .sg-toc ol { display: grid; gap: 0; padding: 0; }
+    .sg-toc a { justify-content: flex-start; }
+  }
+
+  /* ---- Sections ---- */
+  .sg-sec { padding-block: clamp(56px, 7vw, 96px); border-top: var(--ds-border-width) solid var(--ds-line); }
+  .sg-sec:first-child { border-top: 0; }
+  .sg-sec__head { display: grid; gap: 14px; max-width: 46rem; margin-bottom: clamp(32px, 4vw, 48px); }
+  .sg-sec__head .ds-headline { font-size: min(var(--ds-headline-size), 3rem); }
+  .sg-sub { margin-top: clamp(44px, 5vw, 64px); }
+  .sg-sub:first-of-type { margin-top: 0; }
+  .sg-sub__head { display: grid; gap: 8px; margin-bottom: 24px; max-width: 48rem; }
+  .sg-laws { font-size: var(--ds-body-sm-size); color: var(--ds-text-muted); }
+  .sg-laws a { color: var(--ds-accent-text); text-underline-offset: .2em; }
+  .eyebrow { color: var(--ds-accent-text); }
+  .sg-note { margin-top: 18px; color: var(--ds-text-muted); font-size: var(--ds-body-sm-size); max-width: 46rem; }
+
+  /* Principles */
+  .sg-keywords { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sg-two { display: grid; gap: 28px 48px; }
+  @media (min-width: 800px) { .sg-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sg-dd { display: grid; gap: 12px; }
+  .sg-dd li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .sg-dd svg { width: 20px; height: 20px; margin-top: .2em; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .sg-dd--do svg { stroke: var(--ds-success-text); }
+  .sg-dd--dont svg { stroke: var(--ds-danger-text); }
+  .sg-quote { padding-left: 18px; border-left: 3px solid var(--ds-accent-text); }
+
+  /* Colours */
+  .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 28px 20px; }
+  .sg-swatch { display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .sg-swatch__chip { height: 92px; margin-bottom: 8px; border-radius: var(--ds-radius-sm); box-shadow: inset 0 0 0 1px rgb(var(--ds-text-rgb) / .16); }
+  .sg-swatch__chip--alpha { background-image: linear-gradient(45deg, rgb(var(--ds-text-rgb) / .1) 25%, transparent 25% 75%, rgb(var(--ds-text-rgb) / .1) 75%), linear-gradient(45deg, rgb(var(--ds-text-rgb) / .1) 25%, transparent 25% 75%, rgb(var(--ds-text-rgb) / .1) 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; position: relative; overflow: hidden; }
+  .sg-swatch__chip--alpha i { position: absolute; inset: 0; }
+  .sg-swatch__name { font-weight: var(--ds-label-weight); font-family: var(--ds-label-family); }
+  .sg-swatch code { color: var(--ds-text-muted); overflow-wrap: anywhere; }
+  .sg-swatch__desc { color: var(--ds-text-muted); font-size: var(--ds-body-sm-size); line-height: 1.45; }
+  .sg-swatch .ds-tag { justify-self: start; }
+  .sg-group-title { margin: 40px 0 18px; }
+  .sg-group-title:first-child { margin-top: 0; }
+  .sg-matrix td, .sg-matrix th { white-space: nowrap; }
+  .sg-ratio { display: inline-flex; align-items: center; gap: 8px; }
+  .sg-ratio i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgb(var(--ds-text-rgb) / .2); }
+  .sg-ratio i::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--_ink); }
+
+  /* Type */
+  .sg-type { display: grid; border-top: var(--ds-border-width) solid var(--ds-line); }
+  .sg-type__row { display: grid; gap: 14px 40px; padding-block: 28px; border-bottom: var(--ds-border-width) solid var(--ds-line); }
+  @media (min-width: 900px) { .sg-type__row { grid-template-columns: 220px minmax(0, 1fr); align-items: baseline; } }
+  .sg-type__meta { display: grid; gap: 4px; font-size: var(--ds-body-sm-size); color: var(--ds-text-muted); }
+  .sg-type__meta b { color: var(--ds-text); font-family: var(--ds-label-family); font-weight: var(--ds-label-weight); }
+  .sg-type__sample { min-width: 0; overflow-wrap: break-word; }
+  .sg-fonts { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .sg-font__aa { font-size: 4rem; line-height: 1; }
+  .sg-font__name { margin-top: 10px; font-weight: var(--ds-label-weight); font-family: var(--ds-label-family); }
+  .sg-measure { max-width: 34em; }
+
+  /* Space */
+  .sg-scale { display: grid; gap: 10px; }
+  .sg-scale li { display: grid; grid-template-columns: 64px 64px minmax(0, 1fr); align-items: center; gap: 12px; font-size: var(--ds-body-sm-size); }
+  .sg-scale i { display: block; height: 14px; border-radius: 3px; background: var(--ds-accent); }
+  .sg-grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ds-space-gap); height: 140px; }
+  .sg-grid span { border-radius: 4px; background: rgb(var(--ds-accent-rgb) / .12); box-shadow: inset 0 0 0 1px rgb(var(--ds-accent-rgb) / .4); display: grid; place-items: end center; padding-bottom: 8px; font-size: var(--ds-label-size); color: var(--ds-text); }
+  @media (max-width: 599px) { .sg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sg-grid span:nth-child(n + 5) { display: none; } }
+  .sg-kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+  .sg-kv div { display: grid; gap: 2px; padding-top: 12px; border-top: var(--ds-border-width) solid var(--ds-line); }
+  .sg-kv dt { font-family: var(--ds-label-family); font-weight: var(--ds-label-weight); }
+  .sg-kv dd { color: var(--ds-text-muted); font-size: var(--ds-body-sm-size); overflow-wrap: anywhere; }
+  .sg-proximity { display: grid; gap: 24px; max-width: 420px; }
+
+  /* Shape and depth */
+  .sg-shapes { display: flex; flex-wrap: wrap; gap: 28px; }
+  .sg-shape { display: grid; gap: 10px; justify-items: start; font-size: var(--ds-body-sm-size); }
+  .sg-shape i { width: 112px; height: 80px; border: 2px solid var(--ds-line-strong); background: rgb(var(--ds-accent-rgb) / .1); }
+  .sg-elev { display: grid; gap: 28px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .sg-elev__tile { display: grid; align-content: end; min-height: 132px; padding: 18px; border-radius: var(--ds-radius-md); background: linear-gradient(var(--ds-surface) 0 0), var(--ds-background); }
+
+  /* Motion */
+  .sg-curves { display: grid; gap: 28px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .sg-curve svg { width: 100%; max-width: 220px; height: auto; overflow: visible; }
+  .sg-curve__axis { stroke: var(--ds-line-strong); stroke-width: 1; fill: none; }
+  .sg-curve__path { stroke: var(--ds-accent-text); stroke-width: 3; fill: none; stroke-linecap: round; }
+  .sg-curve__handle { stroke: var(--ds-text-muted); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+  .sg-track { position: relative; height: 44px; margin-top: 16px; border-bottom: var(--ds-border-width) solid var(--ds-line); }
+  .sg-track i { position: absolute; left: 0; bottom: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--ds-accent); }
+  .sg-durations { display: grid; gap: 12px; margin-top: 28px; }
+  .sg-durations li { display: grid; grid-template-columns: 120px 72px minmax(0, 1fr); gap: 12px; align-items: center; font-size: var(--ds-body-sm-size); }
+  .sg-durations i { display: block; height: 10px; border-radius: 3px; background: var(--ds-accent-text); }
+  .sg-stagger { display: flex; gap: 10px; margin-top: 18px; }
+  .sg-stagger i { width: 36px; height: 36px; border-radius: var(--ds-radius-sm); background: rgb(var(--ds-accent-rgb) / .85); }
+
+  /* Icons */
+  .sg-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 24px 12px; }
+  .sg-icons li { display: grid; justify-items: center; gap: 10px; font-size: var(--ds-label-size); color: var(--ds-text-muted); text-align: center; }
+  .sg-icons svg { width: 28px; height: 28px; fill: none; stroke: var(--ds-text); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .sg-icon-sizes { display: flex; align-items: end; gap: 22px; margin-top: 24px; }
+  .sg-icon-sizes div { display: grid; justify-items: center; gap: 8px; font-size: var(--ds-label-size); color: var(--ds-text-muted); }
+  .sg-icon-sizes svg { fill: none; stroke: var(--ds-text); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Component demos: no boxes around them, rows and hairlines only */
+  .sg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; }
+  .sg-row + .sg-row { margin-top: 18px; }
+  .sg-states { display: grid; border-top: var(--ds-border-width) solid var(--ds-line); }
+  .sg-states > div { display: grid; gap: 12px 24px; padding-block: 16px; border-bottom: var(--ds-border-width) solid var(--ds-line); align-items: center; }
+  @media (min-width: 900px) { .sg-states > div { grid-template-columns: 140px repeat(4, max-content); } }
+  .sg-states dt { color: var(--ds-text-muted); font-size: var(--ds-body-sm-size); }
+  .sg-states dd { display: flex; }
+  .sg-fields { display: grid; gap: 28px 32px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .sg-cols { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .sg-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sg-cols--3 { gap: 28px; }
+  @media (min-width: 1000px) { .sg-cols--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sg-stack { display: grid; gap: 14px; align-content: start; }
+  .sg-label { margin-bottom: 12px; color: var(--ds-text); font-size: var(--ds-body-sm-size); font-weight: var(--ds-label-weight); font-family: var(--ds-label-family); }
+  .sg-alerts { display: grid; gap: 14px; }
+  @media (min-width: 900px) { .sg-alerts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sg-skel { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px 14px; align-items: center; max-width: 360px; }
+  .sg-skel .ds-skeleton:not(.ds-skeleton--circle) { grid-column: 2; }
+  .sg-skel .ds-skeleton--circle { grid-row: span 2; }
+  .sg-overlay-demo { position: relative; display: grid; gap: 20px; justify-items: start; }
+  .sg-overlay-demo .ds-tooltip.is-open { position: relative; bottom: auto; left: auto; translate: 0 0; margin-bottom: 4px; display: block; }
+  .sg-overlay-demo .ds-tooltip.is-open::after { left: 32px; }
+  .sg-dialog-preview { position: static; display: block; margin: 0; }
+  .sg-menu-anchor { position: relative; display: inline-block; }
+  .sg-menu-anchor .ds-menu[hidden] { display: none; }
+  .sg-menu-anchor .ds-menu.is-float { position: absolute; top: calc(100% + 8px); left: 0; z-index: var(--ds-layer-dropdown); }
+  .sg-cards { display: grid; gap: var(--ds-space-gap); }
+  @media (min-width: 900px) { .sg-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sg-cards .ds-card { display: grid; gap: 14px; align-content: start; }
+  .sg-cards .ds-link { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }
+  .plan__price { display: flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; }
+  .plan__value { font-family: var(--ds-display-family); font-weight: var(--ds-display-weight); letter-spacing: var(--ds-display-tracking); font-size: 2.75rem; line-height: 1; }
+  .plan--featured { outline: 2px solid var(--ds-accent); }
+  .plan ul { display: grid; gap: 8px; font-size: var(--ds-body-sm-size); }
+  .plan li { display: flex; gap: 10px; }
+  .plan li svg { flex: none; width: 18px; height: 18px; margin-top: .2em; fill: none; stroke: var(--ds-accent-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .feature__icon { width: 30px; height: 30px; fill: none; stroke: var(--ds-accent-text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .sg-pattern { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+  .sg-pattern .ds-btn { white-space: normal; text-wrap: balance; }
+  /* One column by default, never wider than the screen. */
+  .sg-two, .sg-cols, .sg-cards, .sg-alerts { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1000px) { .sg-pattern { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); } }
+  .sg-pattern form { display: grid; gap: 20px; }
+  .sg-order dl { display: grid; gap: 10px; font-size: var(--ds-body-sm-size); }
+  .sg-order dl div { display: flex; justify-content: space-between; gap: 12px; }
+  .sg-order dl div:last-child { padding-top: 10px; border-top: var(--ds-border-width) solid var(--ds-line); font-weight: var(--ds-label-weight); }
+
+  /* Laws */
+  .sg-lawgrid { display: grid; gap: 28px 32px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .sg-law { display: grid; gap: 8px; align-content: start; padding-top: 16px; border-top: 2px solid var(--ds-line-strong); scroll-margin-top: 110px; }
+  .sg-law:target { border-top-color: var(--ds-accent-text); }
+  .sg-law__n { font-family: var(--ds-mono-family, ui-monospace, monospace); font-size: var(--ds-label-size); color: var(--ds-text-muted); }
+  .sg-law__en { color: var(--ds-text-muted); font-size: var(--ds-body-sm-size); }
+  .sg-law__here { font-size: var(--ds-body-sm-size); }
+  .sg-law__here b { font-family: var(--ds-label-family); font-weight: var(--ds-label-weight); }
+
+  /* Tokens */
+  .sg-tokens__tools { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-bottom: 24px; }
+  .sg-tokens__tools .ds-field { flex: 1 1 260px; max-width: 420px; }
+  .sg-tokens .ds-table td:first-child { white-space: nowrap; }
+  .sg-tokens .ds-table td:nth-child(2) { min-width: 220px; overflow-wrap: anywhere; color: var(--ds-text-muted); }
+  .sg-tokens .ds-table button { all: unset; display: inline-flex; align-items: center; min-height: 44px; cursor: copy; color: var(--ds-text); }
+  .sg-tokens .ds-table button:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+  .sg-tokens__chip { display: inline-block; width: 18px; height: 18px; margin-right: 10px; vertical-align: -4px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(var(--ds-text-rgb) / .2); }
+  .sg-tokens__group td { padding-top: 26px; border-bottom-color: var(--ds-line-strong); font-family: var(--ds-label-family); font-weight: var(--ds-label-weight); }
+  .sg-tokens__group:hover { background: none !important; }
+
+  .footer { padding-block: clamp(48px, 6vw, 72px) 40px; border-top: var(--ds-border-width) solid var(--ds-line); color: var(--ds-text-muted); font-size: var(--ds-body-sm-size); }
+
+  @media (prefers-reduced-motion: reduce) { .sg-track i, .sg-stagger i { transition: none !important; } }
+</style>
+</head>
+<body class="ds-page">
+<header class="ds-nav sg-bar">
+  <div class="ds-container sg-bar__row">
+    <a class="brand" href="#topo" aria-label="Masterpiece Web Studio, guia de estilo, início">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><g transform="rotate(-12 8 8)"><rect x="1.25" y="1.25" width="5.5" height="5.5" rx="1"/><rect x="9.25" y="1.25" width="5.5" height="5.5" rx="1"/><rect x="1.25" y="9.25" width="5.5" height="5.5" rx="1"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1"/></g></svg>
+      <span class="brand__name">masterpiece<span class="brand__dot">.</span></span>
+      <span class="brand__section">Guia de estilo</span>
+    </a>
+    <div class="sg-bar__actions">
+      <div class="ds-segmented" role="radiogroup" aria-label="Modo de cor" data-sg-modes hidden>
+        <label><input type="radio" name="sg-mode" value="light"><span>Claro</span></label>
+        <label><input type="radio" name="sg-mode" value="dark"><span>Escuro</span></label>
+      </div>
+      <a class="ds-btn ds-btn--ghost" href="index.html" data-sg-page>Página de exemplo</a>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="sg-cover ds-hero" aria-labelledby="sg-title">
+    <div class="ds-motif ds-motif--hero" aria-hidden="true"></div>
+    <div class="ds-container sg-cover__grid">
+      <div>
+        <p class="ds-badge" data-sg-kicker>Guia de estilo</p>
+        <h1 class="ds-display sg-cover__title" id="sg-title" data-sg-title>Guia de <em class="ds-em">estilo</em></h1>
+        <p class="ds-lead sg-cover__lead" data-sg-pitch>Tokens, componentes e padrões do sistema, prontos para montar páginas.</p>
+        <dl class="sg-facts">
+          <div><dt>Modo</dt><dd data-sg-fact="mode">Claro</dd></div>
+          <div><dt>Material</dt><dd data-sg-fact="material">Plano</dd></div>
+          <div><dt>Movimento</dt><dd data-sg-fact="motion">Calmo</dd></div>
+          <div><dt>Destaque</dt><dd data-sg-fact="emphasis">Itálico</dd></div>
+          <div><dt>Fontes</dt><dd data-sg-fact="fonts">OFL</dd></div>
+          <div><dt>Tokens</dt><dd data-sg-fact="tokens">Todos</dd></div>
+        </dl>
+        <div class="ds-btn-group">
+          <a class="ds-btn" href="#componentes">Ver os componentes <span class="ds-btn__arrow" aria-hidden="true">→</span></a>
+          <a class="ds-btn ds-btn--secondary" href="#tokens">Todos os tokens</a>
+        </div>
+      </div>
+
+      <div class="board" aria-label="Amostra do sistema: tipografia, cores, formulário e controles">
+        <div class="ds-card">
+          <div class="board__head"><span class="ds-label ds-muted">Tipografia</span><span class="ds-tag" data-sg-board-count>6 papéis</span></div>
+          <p class="board__aa">Aa</p>
+          <div class="board__fonts" data-sg-board-fonts></div>
+        </div>
+        <div class="ds-card">
+          <div class="board__head"><span class="ds-label ds-muted">Cores</span><span class="ds-tag" data-sg-board-colors>31 cores</span></div>
+          <div class="board__swatches" aria-hidden="true">
+            <span style="background: var(--ds-background)"></span><span style="background: linear-gradient(var(--ds-surface) 0 0), var(--ds-background)"></span><span style="background: var(--ds-text)"></span><span style="background: var(--ds-text-muted)"></span><span style="background: var(--ds-accent)"></span>
+            <span style="background: var(--ds-data-1)"></span><span style="background: var(--ds-data-2)"></span><span style="background: var(--ds-data-3)"></span><span style="background: var(--ds-data-4)"></span><span style="background: var(--ds-data-5)"></span>
+          </div>
+          <div class="board__row"><span class="ds-tag ds-tag--success">Pago</span><span class="ds-tag ds-tag--warning">Pendente</span><span class="ds-tag ds-tag--info">Novo</span></div>
+        </div>
+        <form class="ds-card" onsubmit="return false" aria-label="Exemplo de formulário">
+          <div class="ds-field">
+            <label class="ds-field__label" for="board-email">E-mail</label>
+            <input class="ds-input" id="board-email" type="email" value="voce@masterpiece.com" autocomplete="off">
+          </div>
+          <label class="ds-switch"><input type="checkbox" role="switch" checked> Avisos por WhatsApp</label>
+          <label class="ds-check"><input type="checkbox" checked> Aceito os termos de uso</label>
+          <button class="ds-btn ds-btn--block" type="submit">Criar minha conta</button>
+        </form>
+        <div class="ds-card">
+          <div class="ds-segmented" role="radiogroup" aria-label="Período de cobrança">
+            <label><input type="radio" name="board-period" checked><span>Mensal</span></label>
+            <label><input type="radio" name="board-period"><span>Anual</span></label>
+          </div>
+          <div class="board__row">
+            <button class="ds-chip" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Ativos</button>
+            <button class="ds-chip" type="button" aria-pressed="false">Arquivados</button>
+          </div>
+          <div class="ds-progress">
+            <div class="ds-progress__head"><span>Meta do trimestre</span><b>72%</b></div>
+            <div class="ds-progress__track" role="progressbar" aria-label="Meta do trimestre" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="ds-progress__bar" style="--value: 72%"></div></div>
+          </div>
+          <div class="ds-alert ds-alert--success" role="status">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>
+            <p class="ds-alert__title">Pagamento recebido</p>
+            <p>R$ 3.400 entraram no caixa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ds-container sg-layout">
+    <nav class="sg-toc" aria-label="Seções do guia">
+      <ol role="list">
+        <li><a href="#principios">Princípios</a></li>
+        <li><a href="#cores">Cores</a></li>
+        <li><a href="#tipografia">Tipografia</a></li>
+        <li><a href="#espaco">Espaço e grid</a></li>
+        <li><a href="#forma">Forma e profundidade</a></li>
+        <li><a href="#movimento">Movimento</a></li>
+        <li><a href="#iconografia">Iconografia</a></li>
+        <li><a href="#componentes">Componentes</a></li>
+        <li><a href="#padroes">Padrões</a></li>
+        <li><a href="#leis">Leis de UX</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+      </ol>
+    </nav>
+
+    <div class="sg-content">
+      <!-- Princípios -->
+      <section class="sg-sec" id="principios" aria-labelledby="principios-t">
+        <header class="sg-sec__head">
+          <p class="ds-label eyebrow">01 · Princípios</p>
+          <h2 class="ds-headline" id="principios-t">O caráter do sistema</h2>
+          <p class="ds-lead ds-muted" data-sg-description></p>
+        </header>
+        <div class="sg-keywords" data-sg-keywords></div>
+        <div class="sg-two" style="margin-top: 36px">
+          <div><h3 class="ds-title">Parece</h3><p class="ds-muted" style="margin-top: 8px" data-sg-looks></p></div>
+          <div><h3 class="ds-title">Nunca parece</h3><p class="ds-muted" style="margin-top: 8px" data-sg-never></p></div>
+        </div>
+        <div class="sg-two" style="margin-top: 44px">
+          <div><h3 class="ds-title">Faça</h3><ul class="sg-dd sg-dd--do" role="list" style="margin-top: 16px" data-sg-dos></ul></div>
+          <div><h3 class="ds-title">Não faça</h3><ul class="sg-dd sg-dd--dont" role="list" style="margin-top: 16px" data-sg-donts></ul></div>
+        </div>
+        <div class="sg-sub" data-sg-voice-wrap>
+          <h3 class="ds-title">Voz</h3>
+          <p class="sg-quote" style="margin-top: 14px; max-width: 46rem" data-sg-voice></p>
+        </div>
+      </section>
+
+      <!-- Cores -->
+      <section class="sg-sec" id="cores" aria-labelledby="cores-t">
+        <header class="sg-sec__head">
+          <p class="ds-label eyebrow">02 · Cores</p>
+          <h2 class="ds-headline" id="cores-t">Papéis de cor, estados e dados</h2>
+          <p class="ds-muted">Cada cor tem um papel. Os contrastes abaixo são medidos nesta página, no modo em uso, contra o fundo e contra o cartão; texto fica sempre em 4,5:1 ou mais.</p>
+        </header>
+        <div data-sg-colors></div>
+        <h3 class="ds-title sg-group-title">Matriz de contraste do texto</h3>
+        <div class="ds-table-wrap" role="region" aria-label="Matriz de contraste" tabindex="0"><table class="ds-table sg-matrix" data-sg-matrix></table></div>
+        <p class="sg-laws" style="margin-top: 16px">Leis de UX: <a href="#lei-estetica">Efeito estética-usabilidade</a> · <a href="#lei-restorff">Efeito Von Restorff</a> · <a href="#lei-atencao">Atenção seletiva</a></p>
+      </section>
+
+      <!-- Tipografia -->
+      <section class="sg-sec" id="tipografia" aria-labelledby="tipografia-t">
+        <header class="sg-sec__head">
+          <p class="ds-label eyebrow">03 · Tipografia</p>
+          <h2 class="ds-headline" id="tipografia-t">Escala de tipos</h2>
+          <p class="ds-muted">Sete papéis, com tamanhos fluidos entre o celular e o desktop. Os valores em pixels são os desta largura de tela.</p>
+        </header>
+        <div class="sg-type" data-sg-type></div>
+        <div class="sg-sub">
+          <div class="sg-sub__head"><h3 class="ds-title">Famílias</h3><p class="ds-muted">Fontes com licença aberta (SIL Open Font License 1.1), servidas pelo Google Fonts.</p></div>
+          <div class="sg-fonts" data-sg-fonts></div>
+        </div>
+        <div class="sg-sub">
+          <div class="sg-sub__head"><h3 class="ds-title">Destaque no título</h3><p class="ds-muted" data-sg-em-note></p></div>
+          <p class="ds-headline">Seu negócio, visto com <em class="ds-em">clareza</em>.</p>
+        </div>
+        <div class="sg-sub">
+          <div class="sg-sub__head"><h3 class="ds-title">Medida de leitura</h3><p class="ds-muted">Linhas de 60 a 75 caracteres no corpo; parágrafos curtos.</p></div>
+          <p class="sg-measure">O Masterpiece junta caixa, metas e vendas num painel só, que se atualiza sozinho. Você decide a semana em dez minutos, com os números na mão, e a equipe inteira olha os mesmos dados. Cada entrada ganha uma categoria, e o aviso chega quando o ritmo cai.</p>
+        </div>
+      </section>
+
+      <!-- Espaço -->
+      <section class="sg-sec" id="espaco" aria-labelledby="espaco-t">
+        <header class="sg-sec__head">
+          <p class="ds-label eyebrow">04 · Espaço e grid</p>
+          <h2 class="ds-headline" id="espaco-t">Ritmo, colunas e pontos de quebra</h2>
+          <p class="ds-muted">Uma escala de espaço para todo o sistema. O espaço diz o que pertence junto: pouco entre o rótulo e o campo, mais entre campos, muito entre seções.</p>
+        </header>
+        <div class="sg-cols">
+          <div>
+            <h3 class="ds-title sg-group-title">Escala</h3>
+            <ol class="sg-scale" role="list" data-sg-scale></ol>
+          </div>
+          <div>
+            <h3 class="ds-title sg-group-title">Proximidade na prática</h3>
+            <div class="sg-proximity">
+              <div class="ds-field"><label class="ds-field__label" for="prox-a">Nome completo</label><input class="ds-input" id="prox-a" value="Marina Albuquerque" autocomplete="off"></div>
+              <div class="ds-field"><label class="ds-field__label" for="prox-b">Empresa</label><input class="ds-input" id="prox-b" value="Confeitarias Albuquerque" autocomplete="off"></div>
+            </div>
+            <p class="sg-note">8 px entre rótulo e campo, 24 px entre campos.</p>
+            <p class="sg-laws">Leis de UX: <a href="#lei-proximidade">Lei da proximidade</a> · <a href="#lei-regiao">Lei da região comum</a></p>
+          </div>
+        </div>
+        <div class="sg-sub">
+          <div class="sg-sub__head"><h3 class="ds-title">Grid de 12 colunas</h3><p class="ds-muted" data-sg-grid-note></p></div>
+          <div class="sg-grid" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+        </div>
+        <div class="sg-sub">
+          <div class="sg-sub__head"><h3 class="ds-title">Layout, tamanhos e camadas</h3></div>
+          <dl class="sg-kv" data-sg-layout></dl>
+        </div>
+      </section>
+
+      <!-- Forma -->
+      <section class="sg-sec" id="forma" aria-labelledby="forma-t">
+        <header class="sg-sec__head">
+          <p class="ds-label eyebrow">05 · Forma e profundidade</p>
+          <h2 class="ds-headline" id="forma-t">Raios, bordas, sombras e material</h2>
+        </header>
+        <h3 class="ds-title sg-group-title">Raios</h3>
+        <div class="sg-shapes" data-sg-radii></div>
+        <h3 class="ds-title sg-group-title">Elevação</h3>
+        <div class="sg-elev">
+          <div class="sg-elev__tile" style="box-shadow: var(--ds-shadow-card)"><b>Cartão</b><code>--ds-shadow-card</code></div>
+          <div class="sg-elev__tile" style="box-shadow: var(--ds-shadow-raised)"><b>Elevado</b><code>--ds-shadow-raised</code></div>
+          <div class="sg-elev__tile" style="box-shadow: var(--ds-shadow-overlay)"><b>Sobreposição</b><code>--ds-shadow-overlay</code></div>
+        </div>
+        <h3 class="ds-title sg-group-title">Material</h3>
+        <div class="sg-cols">
+          <div class="ds-card" style="display: grid; gap: 10px"><span class="ds-label ds-muted">Cartão no material do sistema</span><p class="ds-title" data-sg-material-name>Plano</p><p class="ds-muted" data-sg-material-note></p></div>
+          <dl class="sg-kv" data-sg-material></dl>
+        </div>
+      </section>
+
+      <!-- Movimento -->
+      <section class="sg-sec" id="movimento" aria-labelledby="movimento-t">
+        <header class="sg-sec__head">
+          <p class="ds-label eyebrow">06 · Movimento</p>
+          <h2 class="ds-headline" id="movimento-t">Curvas e durações</h2>
+          <p class="ds-muted" data-sg-motion-note></p>
+        </header>
+        <div class="sg-curves" data-sg-curves></div>
+        <div class="sg-row" style="margin-top: 24px"><button class="ds-btn ds-btn--secondary" type="button" data-sg-replay>Reproduzir as curvas</button></div>
+        <ol class="sg-durations" role="list" data-sg-durations></ol>
+        <div class="sg-sub">
+          <div class="sg-sub__head"><h3 class="ds-title">Cascata</h3><p class="ds-muted" data-sg-stagger-note></p></div>
+          <div class="sg-stagger" aria-hidden="true" data-sg-stagger><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="sg-laws" style="margin-top: 24px">Leis de UX: <a href="#lei-doherty">Limiar de Doherty</a> · <a href="#lei-picofim">Regra do pico-fim</a></p>
+      </section>
+
+      <!-- Iconografia -->
+      <section class="sg-sec" id="iconografia" aria-labelledby="iconografia-t">
+        <header class="sg-sec__head">
+          <p class="ds-label eyebrow">07 · Iconografia</p>
+          <h2 class="ds-headline" id="iconografia-t">Ícones de traço</h2>
+          <p class="ds-muted">Traço de 1,75 px, cantos arredondados, desenhados numa grade de 24 px. Sempre com um rótulo em texto ao lado, ou com nome acessível quando estão sozinhos num botão.</p>
+        </header>
+        <ul class="sg-icons" role="list" data-sg-icons></ul>
+        <div class="sg-icon-sizes" data-sg-icon-sizes></div>
+        <p class="sg-laws" style="margin-top: 24px">Leis de UX: <a href="#lei-pragnanz">Lei de Prägnanz</a> · <a href="#lei-jakob">Lei de Jakob</a></p>
+      </section>
+
+      <!-- Componentes -->
+      <section class="sg-sec" id="componentes" aria-labelledby="componentes-t">
+        <header class="sg-sec__head">
+          <p class="ds-label eyebrow">08 · Componentes</p>
+          <h2 class="ds-headline" id="componentes-t">Componentes e seus estados</h2>
+          <p class="ds-muted">Todos funcionam: passe o mouse, clique, use o teclado. As linhas de estado mostram cada estado parado, para comparar.</p>
+        </header>
+
+        <div class="sg-sub" id="botoes">
+          <div class="sg-sub__head">
+            <h3 class="ds-title">Botões</h3>
+            <p class="ds-muted">Uma cor de ação só, no botão principal. Alvo mínimo de 44 × 44 px; o principal é o maior da sua área.</p>
+            <p class="sg-laws">Leis de UX: <a href="#lei-fitts">Lei de Fitts</a> · <a href="#lei-restorff">Efeito Von Restorff</a> · <a href="#lei-doherty">Limiar de Doherty</a></p>
+          </div>
+          <div class="sg-row">
+            <button class="ds-btn" type="button">Começar grátis <span class="ds-btn__arrow" aria-hidden="true">→</span></button>
+            <button class="ds-btn ds-btn--secondary" type="button">Ver como funciona</button>
+            <button class="ds-btn ds-btn--ghost" type="button">Saiba mais</button>
+            <button class="ds-btn ds-btn--danger" type="button">Excluir conta</button>
+            <button class="ds-btn ds-btn--secondary ds-btn--icon" type="button" aria-label="Baixar relatório"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></button>
+          </div>
+          <div class="sg-row">
+            <button class="ds-btn ds-btn--lg" type="button">Quero minha vaga</button>
+            <button class="ds-btn ds-btn--secondary ds-btn--lg" type="button">Falar no WhatsApp</button>
+          </div>
+          <dl class="sg-states" style="margin-top: 28px">
+            <div><dt>Padrão</dt><dd><button class="ds-btn" type="button">Principal</button></dd><dd><button class="ds-btn ds-btn--secondary" type="button">Secundário</button></dd><dd><button class="ds-btn ds-btn--ghost" type="button">Link</button></dd><dd><button class="ds-btn ds-btn--danger" type="button">Destrutivo</button></dd></div>
+            <div><dt>Hover</dt><dd><button class="ds-btn is-hover" type="button" tabindex="-1">Principal</button></dd><dd><button class="ds-btn ds-btn--secondary is-hover" type="button" tabindex="-1">Secundário</button></dd><dd><button class="ds-btn ds-btn--ghost is-hover" type="button" tabindex="-1">Link</button></dd><dd><button class="ds-btn ds-btn--danger is-hover" type="button" tabindex="-1">Destrutivo</button></dd></div>
+            <div><dt>Foco do teclado</dt><dd><button class="ds-btn is-focus" type="button" tabindex="-1">Principal</button></dd><dd><button class="ds-btn ds-btn--secondary is-focus" type="button" tabindex="-1">Secundário</button></dd><dd><button class="ds-btn ds-btn--ghost is-focus" type="button" tabindex="-1">Link</button></dd><dd><button class="ds-btn ds-btn--danger is-focus" type="button" tabindex="-1">Destrutivo</button></dd></div>
+            <div><dt>Pressionado</dt><dd><button class="ds-btn is-active" type="button" tabindex="-1">Principal</button></dd><dd><button class="ds-btn ds-btn--secondary is-active" type="button" tabindex="-1">Secundário</button></dd><dd><button class="ds-btn ds-btn--ghost is-active" type="button" tabindex="-1">Link</button></dd><dd><button class="ds-btn ds-btn--danger is-active" type="button" tabindex="-1">Destrutivo</button></dd></div>
+            <div><dt>Desativado</dt><dd><button class="ds-btn" type="button" disabled>Principal</button></dd><dd><button class="ds-btn ds-btn--secondary" type="button" disabled>Secundário</button></dd><dd><button class="ds-btn ds-btn--ghost" type="button" disabled>Link</button></dd><dd><button class="ds-btn ds-btn--danger" type="button" disabled>Destrutivo</button></dd></div>
+            <div><dt>Carregando</dt><dd><button class="ds-btn" type="button" aria-busy="true"><span class="ds-spinner" aria-hidden="true"></span>Enviando</button></dd><dd><button class="ds-btn ds-btn--secondary" type="button" aria-busy="true"><span class="ds-spinner" aria-hidden="true"></span>Salvando</button></dd></div>
+          </dl>
+        </div>
+
+        <div class="sg-sub" id="campos">
+          <div class="sg-sub__head">
+            <h3 class="ds-title">Campos de formulário</h3>
+            <p class="ds-muted">Rótulo sempre visível, ajuda curta embaixo, erro dito em palavras. Os campos aceitam o que a pessoa digitar e mostram no formato certo: experimente o telefone e o valor.</p>
+            <p class="sg-laws">Leis de UX: <a href="#lei-postel">Lei de Postel</a> · <a href="#lei-tesler">Lei de Tesler</a> · <a href="#lei-agrupamento">Agrupamento</a> · <a href="#lei-carga">Carga cognitiva</a> · <a href="#lei-parkinson">Lei de Parkinson</a></p>
+          </div>
+          <div class="sg-fields">
+            <div class="ds-field"><label class="ds-field__label" for="f-name">Nome</label><input class="ds-input" id="f-name" placeholder="Como você quer ser chamado" autocomplete="given-name"><p class="ds-field__hint">Padrão, com texto de exemplo.</p></div>
+            <div class="ds-field"><label class="ds-field__label" for="f-hover">Empresa</label><input class="ds-input is-hover" id="f-hover" value="Masterpiece" autocomplete="off"><p class="ds-field__hint">Hover.</p></div>
+            <div class="ds-field"><label class="ds-field__label" for="f-focus">Cargo</label><input class="ds-input is-focus" id="f-focus" value="Sócia" autocomplete="off"><p class="ds-field__hint">Foco.</p></div>
+            <div class="ds-field"><label class="ds-field__label" for="f-err">E-mail</label><input class="ds-input" id="f-err" type="email" value="marina@" aria-invalid="true" aria-describedby="f-err-msg" autocomplete="off"><p class="ds-field__error" id="f-err-msg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>Falta o domínio: marina@empresa.com.br</p></div>
+            <div class="ds-field"><label class="ds-field__label" for="f-ok">Cupom</label><input class="ds-input is-valid" id="f-ok" value="MASTER10" aria-describedby="f-ok-msg" autocomplete="off"><p class="ds-field__ok" id="f-ok-msg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Cupom aplicado: 10% de desconto</p></div>
+            <div class="ds-field"><label class="ds-field__label" for="f-dis">CNPJ</label><input class="ds-input" id="f-dis" value="12.345.678/0001-90" disabled><p class="ds-field__hint">Desativado: vem do cadastro.</p></div>
+            <div class="ds-field"><label class="ds-field__label" for="f-tel">WhatsApp</label><input class="ds-input" id="f-tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(81) 99999-0000" data-sg-phone><p class="ds-field__hint">Com ou sem máscara: o campo arruma.</p></div>
+            <div class="ds-field"><label class="ds-field__label" for="f-money">Faturamento mensal</label><span class="ds-affix"><span class="ds-affix__text" aria-hidden="true">R$</span><input class="ds-input" id="f-money" inputmode="decimal" autocomplete="off" value="1234.5" data-sg-money></span><p class="ds-field__hint">Aceita 1234.5 ou 1.234,50.</p></div>
+            <div class="ds-field"><label class="ds-field__label" for="f-sel">Segmento</label><span class="ds-select"><select class="ds-input" id="f-sel"><option>Alimentação</option><option>Moda</option><option>Saúde</option><option>Serviços</option></select></span><p class="ds-field__hint">Lista nativa do sistema operacional.</p></div>
+            <div class="ds-field"><label class="ds-field__label" for="f-search">Buscar cliente</label><span class="ds-affix"><span class="ds-affix__text" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span><input class="ds-input" id="f-search" type="search" placeholder="Nome, e-mail ou telefone" autocomplete="off"></span></div>
+            <div class="ds-field"><label class="ds-field__label" for="f-ro">Plano atual</label><input class="ds-input" id="f-ro" value="Completo, R$ 129,90/mês" readonly><p class="ds-field__hint">Somente leitura.</p></div>
+            <div class="ds-field" style="grid-column: 1 / -1; max-width: 560px"><label class="ds-field__label" for="f-msg">Mensagem <small>(opcional)</small></label><textarea class="ds-input" id="f-msg" maxlength="280" data-sg-count="f-msg-count" placeholder="Conte o que você precisa"></textarea><p class="ds-field__hint ds-field__count" id="f-msg-count">0 de 280</p></div>
+          </div>
+        </div>
+
+        <div class="sg-sub" id="selecao">
+          <div class="sg-sub__head">
+            <h3 class="ds-title">Seleção</h3>
+            <p class="ds-muted">Caixa de seleção para escolhas que valem no envio; interruptor para o que muda na hora; controle segmentado para até cinco opções exclusivas.</p>
+            <p class="sg-laws">Leis de UX: <a href="#lei-hick">Lei de Hick</a> · <a href="#lei-modelo">Modelo mental</a> · <a href="#lei-fitts">Lei de Fitts</a></p>
+          </div>
+          <div class="sg-cols sg-cols--3">
+            <fieldset class="ds-choices"><legend class="sg-label">Caixas de seleção</legend>
+              <label class="ds-check"><input type="checkbox"> Receber o relatório semanal</label>
+              <label class="ds-check"><input type="checkbox" checked> Aceito os termos de uso</label>
+              <label class="ds-check"><input type="checkbox" data-sg-indeterminate> Todas as lojas (2 de 3)</label>
+              <label class="ds-check"><input type="checkbox" disabled> Exportar para o ERP</label>
+              <label class="ds-check"><input type="checkbox" checked disabled> Backup diário</label>
+            </fieldset>
+            <fieldset class="ds-choices"><legend class="sg-label">Opções exclusivas</legend>
+              <label class="ds-check"><input type="radio" name="sg-radio" checked> Pix</label>
+              <label class="ds-check"><input type="radio" name="sg-radio"> Cartão de crédito</label>
+              <label class="ds-check"><input type="radio" name="sg-radio"> Boleto</label>
+              <label class="ds-check"><input type="radio" name="sg-radio-d" disabled> Transferência</label>
+            </fieldset>
+            <div class="sg-stack"><p class="sg-label" style="margin: 0">Interruptores</p>
+              <label class="ds-switch"><input type="checkbox" role="switch" checked> Avisos por WhatsApp</label>
+              <label class="ds-switch"><input type="checkbox" role="switch"> Modo escuro no painel</label>
+              <label class="ds-switch"><input type="checkbox" role="switch" disabled> Integração bancária</label>
+              <label class="ds-switch"><input type="checkbox" role="switch" checked disabled> Criptografia</label>
+            </div>
+          </div>
+          <div class="sg-cols" style="margin-top: 32px">
+            <div class="sg-stack"><p class="sg-label" style="margin: 0">Controle segmentado</p>
+              <div class="ds-segmented" role="radiogroup" aria-label="Período do relatório">
+                <label><input type="radio" name="sg-seg"><span>Dia</span></label>
+                <label><input type="radio" name="sg-seg" checked><span>Semana</span></label>
+                <label><input type="radio" name="sg-seg"><span>Mês</span></label>
+                <label><input type="radio" name="sg-seg"><span>Ano</span></label>
+              </div>
+            </div>
+            <div class="ds-field"><label class="ds-field__label" for="f-range">Meta de vendas: <output for="f-range" data-sg-range-out>R$ 60 mil</output></label><input class="ds-range" id="f-range" type="range" min="10" max="150" step="5" value="60" data-sg-range></div>
+          </div>
+        </div>
+
+        <div class="sg-sub" id="chips">
+          <div class="sg-sub__head">
+            <h3 class="ds-title">Chips e etiquetas</h3>
+            <p class="ds-muted">Chip filtra e tem contorno; etiqueta informa e é plana, com cantos de 4 px, para nunca parecer um botão.</p>
+            <p class="sg-laws">Leis de UX: <a href="#lei-similaridade">Lei da similaridade</a> · <a href="#lei-escolha">Sobrecarga de escolha</a></p>
+          </div>
+          <div class="sg-row" role="group" aria-label="Filtrar pedidos" data-sg-chips>
+            <button class="ds-chip" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Todos <span class="ds-chip__count">128</span></button>
+            <button class="ds-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Pagos <span class="ds-chip__count">96</span></button>
+            <button class="ds-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Pendentes <span class="ds-chip__count">24</span></button>
+            <button class="ds-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Cancelados <span class="ds-chip__count">8</span></button>
+          </div>
+          <div class="sg-row">
+            <span class="ds-tag">Rascunho</span><span class="ds-tag ds-tag--success">Pago</span><span class="ds-tag ds-tag--warning">Vence hoje</span><span class="ds-tag ds-tag--danger">Atrasado</span><span class="ds-tag ds-tag--info">Novo</span><span class="ds-badge">Mais escolhido</span>
+          </div>
+        </div>
+
+        <div class="sg-sub" id="navegacao">
+          <div class="sg-sub__head">
+            <h3 class="ds-title">Navegação</h3>
+            <p class="ds-muted">Marca no topo à esquerda, até sete links, os mais importantes no começo e no fim. Etapas numeradas mostram quanto falta.</p>
+            <p class="sg-laws">Leis de UX: <a href="#lei-jakob">Lei de Jakob</a> · <a href="#lei-hick">Lei de Hick</a> · <a href="#lei-serial">Efeito de posição serial</a> · <a href="#lei-gradiente">Efeito gradiente de meta</a> · <a href="#lei-zeigarnik">Efeito Zeigarnik</a> · <a href="#lei-conexao">Lei da conexão uniforme</a></p>
+          </div>
+          <div class="ds-tabs" role="tablist" aria-label="Relatórios" data-sg-tabs>
+            <button class="ds-tab" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" type="button">Visão geral</button>
+            <button class="ds-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1" type="button">Vendas</button>
+            <button class="ds-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1" type="button">Caixa</button>
+            <button class="ds-tab" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" tabindex="-1" type="button">Metas</button>
+          </div>
+          <div class="ds-tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0"><p class="ds-muted">Visão geral: caixa de R$ 84.210, 18% acima de maio. Use as setas do teclado para trocar de aba.</p></div>
+          <div class="ds-tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden><p class="ds-muted">Vendas: 312 pedidos na semana, ticket médio de R$ 270.</p></div>
+          <div class="ds-tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden><p class="ds-muted">Caixa: previsão de R$ 92 mil para o fim de julho.</p></div>
+          <div class="ds-tabpanel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden><p class="ds-muted">Metas: 72% da meta do trimestre, faltam R$ 23 mil.</p></div>
+          <div class="sg-cols" style="margin-top: 36px">
+            <div class="sg-stack">
+              <p class="sg-label" style="margin: 0">Trilha</p>
+              <nav class="ds-breadcrumb" aria-label="Você está em"><ol><li><a href="#navegacao">Início</a></li><li><a href="#navegacao">Relatórios</a></li><li><span aria-current="page">Caixa de junho</span></li></ol></nav>
+              <p class="sg-label" style="margin: 8px 0 0">Paginação</p>
+              <nav class="ds-pagination" aria-label="Páginas de pedidos"><ul>
+                <li><a href="#navegacao" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li>
+                <li><a href="#navegacao">1</a></li><li><a href="#navegacao" aria-current="page">2</a></li><li><a href="#navegacao">3</a></li><li><span>…</span></li><li><a href="#navegacao">12</a></li>
+                <li><a href="#navegacao" aria-label="Próxima página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+              </ul></nav>
+            </div>
+            <div class="sg-stack">
+              <p class="sg-label" style="margin: 0">Etapas · <span data-sg-steps-count>passo 2 de 4</span></p>
+              <ol class="ds-steps" aria-label="Etapas do cadastro">
+                <li data-state="done">Conta</li><li aria-current="step">Empresa</li><li>Banco</li><li>Pronto</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="sg-sub" id="feedback">
+          <div class="sg-sub__head">
+            <h3 class="ds-title">Feedback</h3>
+            <p class="ds-muted">Resposta em até 400 ms; o que demora mais mostra progresso ou esqueleto. Alertas usam a cor de estado e um ícone, e dizem o que fazer.</p>
+            <p class="sg-laws">Leis de UX: <a href="#lei-doherty">Limiar de Doherty</a> · <a href="#lei-gradiente">Efeito gradiente de meta</a> · <a href="#lei-picofim">Regra do pico-fim</a> · <a href="#lei-atencao">Atenção seletiva</a></p>
+          </div>
+          <div class="sg-alerts">
+            <div class="ds-alert" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg><p class="ds-alert__title">Extrato importado</p><p>48 lançamentos de junho foram categorizados.</p></div>
+            <div class="ds-alert ds-alert--success" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p class="ds-alert__title">Meta batida</p><p>Junho fechou 4% acima da meta.</p></div>
+            <div class="ds-alert ds-alert--warning" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg><p class="ds-alert__title">Conta vence na sexta</p><p>R$ 1.280 do aluguel. Agende hoje para não pagar multa.</p></div>
+            <div class="ds-alert ds-alert--danger" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><p class="ds-alert__title">Pagamento recusado</p><p>O banco não autorizou. Tente outro cartão ou pague por Pix.</p></div>
+          </div>
+          <div class="sg-cols" style="margin-top: 32px">
+            <div class="sg-stack">
+              <div class="ds-progress"><div class="ds-progress__head"><span>Cadastro</span><b>Passo 2 de 3</b></div><div class="ds-progress__track" role="progressbar" aria-label="Cadastro" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100"><div class="ds-progress__bar" style="--value: 66%"></div></div></div>
+              <div class="ds-progress"><div class="ds-progress__head"><span>Envio do extrato</span><b>38%</b></div><div class="ds-progress__track" role="progressbar" aria-label="Envio do extrato" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"><div class="ds-progress__bar" style="--value: 38%"></div></div></div>
+              <div class="sg-skel" aria-label="Carregando cliente" role="status"><span class="ds-skeleton ds-skeleton--circle"></span><span class="ds-skeleton ds-skeleton--title"></span><span class="ds-skeleton" style="width: 85%"></span></div>
+            </div>
+            <div class="sg-stack" style="justify-items: start">
+              <div class="ds-toast" role="status">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>
+                <div><p class="ds-toast__title">Relatório enviado</p><p class="ds-muted">A equipe recebe por e-mail em instantes.</p></div>
+                <button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              </div>
+              <button class="ds-btn ds-btn--secondary" type="button" data-sg-toast>Mostrar um aviso</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sg-sub" id="dados">
+          <div class="sg-sub__head">
+            <h3 class="ds-title">Dados</h3>
+            <p class="ds-muted">Números agrupados, algarismos tabulares, no máximo sete itens por grupo. Cada cartão junta o que pertence junto.</p>
+            <p class="sg-laws">Leis de UX: <a href="#lei-miller">Lei de Miller</a> · <a href="#lei-agrupamento">Agrupamento</a> · <a href="#lei-regiao">Lei da região comum</a> · <a href="#lei-memoria">Memória de trabalho</a></p>
+          </div>
+          <div class="sg-cards">
+            <div class="ds-card ds-stat"><span class="ds-label ds-muted">Caixa projetado</span><span class="ds-stat__value">R$ 84.210</span><span class="ds-delta ds-delta--up"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>18% sobre maio</span></div>
+            <div class="ds-card ds-stat"><span class="ds-label ds-muted">Ticket médio</span><span class="ds-stat__value">R$ 270</span><span class="ds-delta ds-delta--down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>3% abaixo de maio</span></div>
+            <div class="ds-card ds-stat"><span class="ds-label ds-muted">Clientes ativos</span><span class="ds-stat__value">1.284</span><span class="ds-delta ds-delta--up"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>96 novos no mês</span></div>
+          </div>
+          <div class="ds-table-wrap" role="region" aria-label="Pedidos recentes" tabindex="0" style="margin-top: 32px">
+            <table class="ds-table">
+              <caption class="sr-only">Pedidos recentes</caption>
+              <thead><tr><th scope="col">Cliente</th><th scope="col">Pedido</th><th scope="col">Situação</th><th scope="col" class="is-num">Valor</th></tr></thead>
+              <tbody>
+                <tr><td><span style="display: inline-flex; align-items: center; gap: 10px"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">MA</span>Marina Albuquerque</span></td><td>#4821</td><td><span class="ds-tag ds-tag--success">Pago</span></td><td class="is-num">R$ 1.280,00</td></tr>
+                <tr><td><span style="display: inline-flex; align-items: center; gap: 10px"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">JS</span>João Siqueira</span></td><td>#4820</td><td><span class="ds-tag ds-tag--warning">Vence hoje</span></td><td class="is-num">R$ 349,90</td></tr>
+                <tr><td><span style="display: inline-flex; align-items: center; gap: 10px"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">CR</span>Clara Rocha</span></td><td>#4819</td><td><span class="ds-tag ds-tag--danger">Atrasado</span></td><td class="is-num">R$ 2.100,00</td></tr>
+                <tr><td><span style="display: inline-flex; align-items: center; gap: 10px"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">PL</span>Pedro Lins</span></td><td>#4818</td><td><span class="ds-tag ds-tag--info">Novo</span></td><td class="is-num">R$ 89,90</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sg-cols" style="margin-top: 32px">
+            <div class="sg-stack"><p class="sg-label" style="margin: 0">Avatares</p>
+              <div class="sg-row"><span class="ds-avatar ds-avatar--lg" aria-hidden="true">MA</span><span class="ds-avatar" aria-hidden="true">JS</span><span class="ds-avatar ds-avatar--sm" aria-hidden="true">CR</span>
+                <span class="ds-avatar-group" role="img" aria-label="Quatro pessoas da equipe"><span class="ds-avatar">MA</span><span class="ds-avatar">JS</span><span class="ds-avatar">CR</span><span class="ds-avatar">+3</span></span></div>
+            </div>
+            <ul class="ds-list" role="list" aria-label="Preferências">
+              <li><span class="ds-avatar" aria-hidden="true">MA</span><span class="ds-list__main"><b>Marina Albuquerque</b><small>Administradora</small></span><span class="ds-tag ds-tag--success">Ativa</span></li>
+              <li><span class="ds-avatar" aria-hidden="true">JS</span><span class="ds-list__main"><b>João Siqueira</b><small>Financeiro</small></span><span class="ds-tag">Convidado</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sg-sub" id="sobreposicoes">
+          <div class="sg-sub__head">
+            <h3 class="ds-title">Sobreposições</h3>
+            <p class="ds-muted">Dica no hover e no foco, menu que fecha com Esc, diálogo com cancelar à esquerda e confirmar à direita.</p>
+            <p class="sg-laws">Leis de UX: <a href="#lei-jakob">Lei de Jakob</a> · <a href="#lei-carga">Carga cognitiva</a> · <a href="#lei-occam">Navalha de Occam</a></p>
+          </div>
+          <div class="sg-cols sg-cols--3">
+            <div class="sg-overlay-demo">
+              <p class="sg-label" style="margin: 0">Dica</p>
+              <span class="ds-tooltip is-open" role="presentation">Exporta em PDF e planilha</span>
+              <span class="ds-tooltip-host"><button class="ds-btn ds-btn--secondary" type="button" aria-describedby="tip-1">Exportar</button><span class="ds-tooltip" role="tooltip" id="tip-1">Exporta em PDF e planilha</span></span>
+            </div>
+            <div class="sg-overlay-demo">
+              <p class="sg-label" style="margin: 0">Menu</p>
+              <div class="sg-menu-anchor">
+                <button class="ds-btn ds-btn--secondary" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sg-menu" data-sg-menu>Ações do pedido</button>
+                <div class="ds-menu is-float" id="sg-menu" role="menu" aria-label="Ações do pedido" hidden>
+                  <button class="ds-menu__item" role="menuitem" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Editar<span class="ds-kbd">E</span></button>
+                  <button class="ds-menu__item" role="menuitem" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Duplicar<span class="ds-kbd">D</span></button>
+                  <div class="ds-menu__sep" role="separator"></div>
+                  <button class="ds-menu__item ds-menu__item--danger" role="menuitem" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Excluir</button>
+                </div>
+              </div>
+              <div class="ds-menu" role="presentation" style="margin-top: 6px">
+                <span class="ds-menu__item is-hover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Editar<span class="ds-kbd">E</span></span>
+                <span class="ds-menu__item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Duplicar<span class="ds-kbd">D</span></span>
+                <span class="ds-menu__sep"></span>
+                <span class="ds-menu__item ds-menu__item--danger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Excluir</span>
+              </div>
+            </div>
+            <div class="sg-overlay-demo">
+              <p class="sg-label" style="margin: 0">Diálogo</p>
+              <div class="ds-dialog sg-dialog-preview" role="presentation">
+                <p class="ds-dialog__title">Excluir o pedido #4819?</p>
+                <p class="ds-dialog__body">O pedido sai do relatório e o cliente não é avisado. Dá para desfazer por 30 dias.</p>
+                <div class="ds-dialog__actions"><span class="ds-btn ds-btn--secondary">Cancelar</span><span class="ds-btn ds-btn--danger">Excluir pedido</span></div>
+              </div>
+              <button class="ds-btn ds-btn--secondary" type="button" data-sg-dialog-open>Abrir o diálogo</button>
+            </div>
+          </div>
+          <dialog class="ds-dialog" id="sg-dialog" aria-labelledby="sg-dialog-t">
+            <h4 class="ds-dialog__title" id="sg-dialog-t">Excluir o pedido #4819?</h4>
+            <p class="ds-dialog__body">O pedido sai do relatório e o cliente não é avisado. Dá para desfazer por 30 dias.</p>
+            <form method="dialog" class="ds-dialog__actions"><button class="ds-btn ds-btn--secondary" value="cancel">Cancelar</button><button class="ds-btn ds-btn--danger" value="ok">Excluir pedido</button></form>
+          </dialog>
+        </div>
+
+        <div class="sg-sub" id="cartoes">
+          <div class="sg-sub__head">
+            <h3 class="ds-title">Cartões</h3>
+            <p class="ds-muted">Recurso, preço e depoimento. Dois planos, um recomendado, marcado com palavra e não só com cor.</p>
+            <p class="sg-laws">Leis de UX: <a href="#lei-escolha">Sobrecarga de escolha</a> · <a href="#lei-restorff">Efeito Von Restorff</a> · <a href="#lei-vies">Viés cognitivo</a> · <a href="#lei-regiao">Lei da região comum</a></p>
+          </div>
+          <div class="sg-cards">
+            <article class="ds-card">
+              <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M16 13.5h5M6.5 7l9-3.5 1.4 3.5"/></svg>
+              <h4 class="ds-title">Caixa que se explica</h4>
+              <p class="ds-muted">Cada entrada e saída ganha uma categoria sozinha.</p>
+              <a class="ds-link" href="#cartoes">Ver o recurso</a>
+            </article>
+            <article class="ds-card plan" aria-labelledby="plan-a">
+              <div class="board__head"><h4 class="ds-title" id="plan-a">Essencial</h4></div>
+              <p class="plan__price"><span class="sr-only">R$ 49,90 por mês</span><span aria-hidden="true">R$&nbsp;</span><span class="plan__value" aria-hidden="true">49</span><span class="ds-muted" aria-hidden="true">,90/mês</span></p>
+              <ul role="list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Painel de caixa e metas</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Até duas pessoas</li></ul>
+              <button class="ds-btn ds-btn--secondary ds-btn--block" type="button">Assinar o Essencial</button>
+            </article>
+            <article class="ds-card plan plan--featured" aria-labelledby="plan-b">
+              <div class="board__head"><h4 class="ds-title" id="plan-b">Completo</h4><span class="ds-badge">Mais escolhido</span></div>
+              <p class="plan__price"><span class="sr-only">R$ 129,90 por mês</span><span aria-hidden="true">R$&nbsp;</span><span class="plan__value" aria-hidden="true">129</span><span class="ds-muted" aria-hidden="true">,90/mês</span></p>
+              <ul role="list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Tudo do Essencial</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Pessoas ilimitadas</li></ul>
+              <button class="ds-btn ds-btn--block" type="button">Assinar o Completo</button>
+            </article>
+          </div>
+          <figure class="ds-card" style="margin-top: var(--ds-space-gap); display: grid; gap: 18px; max-width: 46rem">
+            <blockquote><p class="ds-title" style="font-size: clamp(1.25rem, 1rem + .8vw, 1.625rem); line-height: 1.35">“Eu fechava o mês no susto. Hoje sei na segunda-feira se a semana vai fechar no azul.”</p></blockquote>
+            <figcaption style="display: flex; align-items: center; gap: 12px"><span class="ds-avatar" aria-hidden="true">MA</span><span><b>Marina Albuquerque</b><br><span class="ds-small ds-muted">Sócia de três confeitarias em Recife</span></span></figcaption>
+          </figure>
+        </div>
+
+        <div class="sg-sub" id="vazio">
+          <div class="sg-sub__head">
+            <h3 class="ds-title">Estado vazio e lista recolhível</h3>
+            <p class="ds-muted">Quem chega começa usando: uma frase, uma ação.</p>
+            <p class="sg-laws">Leis de UX: <a href="#lei-ativo">Paradoxo do usuário ativo</a> · <a href="#lei-occam">Navalha de Occam</a></p>
+          </div>
+          <div class="sg-cols">
+            <div class="ds-empty">
+              <span class="ds-empty__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM4 7l2.5-3h11L20 7M9 11h6"/></svg></span>
+              <p class="ds-title" style="color: var(--ds-text)">Nenhum extrato ainda</p>
+              <p>Ligue o banco e o painel se preenche sozinho em cinco minutos.</p>
+              <button class="ds-btn" type="button">Ligar meu banco</button>
+            </div>
+            <div class="ds-accordion">
+              <details open><summary>Preciso trocar de banco?</summary><p>Não. O painel lê os extratos do banco que você já usa.</p></details>
+              <details><summary>Meus dados ficam seguros?</summary><p>Ficam criptografados, e só quem você convida acessa.</p></details>
+              <details><summary>Posso cancelar quando quiser?</summary><p>Pode, sem multa, direto no painel.</p></details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Padrões -->
+      <section class="sg-sec" id="padroes" aria-labelledby="padroes-t">
+        <header class="sg-sec__head">
+          <p class="ds-label eyebrow">09 · Padrões</p>
+          <h2 class="ds-headline" id="padroes-t">Cadastro em etapas</h2>
+          <p class="ds-muted">Os componentes juntos: etapa atual e quantas faltam, poucos campos por passo, o resumo do pedido sempre à vista e uma ação principal só.</p>
+          <p class="sg-laws">Leis de UX: <a href="#lei-gradiente">Efeito gradiente de meta</a> · <a href="#lei-memoria">Memória de trabalho</a> · <a href="#lei-fluxo">Fluxo</a> · <a href="#lei-pareto">Princípio de Pareto</a> · <a href="#lei-hick">Lei de Hick</a></p>
+        </header>
+        <div class="sg-pattern">
+          <div class="ds-card" style="display: grid; gap: 24px">
+            <ol class="ds-steps" aria-label="Etapas"><li data-state="done">Plano</li><li aria-current="step">Seus dados</li><li>Pagamento</li></ol>
+            <form onsubmit="return false" aria-label="Seus dados">
+              <div class="sg-fields" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px">
+                <div class="ds-field"><label class="ds-field__label" for="p-name">Nome completo</label><input class="ds-input" id="p-name" autocomplete="name" placeholder="Marina Albuquerque"></div>
+                <div class="ds-field"><label class="ds-field__label" for="p-mail">E-mail</label><input class="ds-input" id="p-mail" type="email" autocomplete="email" placeholder="voce@empresa.com.br"></div>
+                <div class="ds-field"><label class="ds-field__label" for="p-tel">WhatsApp</label><input class="ds-input" id="p-tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(81) 99999-0000" data-sg-phone></div>
+              </div>
+              <label class="ds-check"><input type="checkbox" checked> Quero receber o resumo da semana por e-mail</label>
+              <div class="ds-btn-group" style="justify-content: space-between"><button class="ds-btn ds-btn--ghost" type="button">Voltar ao plano</button><button class="ds-btn" type="submit">Continuar para o pagamento <span class="ds-btn__arrow" aria-hidden="true">→</span></button></div>
+            </form>
+          </div>
+          <aside class="ds-card sg-order" aria-label="Resumo do pedido" style="display: grid; gap: 16px">
+            <span class="ds-label ds-muted">Resumo do pedido</span>
+            <p class="ds-title">Plano Completo</p>
+            <dl><div><dt>Mensalidade</dt><dd>R$ 129,90</dd></div><div><dt>Cupom MASTER10</dt><dd>− R$ 12,99</dd></div><div><dt>Total hoje</dt><dd>R$ 116,91</dd></div></dl>
+            <p class="ds-small ds-muted">Catorze dias grátis. Cancele quando quiser.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Leis de UX -->
+      <section class="sg-sec" id="leis" aria-labelledby="leis-t">
+        <header class="sg-sec__head">
+          <p class="ds-label eyebrow">10 · Leis de UX</p>
+          <h2 class="ds-headline" id="leis-t">As 30 leis, aplicadas neste sistema</h2>
+          <p class="ds-muted">Cada lei vira uma regra concreta do sistema, com os números dele. As leis são as do Laws of UX, de Jon Yablonski (<a class="ds-link" href="https://lawsofux.com/" rel="noopener" target="_blank">lawsofux.com</a>); os textos aqui são nossos.</p>
+        </header>
+        <div class="sg-lawgrid" data-sg-laws></div>
+      </section>
+
+      <!-- Tokens -->
+      <section class="sg-sec sg-tokens" id="tokens" aria-labelledby="tokens-t">
+        <header class="sg-sec__head">
+          <p class="ds-label eyebrow">11 · Tokens</p>
+          <h2 class="ds-headline" id="tokens-t">Todos os tokens</h2>
+          <p class="ds-muted" data-sg-token-note></p>
+        </header>
+        <div class="sg-tokens__tools">
+          <div class="ds-field"><label class="ds-field__label" for="tok-q">Filtrar tokens</label><span class="ds-affix"><span class="ds-affix__text" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span><input class="ds-input" id="tok-q" type="search" placeholder="accent, space, button…" autocomplete="off"></span></div>
+          <div class="ds-btn-group">
+            <a class="ds-btn ds-btn--secondary" data-sg-download="tokens.json" download>tokens.json (DTCG)</a>
+            <a class="ds-btn ds-btn--secondary" data-sg-download="tokens.css" download>tokens.css</a>
+          </div>
+        </div>
+        <p class="ds-small ds-muted" id="tok-status" role="status" style="margin-bottom: 12px"></p>
+        <div class="ds-table-wrap" role="region" aria-label="Tabela de tokens" tabindex="0"><table class="ds-table"><caption class="sr-only">Tokens do sistema</caption><thead><tr><th scope="col">Token</th><th scope="col">Valor</th></tr></thead><tbody data-sg-tokens></tbody></table></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="ds-container"><p>© 2026 Masterpiece Web Studio. Guia de estilo <span data-ds-name>do sistema</span>, com um produto de exemplo.</p></div>
+</footer>
+<div class="ds-toast-region" aria-live="polite" data-sg-toasts></div>
+
+<script>
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  var id = html.dataset.mwDs;
+  var query = new URLSearchParams(location.search);
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  // **bold** and `code` from DESIGN.md prose.
+  var md = function (s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>'); };
+  var num = function (n, d) { return n.toFixed(d === undefined ? 1 : d).replace('.', ','); };
+
+  var LABELS = {
+    mode: { light: 'Claro', dark: 'Escuro' },
+    material: { flat: 'Plano', paper: 'Papel', glass: 'Vidro fosco', 'liquid-glass': 'Vidro líquido', relief: 'Relevo', clay: 'Massinha', cell: 'Grade de caracteres', brutal: 'Brutalista' },
+    motion: { still: 'Parado', calm: 'Calmo', crisp: 'Preciso', springy: 'Elástico', cinematic: 'Cinematográfico' },
+    emphasis: { italic: 'Itálico', accent: 'Cor de destaque', highlight: 'Marca-texto', underline: 'Sublinhado', outline: 'Contorno', glow: 'Brilho', gradient: 'Degradê', none: 'Sem destaque' },
+  };
+  var MATERIAL_NOTES = {
+    flat: 'Superfícies chapadas, separadas por fio e sombra leve.',
+    paper: 'Cartões como folhas: textura discreta, sombra curta, borda fina.',
+    glass: 'Vidro fosco com desfoque do que está atrás; vira sólido quando o leitor pede menos transparência.',
+    'liquid-glass': 'Vidro líquido: desfoque, brilho no topo e borda que dobra a luz; sólido com transparência reduzida.',
+    relief: 'Relevo iluminado por uma luz só: superfícies que saltam ou afundam.',
+    clay: 'Volumes macios, como massinha, com sombras internas.',
+    cell: 'Tudo alinhado a uma grade de caracteres, como um terminal.',
+    brutal: 'Bordas grossas, sombra dura deslocada, nada de desfoque.',
+  };
+
+  var TYPE = [
+    ['display', 'Display', 'Seu negócio, visto com <em class="ds-em">clareza</em>.', 'ds-display'],
+    ['headline', 'Título de seção', 'Três hábitos que o painel cria por você', 'ds-headline'],
+    ['title', 'Título', 'Caixa que se explica', 'ds-title'],
+    ['body', 'Corpo', 'O Masterpiece junta caixa, metas e vendas num painel só, que se atualiza sozinho.', ''],
+    ['body-sm', 'Corpo pequeno', 'Sem cartão de crédito. Cancele quando quiser.', 'ds-small'],
+    ['label', 'Rótulo', 'Resultados do trimestre', 'ds-label'],
+    ['mono', 'Mono', 'R$ 84.210,00 · +18% · #4821', 'ds-mono'],
+  ];
+
+  var COLOR_GROUPS = [
+    ['Superfícies', ['background', 'surface', 'surface-2']],
+    ['Texto', ['text', 'text-muted', 'accent-text']],
+    ['Ação e foco', ['accent', 'on-accent', 'accent-hover', 'accent-active', 'focus']],
+    ['Linhas', ['line', 'line-strong']],
+    ['Estados', ['success', 'success-text', 'danger', 'danger-text', 'warning', 'warning-text', 'info', 'info-text', 'danger-fill', 'on-danger', 'disabled-fg']],
+    ['Dados e gráficos', ['data-1', 'data-2', 'data-3', 'data-4', 'data-5']],
+  ];
+  var ROLE_NOTES = {
+    background: 'Fundo da página.', surface: 'Cartões e painéis.', 'surface-2': 'Segundo degrau: selos, avatares, faixas.',
+    text: 'Títulos e corpo.', 'text-muted': 'Legendas, ajuda, metadados.', 'accent-text': 'Links e destaque em texto.',
+    accent: 'Botão principal: uma ação por área.', 'on-accent': 'Rótulo sobre o accent.', 'accent-hover': 'Accent no hover, longe do rótulo.', 'accent-active': 'Accent pressionado.',
+    focus: 'Anel de foco do teclado.', line: 'Fios e divisores.', 'line-strong': 'Bordas de campos e controles.',
+    success: 'Ícones e gráficos de sucesso.', 'success-text': 'Texto de sucesso.', danger: 'Ícones e gráficos de erro.', 'danger-text': 'Texto de erro.',
+    warning: 'Ícones de atenção.', 'warning-text': 'Texto de atenção.', info: 'Ícones de informação.', 'info-text': 'Texto de informação.',
+    'danger-fill': 'Botão destrutivo.', 'on-danger': 'Rótulo do botão destrutivo.', 'disabled-fg': 'Texto de controles desativados.',
+    'data-1': 'Série 1.', 'data-2': 'Série 2.', 'data-3': 'Série 3.', 'data-4': 'Série 4.', 'data-5': 'Série 5.',
+  };
+  var DERIVED = ['accent-hover', 'accent-active', 'success-text', 'danger-text', 'warning', 'warning-text', 'info', 'info-text', 'danger-fill', 'on-danger', 'disabled-fg'];
+
+  var ICONS = [
+    ['Início', '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],
+    ['Buscar', '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>'],
+    ['Pessoa', '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.6 3.8-6 7.5-6s6.7 2.4 7.5 6"/>'],
+    ['Aviso', '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/>'],
+    ['Calendário', '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>'],
+    ['E-mail', '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>'],
+    ['Telefone', '<path d="M6.5 3.5h3l1.5 4-2 1.5a10 10 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>'],
+    ['Cadeado', '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>'],
+    ['Carrinho', '<circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.5l2.2 11h10.6l2-8H6.4"/>'],
+    ['Baixar', '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>'],
+    ['Gráfico', '<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>'],
+    ['Carteira', '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M16 13.5h5M6.5 7l9-3.5 1.4 3.5"/>'],
+    ['Confirmar', '<path d="M5 12.5l4.3 4.3L19 7.2"/>'],
+    ['Fechar', '<path d="M6 6l12 12M18 6L6 18"/>'],
+    ['Adicionar', '<path d="M12 5v14M5 12h14"/>'],
+    ['Seta', '<path d="M5 12h14M13 6l6 6-6 6"/>'],
+    ['Coração', '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>'],
+    ['Estrela', '<path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/>'],
+  ];
+
+  function lawList(d) {
+    var hover = d.hover, press = d.press;
+    return [
+      ['estetica', 'Efeito estética-usabilidade', 'Aesthetic-Usability Effect', 'Interfaces bonitas parecem mais fáceis de usar, e o leitor perdoa pequenos atritos.', 'Um único sistema visual do primeiro botão ao rodapé: as mesmas cores, fontes e raios em todos os componentes.', '#cores'],
+      ['escolha', 'Sobrecarga de escolha', 'Choice Overload', 'Opções demais travam a decisão.', 'Dois planos, um recomendado; chips de filtro só quando cortam uma lista longa.', '#cartoes'],
+      ['agrupamento', 'Agrupamento', 'Chunking', 'Informação em blocos com sentido é mais fácil de processar.', 'Telefone em grupos, (81) 99999-0000; valores com separador de milhar; poucos itens por cartão.', '#campos'],
+      ['vies', 'Viés cognitivo', 'Cognitive Bias', 'Atalhos mentais distorcem como as pessoas percebem e decidem.', 'Preço inteiro e por extenso para o leitor de tela; o plano recomendado leva a palavra “Mais escolhido”, não só a cor.', '#cartoes'],
+      ['carga', 'Carga cognitiva', 'Cognitive Load', 'Quanto menos esforço mental a interface pede, melhor.', 'Um rótulo visível por campo, ajuda curta embaixo, uma ação principal por área.', '#campos'],
+      ['doherty', 'Limiar de Doherty', 'Doherty Threshold', 'Respostas abaixo de 400 ms mantêm o ritmo de quem usa.', 'Hover em ' + hover + ' ms e toque em ' + press + ' ms; progresso e esqueleto para o que demora mais.', '#feedback'],
+      ['fitts', 'Lei de Fitts', "Fitts's Law", 'Alvos maiores e mais próximos são mais rápidos de acertar.', 'Todo alvo tem pelo menos 44 × 44 px; o botão principal grande tem 52 px de altura.', '#botoes'],
+      ['fluxo', 'Fluxo', 'Flow', 'Quando a tarefa casa com a habilidade, a pessoa mergulha nela.', 'Formulário sem interrupção: o campo valida quando a pessoa sai dele, nunca a cada tecla.', '#padroes'],
+      ['gradiente', 'Efeito gradiente de meta', 'Goal-Gradient Effect', 'A motivação cresce perto da linha de chegada.', 'Etapas numeradas e barra de progresso que já começa andando.', '#navegacao'],
+      ['hick', 'Lei de Hick', "Hick's Law", 'Mais opções, decisão mais lenta.', 'Menu principal com até sete links; controle segmentado com até cinco opções.', '#navegacao'],
+      ['jakob', 'Lei de Jakob', "Jakob's Law", 'As pessoas esperam que um site funcione como os que já usam.', 'Marca no topo à esquerda; cancelar à esquerda e confirmar à direita nos diálogos; controles nativos por baixo.', '#sobreposicoes'],
+      ['regiao', 'Lei da região comum', 'Law of Common Region', 'O que está dentro da mesma borda parece um grupo.', 'Cartões e painéis agrupam o que pertence junto, com o raio e a borda do sistema.', '#dados'],
+      ['proximidade', 'Lei da proximidade', 'Law of Proximity', 'Elementos próximos parecem relacionados.', 'Rótulo a 8 px do campo, campos a 24 px entre si, seções muito mais longe.', '#espaco'],
+      ['pragnanz', 'Lei de Prägnanz', 'Law of Prägnanz', 'O olho lê formas complexas da maneira mais simples.', 'Ícones de traço único sobre a grade de 24 px; formas geométricas simples.', '#iconografia'],
+      ['similaridade', 'Lei da similaridade', 'Law of Similarity', 'O que se parece é lido como da mesma família.', 'Botões parecem botões; etiquetas são planas e nunca parecem clicáveis.', '#chips'],
+      ['conexao', 'Lei da conexão uniforme', 'Law of Uniform Connectedness', 'Elementos ligados visualmente parecem mais relacionados.', 'Etapas unidas por uma linha; linhas de tabela unidas por fios.', '#navegacao'],
+      ['modelo', 'Modelo mental', 'Mental Model', 'Cada pessoa age conforme a imagem que tem de como o sistema funciona.', 'Interruptor muda na hora; caixa de seleção vale no envio do formulário.', '#selecao'],
+      ['miller', 'Lei de Miller', "Miller's Law", 'A memória de curto prazo guarda poucos itens de cada vez.', 'Grupos de até sete itens: links do menu, opções e linhas de lista por cartão.', '#dados'],
+      ['occam', 'Navalha de Occam', "Occam's Razor", 'Entre soluções equivalentes, a mais simples vence.', 'Cada componente leva só os elementos que fazem o trabalho.', '#sobreposicoes'],
+      ['ativo', 'Paradoxo do usuário ativo', 'Paradox of the Active User', 'Ninguém lê o manual: as pessoas começam usando.', 'Ajuda dentro do campo e estado vazio com uma única ação para começar.', '#vazio'],
+      ['pareto', 'Princípio de Pareto', 'Pareto Principle', 'Poucas causas geram a maior parte dos efeitos.', 'O cuidado maior vai para o hero, a oferta e o formulário, onde a conversão acontece.', '#padroes'],
+      ['parkinson', 'Lei de Parkinson', "Parkinson's Law", 'A tarefa ocupa todo o tempo disponível.', 'Formulários curtos com preenchimento automático (autocomplete) em nome, e-mail e telefone.', '#campos'],
+      ['picofim', 'Regra do pico-fim', 'Peak-End Rule', 'A experiência é lembrada pelo ponto alto e pelo final.', 'Um momento de assinatura por página e um final forte: confirmação clara e aviso de sucesso.', '#feedback'],
+      ['postel', 'Lei de Postel', "Postel's Law", 'Seja tolerante com o que recebe e rigoroso com o que entrega.', 'Telefone com ou sem máscara, valor com vírgula ou ponto; o campo mostra tudo no formato certo.', '#campos'],
+      ['atencao', 'Atenção seletiva', 'Selective Attention', 'As pessoas focam no que serve ao objetivo delas.', 'Conteúdo importante nunca parece anúncio; alertas usam cor de estado e ícone, sem piscar.', '#feedback'],
+      ['serial', 'Efeito de posição serial', 'Serial Position Effect', 'O primeiro e o último itens de uma série ficam na memória.', 'Os links mais importantes no começo e no fim do menu; a chamada principal no hero e no fim da página.', '#navegacao'],
+      ['tesler', 'Lei de Tesler', "Tesler's Law", 'Parte da complexidade não some, só muda de lugar.', 'O sistema absorve a complexidade: máscara de entrada, valores padrão, busca no lugar de listas longas.', '#campos'],
+      ['restorff', 'Efeito Von Restorff', 'Von Restorff Effect', 'O item diferente dos outros é o lembrado.', 'Uma cor de ação só, no botão principal; um plano em destaque; seleção no par neutro texto e fundo.', '#botoes'],
+      ['memoria', 'Memória de trabalho', 'Working Memory', 'O espaço mental que segura informação enquanto a tarefa acontece.', 'Nada para lembrar entre telas: o resumo do pedido acompanha cada etapa.', '#padroes'],
+      ['zeigarnik', 'Efeito Zeigarnik', 'Zeigarnik Effect', 'Tarefas inacabadas ficam na memória.', 'O progresso aparece (“passo 2 de 4”) e convida a terminar.', '#navegacao'],
+    ];
+  }
+
+  // ---- colour math ----------------------------------------------------------------
+  var probe = document.createElement('i');
+  probe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  function cssColor(name) {
+    probe.style.color = '';
+    probe.style.color = 'var(--ds-' + name + ')';
+    var m = getComputedStyle(probe).color.match(/[\d.]+/g) || ['0', '0', '0'];
+    return { r: +m[0], g: +m[1], b: +m[2], a: m[3] === undefined ? 1 : +m[3] };
+  }
+  function over(fg, bg) { return { r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a), a: 1 }; }
+  function lin(c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function lum(c) { return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b); }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function hex(c) { return '#' + [c.r, c.g, c.b].map(function (n) { return Math.round(n).toString(16).padStart(2, '0'); }).join('').toUpperCase(); }
+
+  // ---- renderers --------------------------------------------------------------------
+  function renderColors() {
+    var bg = cssColor('background');
+    var surface = over(cssColor('surface'), bg);
+    var out = '';
+    COLOR_GROUPS.forEach(function (g) {
+      out += '<h3 class="ds-title sg-group-title">' + esc(g[0]) + '</h3><div class="sg-swatches">';
+      g[1].forEach(function (role) {
+        var c = cssColor(role);
+        var solid = over(c, bg);
+        var alpha = c.a < 1;
+        var rBg = ratio(solid, bg), rSf = ratio(solid, surface);
+        var isText = /text|^on-|disabled-fg/.test(role) || role === 'text';
+        var tags = '';
+        if (role === 'on-accent') tags = '<span class="ds-tag">' + num(ratio(cssColor('on-accent'), cssColor('accent'))) + ':1 no accent</span>';
+        else if (role === 'on-danger') tags = '<span class="ds-tag">' + num(ratio(cssColor('on-danger'), cssColor('danger-fill'))) + ':1 no fill</span>';
+        else if (/^(background|surface|surface-2|accent|accent-hover|accent-active|danger-fill)$/.test(role)) tags = '';
+        else tags = '<span class="ds-tag">' + num(rBg) + ':1 no fundo</span>' + (role === 'background' ? '' : ' <span class="ds-tag">' + num(rSf) + ':1 no cartão</span>');
+        var desc = (guide.prose.colors && guide.prose.colors[role]) || ROLE_NOTES[role] || '';
+        out += '<div class="sg-swatch">' +
+          (alpha ? '<span class="sg-swatch__chip sg-swatch__chip--alpha"><i style="background: var(--ds-' + role + ')"></i></span>' : '<span class="sg-swatch__chip" style="background: var(--ds-' + role + ')"></span>') +
+          '<span class="sg-swatch__name">' + esc(role) + (DERIVED.indexOf(role) >= 0 ? ' <span class="ds-muted" style="font-weight: inherit">· derivado</span>' : '') + '</span>' +
+          '<code>--ds-' + esc(role) + '</code><code>' + (alpha ? 'rgb(' + c.r + ' ' + c.g + ' ' + c.b + ' / ' + c.a + ')' : hex(c)) + '</code>' +
+          (tags ? '<span>' + tags + '</span>' : '') +
+          '<p class="sg-swatch__desc">' + md(desc) + '</p></div>';
+        void isText;
+      });
+      out += '</div>';
+    });
+    $('[data-sg-colors]').innerHTML = out;
+
+    var backs = [['Fundo', bg], ['Cartão', surface]];
+    var rows = ['text', 'text-muted', 'accent-text', 'success-text', 'danger-text', 'warning-text', 'info-text', 'disabled-fg'];
+    var t = '<thead><tr><th scope="col">Texto</th>' + backs.map(function (b) { return '<th scope="col" class="is-num">' + b[0] + '</th>'; }).join('') + '</tr></thead><tbody>';
+    rows.forEach(function (role) {
+      var c = cssColor(role);
+      t += '<tr><th scope="row" style="text-transform: none; letter-spacing: normal; font-size: var(--ds-body-sm-size)"><code>' + role + '</code></th>' + backs.map(function (b) {
+        var r = ratio(over(c, b[1]), b[1]);
+        return '<td class="is-num"><span class="sg-ratio"><i aria-hidden="true" style="background:' + hex(b[1]) + ';--_ink:' + hex(over(c, b[1])) + '"></i>' + num(r) + ':1</span></td>';
+      }).join('') + '</tr>';
+    });
+    $('[data-sg-matrix]').innerHTML = t + '</tbody>';
+  }
+
+  function px(v) { return Math.round(parseFloat(v) * 10) / 10; }
+  function renderType() {
+    var vars = guide.vars.reduce(function (o, kv) { o[kv[0]] = kv[1]; return o; }, {});
+    $('[data-sg-type]').innerHTML = TYPE.filter(function (t) { return t[0] !== 'mono' || vars['--ds-mono-family']; }).map(function (t) {
+      var k = '--ds-' + t[0];
+      return '<div class="sg-type__row"><div class="sg-type__meta"><b>' + t[1] + '</b><span>' + esc((vars[k + '-family'] || '').split(',')[0].replace(/"/g, '')) + ' ' + esc(vars[k + '-weight'] || '') + (vars[k + '-style'] === 'italic' ? ' itálico' : '') + '</span><span data-sg-size="' + t[0] + '"></span><span>entrelinha ' + esc(vars[k + '-leading'] || '') + ' · tracking ' + esc(vars[k + '-tracking'] || 'normal') + (vars[k + '-case'] && vars[k + '-case'] !== 'none' ? ' · caixa alta' : '') + '</span></div>' +
+        '<p class="sg-type__sample ' + t[3] + '"' + (t[0] === 'body' ? ' style="font-size: var(--ds-body-size)"' : '') + '>' + t[2] + '</p></div>';
+    }).join('');
+    measureType();
+    var fonts = guide.manifest.fonts;
+    $('[data-sg-fonts]').innerHTML = fonts.map(function (f) {
+      var w = f.weights.concat(f.italic.map(function (x) { return x + ' itálico'; }));
+      return '<div><p class="sg-font__aa" style="font-family: \'' + esc(f.family) + '\'; font-weight: ' + (f.weights[f.weights.length - 1] || 400) + (f.weights.length ? '' : '; font-style: italic') + '">Aa</p><p class="sg-font__name">' + esc(f.family) + '</p><p class="ds-small ds-muted">' + esc(w.join(' · ')) + ' · ' + esc(f.role) + '</p><p class="ds-small ds-muted">Licença SIL OFL 1.1</p></div>';
+    }).join('');
+    $('[data-sg-board-fonts]').innerHTML = fonts.map(function (f) { return '<span><b>' + esc(f.family) + '</b> <span class="ds-muted">' + esc(f.weights.concat(f.italic.map(function (x) { return x + 'i'; })).join(' · ')) + '</span></span>'; }).join('');
+    $('[data-sg-board-count]').textContent = TYPE.filter(function (t) { return t[0] !== 'mono' || vars['--ds-mono-family']; }).length + ' papéis';
+  }
+  function measureType() {
+    $$('[data-sg-size]').forEach(function (el) {
+      var sample = el.closest('.sg-type__row').querySelector('.sg-type__sample');
+      var raw = (guide.vars.filter(function (kv) { return kv[0] === '--ds-' + el.dataset.sgSize + '-size'; })[0] || [])[1] || '';
+      el.textContent = px(getComputedStyle(sample).fontSize) + ' px nesta tela' + (/clamp/.test(raw) ? ' · fluido' : '');
+      el.title = raw;
+    });
+  }
+
+  function renderSpace() {
+    var scale = guide.tokens['space-scale'];
+    $('[data-sg-scale]').innerHTML = Object.keys(scale).map(function (k) {
+      var v = scale[k].$value.value;
+      return '<li><code>' + k + '</code><span class="ds-muted">' + v + ' px</span><i style="width: ' + v * 2 + 'px"></i></li>';
+    }).join('');
+    var vars = guide.vars.reduce(function (o, kv) { o[kv[0]] = kv[1]; return o; }, {});
+    var items = [
+      ['Container', vars['--ds-space-container']], ['Margem lateral', vars['--ds-space-gutter']], ['Espaço entre cartões', vars['--ds-space-gap']],
+      ['Seção no desktop', vars['--ds-space-section']], ['Seção no celular', vars['--ds-space-section-mobile']],
+      ['Alvo mínimo', '44 px'], ['Controle grande', '52 px'], ['Ícones', '16, 20 e 24 px'], ['Foco', '2 px, afastado 3 px'],
+      ['Pontos de quebra', '520, 768, 960 e 1200 px'], ['Camadas', 'fixo 100, menu 200, sobreposição 300, diálogo 400, aviso 500, dica 600'],
+    ];
+    $('[data-sg-layout]').innerHTML = items.map(function (i) { return '<div><dt>' + esc(i[0]) + '</dt><dd><code>' + esc(i[1]) + '</code></dd></div>'; }).join('');
+    $('[data-sg-grid-note]').textContent = 'Container de ' + vars['--ds-space-container'] + ', espaço de ' + vars['--ds-space-gap'] + ' entre colunas; quatro colunas no celular.';
+  }
+
+  function renderShape() {
+    var vars = guide.vars.reduce(function (o, kv) { o[kv[0]] = kv[1]; return o; }, {});
+    $('[data-sg-radii]').innerHTML = guide.vars.filter(function (kv) { return /^--ds-radius-/.test(kv[0]); }).map(function (kv) {
+      return '<div class="sg-shape"><i style="border-radius: ' + esc(kv[1]) + '"></i><b>' + esc(kv[0].replace('--ds-radius-', '')) + '</b><code class="ds-muted">' + esc(kv[1]) + '</code></div>';
+    }).join('') + '<div class="sg-shape"><i style="border-radius: var(--ds-radius-sm); border-width: ' + esc(vars['--ds-border-width'] || '1px') + '"></i><b>borda</b><code class="ds-muted">' + esc(vars['--ds-border-width'] || '1px') + '</code></div>';
+    var m = guide.tokens.material || {};
+    $('[data-sg-material-name]').textContent = LABELS.material[guide.manifest.material] || guide.manifest.material;
+    $('[data-sg-material-note]').textContent = MATERIAL_NOTES[guide.manifest.material] || '';
+    $('[data-sg-material]').innerHTML = Object.keys(m).map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd><code>' + esc(m[k].$value) + '</code></dd></div>'; }).join('');
+  }
+
+  var motion = {};
+  function renderMotion() {
+    var t = guide.tokens.motion;
+    motion = {
+      out: t['ease-out'].$value, inout: t['ease-in-out'].$value,
+      hover: t['duration-hover'].$value.value, reveal: t['duration-reveal'].$value.value, entrance: t['duration-entrance'].$value.value,
+      stagger: t['duration-stagger'].$value.value, press: t['duration-press'].$value.value,
+    };
+    var curve = function (name, b, dur, label) {
+      var P = function (x, y) { return (10 + x * 180) + ' ' + (190 - y * 180); };
+      return '<div class="sg-curve"><p class="ds-title">' + label + '</p><p class="ds-small ds-muted" style="margin: 4px 0 14px"><code>cubic-bezier(' + b.join(', ') + ')</code></p>' +
+        '<svg viewBox="0 0 200 200" aria-hidden="true"><path class="sg-curve__axis" d="M10 10V190H190"/><path class="sg-curve__handle" d="M' + P(0, 0) + 'L' + P(b[0], b[1]) + 'M' + P(1, 1) + 'L' + P(b[2], b[3]) + '"/>' +
+        '<path class="sg-curve__path" d="M' + P(0, 0) + 'C' + P(b[0], b[1]) + ' ' + P(b[2], b[3]) + ' ' + P(1, 1) + '"/></svg>' +
+        '<div class="sg-track"><i data-sg-dot style="transition: translate ' + dur + 'ms cubic-bezier(' + b.join(',') + ')"></i></div></div>';
+    };
+    $('[data-sg-curves]').innerHTML = curve('out', motion.out, motion.reveal, 'Saída (ease-out), ' + motion.reveal + ' ms') + curve('inout', motion.inout, motion.entrance, 'Entrada e saída (ease-in-out), ' + motion.entrance + ' ms');
+    var max = Math.max(motion.entrance, 1200);
+    $('[data-sg-durations]').innerHTML = [['Toque', motion.press], ['Hover e foco', motion.hover], ['Cascata', motion.stagger], ['Revelação', motion.reveal], ['Entrada do hero', motion.entrance]].map(function (d) {
+      return '<li><span>' + d[0] + '</span><code>' + d[1] + ' ms</code><i style="width: ' + (d[1] / max * 100) + '%"></i></li>';
+    }).join('');
+    $('[data-sg-motion-note]').textContent = 'Personalidade ' + (LABELS.motion[guide.manifest.motion] || guide.manifest.motion).toLowerCase() + '. Toda resposta a hover, toque e foco chega em até 400 ms; revelações e entradas são mais longas e param quando o leitor pede menos movimento.';
+    $('[data-sg-stagger-note]').textContent = motion.stagger + ' ms entre um item e o seguinte.';
+  }
+  function replay() {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('[data-sg-dot]').forEach(function (dot) {
+      var w = dot.parentElement.clientWidth - 24;
+      if (reduce) { dot.style.translate = (dot.style.translate === w + 'px 0px' || dot.style.translate === w + 'px') ? '0 0' : w + 'px 0'; return; }
+      dot.style.transitionDuration = '0s';
+      dot.style.translate = '0 0';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { dot.style.transitionDuration = ''; dot.style.translate = w + 'px 0'; }); });
+    });
+    $$('[data-sg-stagger] i').forEach(function (sq, i) {
+      if (reduce) return;
+      sq.style.transition = 'none';
+      sq.style.opacity = '0';
+      sq.style.translate = '0 12px';
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        sq.style.transition = 'opacity ' + motion.reveal + 'ms cubic-bezier(' + motion.out.join(',') + ') ' + (i * motion.stagger) + 'ms, translate ' + motion.reveal + 'ms cubic-bezier(' + motion.out.join(',') + ') ' + (i * motion.stagger) + 'ms';
+        sq.style.opacity = '1';
+        sq.style.translate = '0 0';
+      }); });
+    });
+  }
+
+  function renderIcons() {
+    $('[data-sg-icons]').innerHTML = ICONS.map(function (i) { return '<li><svg viewBox="0 0 24 24" aria-hidden="true">' + i[1] + '</svg>' + esc(i[0]) + '</li>'; }).join('');
+    $('[data-sg-icon-sizes]').innerHTML = [16, 20, 24].map(function (s) { return '<div><svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" aria-hidden="true">' + ICONS[11][1] + '</svg>' + s + ' px</div>'; }).join('');
+  }
+
+  function renderLaws() {
+    $('[data-sg-laws]').innerHTML = lawList(motion).map(function (l, i) {
+      return '<article class="sg-law" id="lei-' + l[0] + '"><span class="sg-law__n">' + String(i + 1).padStart(2, '0') + '</span><h3 class="ds-title">' + esc(l[1]) + '</h3><p class="sg-law__en">' + esc(l[2]) + '</p><p class="ds-muted ds-small">' + esc(l[3]) + '</p><p class="sg-law__here"><b>Neste sistema:</b> ' + esc(l[4]) + ' <a class="ds-link" href="' + l[5] + '">Ver no guia</a></p></article>';
+    }).join('');
+  }
+
+  var GROUPS = [
+    ['Cores', /^--ds-(background|surface|text|line|accent|on-accent|focus|data|success|danger|warning|info|disabled|on-danger)/],
+    ['Tipografia', /^--ds-(display|headline|title|body|label|mono)-/],
+    ['Raios e borda', /^--ds-(radius|border)-/],
+    ['Espaço', /^--ds-space-/],
+    ['Componentes', /^--ds-(button|card|input|badge|nav)-/],
+    ['Sombras', /^--ds-shadow-/],
+    ['Destaque', /^--ds-em-/],
+    ['Material', /^--ds-material/],
+    ['Movimento', /^--ds-(ease|dur)-/],
+    ['Tamanhos, camadas e quebras', /^--ds-(size|layer|breakpoint|tint)/],
+  ];
+  function renderTokens() {
+    var mode = html.dataset.mwMode;
+    var alt = mode === guide.manifest.altMode ? guide.altVars.reduce(function (o, kv) { o[kv[0]] = kv[1]; return o; }, {}) : {};
+    var list = guide.vars.filter(function (kv) { return !/-rgb$/.test(kv[0]); }).map(function (kv) { return [kv[0], alt[kv[0]] || kv[1]]; });
+    var used = {};
+    var rows = '';
+    GROUPS.forEach(function (g) {
+      var items = list.filter(function (kv) { return !used[kv[0]] && g[1].test(kv[0]); });
+      if (!items.length) return;
+      items.forEach(function (kv) { used[kv[0]] = 1; });
+      rows += '<tr class="sg-tokens__group" data-group><td colspan="2">' + esc(g[0]) + ' · ' + items.length + '</td></tr>';
+      rows += items.map(function (kv) {
+        var color = /color|^#|rgb\(|var\(--ds-/.test(kv[1]) && !/shadow|gradient|border|padding|radius|cubic|family/.test(kv[0] + kv[1]) && /^--ds-(background|surface|text|line|accent|on-|focus|data|success|danger|warning|info|disabled|button-.*-(bg|fg)|card-(bg|fg)|input-(bg|fg)|badge-(bg|fg)|nav-(bg|fg)|em-color)/.test(kv[0]);
+        return '<tr data-token="' + esc(kv[0]) + '"><td><button type="button" data-copy="var(' + esc(kv[0]) + ')" aria-label="Copiar ' + esc(kv[0]) + '">' + (color ? '<span class="sg-tokens__chip" style="background: ' + esc(kv[1]) + '"></span>' : '') + '<code>' + esc(kv[0]) + '</code></button></td><td><code>' + esc(kv[1]) + '</code></td></tr>';
+      }).join('');
+    });
+    var rest = list.filter(function (kv) { return !used[kv[0]]; });
+    if (rest.length) rows += '<tr class="sg-tokens__group" data-group><td colspan="2">Outros · ' + rest.length + '</td></tr>' + rest.map(function (kv) { return '<tr data-token="' + esc(kv[0]) + '"><td><button type="button" data-copy="var(' + esc(kv[0]) + ')"><code>' + esc(kv[0]) + '</code></button></td><td><code>' + esc(kv[1]) + '</code></td></tr>'; }).join('');
+    $('[data-sg-tokens]').innerHTML = rows;
+    var count = list.length;
+    $('[data-sg-token-note]').textContent = count + ' variáveis CSS (--ds-*), geradas do DESIGN.md do sistema, e o mesmo conjunto em tokens.json, no formato DTCG. Clique num token para copiar o var().';
+    $('[data-sg-fact="tokens"]').textContent = count + ' variáveis';
+    $('[data-sg-board-colors]').textContent = list.filter(function (kv) { return GROUPS[0][1].test(kv[0]); }).length + ' cores';
+    filterTokens();
+  }
+  function filterTokens() {
+    var q = $('#tok-q').value.trim().toLowerCase();
+    var shown = 0;
+    $$('[data-sg-tokens] tr[data-token]').forEach(function (tr) { var hit = !q || tr.dataset.token.indexOf(q) >= 0 || tr.textContent.toLowerCase().indexOf(q) >= 0; tr.hidden = !hit; if (hit) shown++; });
+    $$('[data-sg-tokens] tr[data-group]').forEach(function (tr) { tr.hidden = !!q; });
+    $('#tok-status').textContent = q ? shown + ' tokens com “' + q + '”.' : '';
+  }
+
+  function renderIdentity() {
+    var m = guide.manifest;
+    var brand = m.collection === 'brand';
+    var name = m.name['pt-BR'];
+    var words = name.split(' ');
+    $('[data-sg-title]').innerHTML = brand ? 'Guia de <em class="ds-em">estilo</em>' : (words.length > 1 ? esc(words.slice(0, -1).join(' ')) + ' <em class="ds-em">' + esc(words[words.length - 1]) + '</em>' : '<em class="ds-em">' + esc(name) + '</em>');
+    $('[data-sg-kicker]').textContent = brand ? 'Estilo de marca' : 'Guia de estilo';
+    $('[data-sg-pitch]').textContent = m.pitch;
+    $('[data-sg-fact="mode"]').textContent = LABELS.mode[m.mode] + (m.altMode ? ' e ' + LABELS.mode[m.altMode].toLowerCase() : '');
+    $('[data-sg-fact="material"]').textContent = LABELS.material[m.material] || m.material;
+    $('[data-sg-fact="motion"]').textContent = LABELS.motion[m.motion] || m.motion;
+    $('[data-sg-fact="emphasis"]').textContent = LABELS.emphasis[m.emphasis] || m.emphasis;
+    $('[data-sg-fact="fonts"]').textContent = m.fonts.map(function (f) { return f.family; }).join(', ');
+    $('[data-sg-em-note]').textContent = 'Estilo “' + (LABELS.emphasis[m.emphasis] || m.emphasis).toLowerCase() + '”: a palavra que carrega a promessa do título ganha o destaque do sistema, uma por título.';
+    var p = guide.prose;
+    $('[data-sg-description]').textContent = (guide.tokens.$description || '').replace(/^[^.]*\.\s*/, '') || m.pitch;
+    $('[data-sg-keywords]').innerHTML = (p.keywords || '').split(/,\s*/).filter(Boolean).map(function (k) { return '<span class="ds-badge">' + esc(k) + '</span>'; }).join('');
+    $('[data-sg-looks]').innerHTML = md(p.looksLike || '');
+    $('[data-sg-never]').innerHTML = md(p.neverLooks || '');
+    var ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>';
+    var no = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    $('[data-sg-dos]').innerHTML = p.dos.map(function (d) { return '<li>' + ok + '<span>' + md(d) + '</span></li>'; }).join('');
+    $('[data-sg-donts]').innerHTML = p.donts.map(function (d) { return '<li>' + no + '<span>' + md(d) + '</span></li>'; }).join('');
+    $('[data-sg-voice]').innerHTML = md(p.voice || '');
+    $('[data-sg-voice-wrap]').hidden = !p.voice;
+    for (var el of $$('[data-ds-name]')) el.textContent = brand ? 'de um estilo de marca' : 'do sistema ' + name;
+    document.title = brand ? 'Guia de estilo · Masterpiece' : 'Guia de estilo ' + name + ' · Masterpiece';
+    $('[data-sg-page]').href = 'index.html?ds=' + encodeURIComponent(id) + (query.get('mode') ? '&mode=' + encodeURIComponent(query.get('mode')) : '');
+    $$('[data-sg-download]').forEach(function (a) { a.href = '../' + id + '/' + a.dataset.sgDownload; a.setAttribute('download', id + '-' + a.dataset.sgDownload); });
+  }
+
+  // ---- behaviour --------------------------------------------------------------------
+  function wire() {
+    // The bar's height (it follows the system's nav padding) places the sticky index and the cover.
+    var bar = $('.sg-bar');
+    var barH = function () { html.style.setProperty('--sg-bar-h', bar.offsetHeight + 'px'); };
+    barH();
+    if ('ResizeObserver' in window) new ResizeObserver(barH).observe(bar);
+    // Mode switch, live.
+    var modes = $('[data-sg-modes]');
+    if (guide.manifest.altMode) {
+      modes.hidden = false;
+      $$('input', modes).forEach(function (input) {
+        input.checked = input.value === html.dataset.mwMode;
+        input.addEventListener('change', function () {
+          html.dataset.mwMode = input.value;
+          $('meta[name="color-scheme"]').content = input.value;
+          var u = new URL(location.href); u.searchParams.set('mode', input.value); history.replaceState(null, '', u);
+          $('[data-sg-page]').href = 'index.html?ds=' + encodeURIComponent(id) + '&mode=' + input.value;
+          renderColors(); renderTokens();
+        });
+      });
+    }
+    // Tabs with arrow keys.
+    var tabs = $$('[data-sg-tabs] [role="tab"]');
+    var select = function (tab) {
+      tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+    };
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+        if (j < 0) return; e.preventDefault(); select(tabs[j]); tabs[j].focus();
+      });
+    });
+    // Chips toggle.
+    $$('[data-sg-chips] .ds-chip').forEach(function (chip) { chip.addEventListener('click', function () { chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') !== 'true'); }); });
+    // Indeterminate.
+    $$('[data-sg-indeterminate]').forEach(function (i) { i.indeterminate = true; });
+    // Postel: phone and money.
+    $$('[data-sg-phone]').forEach(function (input) {
+      input.addEventListener('blur', function () {
+        var d = input.value.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+        if (d.length === 11) input.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+        else if (d.length === 10) input.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+      });
+    });
+    $$('[data-sg-money]').forEach(function (input) {
+      var fmt = function () {
+        var s = input.value.trim().replace(/[^\d.,]/g, '');
+        if (!s) return;
+        var dec = /[.,]\d{1,2}$/.test(s) ? s.slice(-3).replace(/^\d/, '').match(/[.,]\d+$/)[0] : '';
+        var whole = s.slice(0, s.length - dec.length).replace(/[.,]/g, '');
+        var v = parseFloat(whole + (dec ? '.' + dec.slice(1) : ''));
+        if (!isNaN(v)) input.value = v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      };
+      input.addEventListener('blur', fmt);
+      fmt();
+    });
+    // Counter.
+    $$('[data-sg-count]').forEach(function (t) { var out = document.getElementById(t.dataset.sgCount); var up = function () { out.textContent = t.value.length + ' de ' + t.maxLength; }; t.addEventListener('input', up); up(); });
+    // Range.
+    $$('[data-sg-range]').forEach(function (r) {
+      var out = $('[data-sg-range-out]');
+      var up = function () { r.style.setProperty('--_p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); out.textContent = 'R$ ' + r.value + ' mil'; };
+      r.addEventListener('input', up); up();
+    });
+    // Toast.
+    $('[data-sg-toast]').addEventListener('click', function () {
+      var region = $('[data-sg-toasts]');
+      var t = document.createElement('div');
+      t.className = 'ds-toast';
+      t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><div><p class="ds-toast__title">Relatório enviado</p><p class="ds-muted">A equipe recebe por e-mail em instantes.</p></div><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      t.querySelector('button').addEventListener('click', function () { t.remove(); });
+      region.appendChild(t);
+      setTimeout(function () { t.remove(); }, 6000);
+    });
+    // Menu.
+    var trigger = $('[data-sg-menu]'), menu = $('#sg-menu');
+    var close = function () { menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); };
+    trigger.addEventListener('click', function () { var open = menu.hidden; menu.hidden = !open; trigger.setAttribute('aria-expanded', open); if (open) menu.querySelector('[role="menuitem"]').focus(); });
+    menu.addEventListener('keydown', function (e) {
+      var items = $$('[role="menuitem"]', menu), i = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') { close(); trigger.focus(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); }
+    });
+    menu.addEventListener('click', function (e) { if (e.target.closest('[role="menuitem"]')) { close(); trigger.focus(); } });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('.sg-menu-anchor')) close(); });
+    // Dialog.
+    var dialog = $('#sg-dialog');
+    $('[data-sg-dialog-open]').addEventListener('click', function () { if (dialog.showModal) dialog.showModal(); });
+    // Motion.
+    $('[data-sg-replay]').addEventListener('click', replay);
+    // Tokens.
+    $('#tok-q').addEventListener('input', filterTokens);
+    $('[data-sg-tokens]').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-copy]');
+      if (!b) return;
+      var done = function () { $('#tok-status').textContent = b.dataset.copy + ' copiado.'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, function () { $('#tok-status').textContent = b.dataset.copy; });
+      else $('#tok-status').textContent = b.dataset.copy;
+    });
+    // Index: the section in view.
+    var links = $$('.sg-toc a');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          links.forEach(function (a) { var on = a.getAttribute('href') === '#' + en.target.id; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      $$('.sg-sec').forEach(function (s) { io.observe(s); });
+    }
+    var pending = 0;
+    addEventListener('resize', function () { cancelAnimationFrame(pending); pending = requestAnimationFrame(measureType); });
+  }
+
+  // ---- start ------------------------------------------------------------------------
+  var guide;
+  var loaded = function (el) { return new Promise(function (done) { if (el.tagName === 'LINK' ? el.sheet : window.MasterpieceStyleGuide) return done(); el.addEventListener('load', done, { once: true }); el.addEventListener('error', done, { once: true }); }); };
+  window.specimenReady = loaded(document.getElementById('ds-guide')).then(function () {
+    guide = window.MasterpieceStyleGuide;
+    if (!guide || guide.id !== id) throw new Error('"' + id + '" has no guide.js (run tools/build.ts)');
+    var m = guide.manifest;
+    html.dataset.mwMaterial = m.material;
+    var requested = query.get('mode');
+    var mode = requested && requested === m.altMode ? requested : m.mode;
+    html.dataset.mwMode = mode;
+    html.dataset.mwEm = m.emphasis || 'italic';
+    $('meta[name="color-scheme"]').content = mode;
+    var sheets = [document.getElementById('ds-tokens')];
+    var add = function (href) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); sheets.push(l); };
+    add(m.fontsHref);
+    if (m.motif) add('../' + m.motif);
+    return Promise.all(sheets.map(loaded)).then(function () {
+      return Promise.all(m.fonts.reduce(function (all, f) {
+        return all.concat(f.weights.map(function (w) { return w + ' 1em "' + f.family + '"'; }), f.italic.map(function (w) { return 'italic ' + w + ' 1em "' + f.family + '"'; }));
+      }, []).map(function (spec) { return document.fonts.load(spec).catch(function () { return null; }); }));
+    }).then(function () { return document.fonts.ready; }).then(function () {
+      document.body.appendChild(probe);
+      renderIdentity(); renderType(); renderSpace(); renderShape(); renderMotion(); renderIcons(); renderLaws(); renderColors(); renderTokens(); wire();
+      return m;
+    });
+  });
+  window.specimenReady
+    .then(function () { html.dataset.specimen = 'ready'; if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); } })
+    .catch(function (err) { html.dataset.specimen = 'error'; console.error(err); });
+})();
+</script>
+<script>
+  // Inside the "Ver ao vivo" dialog of the library: Esc pressed here closes the dialog of the parent page.
+  if (window.parent !== window) addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') window.parent.postMessage({ type: 'mw-specimen-escape' }, '*');
+  });
+</script>
+</body>
+</html>

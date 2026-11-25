@@ -1,0 +1,57 @@
+/* Sentry: signature motif. The keyword of the title wrapped in a lime chip,
+   as a syntax highlight; a faint starfield behind the product of the hero; a
+   lime squiggle in place of the divider; buttons in caps with a console
+   cadence. No mascots, no stickers. */
+
+/* The lime chip: midnight ink on lime, 4 px corners, hugging the cap height.
+   One chip per line when the word wraps. Same in both modes. */
+[data-mw-ds="sentry"] .ds-em {
+  background: #c2ef4e;
+  color: #1f1633;
+  padding-inline: .14em;
+  margin-inline: -.04em;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+}
+
+/* Buttons speak like a console prompt. */
+[data-mw-ds="sentry"] .ds-btn {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .015em;
+}
+
+/* The starfield: white pinpricks at three tile sizes, so the pattern never
+   lines up. Only behind the product, only on wide screens, only on the dark. */
+@media (min-width: 960px) {
+  [data-mw-ds="sentry"] .ds-motif--hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.4px 1.4px at 31px 47px, rgb(255 255 255 / .75), transparent),
+      radial-gradient(1px 1px at 113px 19px, rgb(255 255 255 / .6), transparent),
+      radial-gradient(1.8px 1.8px at 71px 131px, rgb(255 255 255 / .55), transparent),
+      radial-gradient(1px 1px at 157px 89px, rgb(255 255 255 / .5), transparent);
+    background-size: 173px 151px, 227px 199px, 311px 263px, 197px 239px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 46%, #000 62%);
+            mask-image: linear-gradient(90deg, transparent 46%, #000 62%);
+    pointer-events: none;
+  }
+}
+[data-mw-ds="sentry"][data-mw-mode="light"] .ds-motif--hero::before,
+[data-mw-ds="sentry"] [data-mw-mode="light"] .ds-motif--hero::before { display: none; }
+
+/* The lime squiggle: a 3 px wave in place of the hairline divider. */
+[data-mw-ds="sentry"] .ds-rule {
+  height: 12px;
+  border-top: 0;
+  background: #c2ef4e;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 6q6-6 12 0t12 0' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") left center / 24px 12px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 6q6-6 12 0t12 0' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") left center / 24px 12px repeat-x;
+}
+
+/* Product panels in the hero take the 18 px frame and lean a little. */
+[data-mw-ds="sentry"] .ds-visual .ds-card { border-radius: var(--ds-radius-xl); }
+[data-mw-ds="sentry"] .ds-visual__backdrop { display: none; }

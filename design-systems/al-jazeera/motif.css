@@ -1,0 +1,31 @@
+/* Al Jazeera: signature motif. The short orange bar that opens every section
+   label, set on the left edge of each card at the height of its first line,
+   and the orange underline of the headline's emphasised word (the emphasis
+   token). On the network surface (dark mode) both turn to the network gold:
+   the two families never share a screen. Bars and lines only. */
+
+[data-mw-ds="al-jazeera"] {
+  --aj-bar: #fa9000;
+}
+[data-mw-ds="al-jazeera"][data-mw-mode="dark"],
+[data-mw-ds="al-jazeera"] [data-mw-mode="dark"] {
+  --aj-bar: #dba200;
+}
+
+/* The section bar: 8 px wide, flush against the card's left edge. */
+[data-mw-ds="al-jazeera"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: -1px;
+  width: 8px;
+  height: 24px;
+  background: var(--aj-bar);
+}
+
+/* On the network surface the emphasised word is underlined in gold. */
+[data-mw-ds="al-jazeera"][data-mw-mode="dark"][data-mw-em="underline"] .ds-em,
+[data-mw-ds="al-jazeera"] [data-mw-mode="dark"][data-mw-em="underline"] .ds-em,
+[data-mw-ds="al-jazeera"][data-mw-em="underline"] [data-mw-mode="dark"] .ds-em {
+  text-decoration-color: var(--aj-bar);
+}

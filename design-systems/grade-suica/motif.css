@@ -1,0 +1,68 @@
+/* Grade Suíça: signature motif. The grid shows itself: the twelve columns of
+   the container drawn as hairlines through the hero, one red square sitting on
+   the last column, a red square marker in the corner of every module and a
+   ruler with column ticks as the divider between sections. */
+
+/* Hero: the 12 columns, aligned to the container, plus the red square. The
+   hairlines stay light (line-strong at 20 %) so text crossing them keeps 4.5:1. */
+[data-mw-ds="grade-suica"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+  --_period: calc((100% + var(--ds-space-gap)) / 12);
+  --_col: calc(var(--_period) - var(--ds-space-gap));
+  inset: 0 max(var(--ds-space-gutter), calc((100% - var(--ds-space-container)) / 2));
+  background:
+    repeating-linear-gradient(90deg,
+      rgb(var(--ds-line-strong-rgb) / .2) 0 1px, transparent 1px calc(var(--_col) - 1px),
+      rgb(var(--ds-line-strong-rgb) / .2) calc(var(--_col) - 1px) var(--_col), transparent var(--_col) var(--_period));
+}
+[data-mw-ds="grade-suica"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: calc((100% - 11 * var(--ds-space-gap)) / 12);
+  aspect-ratio: 1;
+  background: var(--ds-accent);
+}
+@media (max-width: 767px) {
+  /* Four columns on a phone; the square shrinks with them. */
+  [data-mw-ds="grade-suica"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+    --_period: calc((100% + var(--ds-space-gap)) / 4);
+  }
+  [data-mw-ds="grade-suica"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after { top: 16px; width: 40px; }
+}
+
+/* The module marker: a 14 px red square in the top-left corner. */
+[data-mw-ds="grade-suica"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--ds-accent);
+  pointer-events: none;
+}
+
+/* Ruler: a black hairline with a tick at both edges of each of the 12 columns. */
+[data-mw-ds="grade-suica"] .ds-rule {
+  --_period: calc((100% + var(--ds-space-gap)) / 12);
+  --_col: calc(var(--_period) - var(--ds-space-gap));
+  height: 9px;
+  border-top: 1px solid var(--ds-text);
+  background:
+    repeating-linear-gradient(90deg,
+      var(--ds-text) 0 1px, transparent 1px calc(var(--_col) - 1px),
+      var(--ds-text) calc(var(--_col) - 1px) var(--_col), transparent var(--_col) var(--_period))
+    0 0 / 100% 8px no-repeat;
+}
+
+/* Closing band (red): the columns again, in white at low strength. */
+[data-mw-ds="grade-suica"] :has(> .ds-motif):not(:has(.ds-display, .ds-card)) > .ds-motif {
+  --_period: calc((100% + var(--ds-space-gap)) / 12);
+  --_col: calc(var(--_period) - var(--ds-space-gap));
+  inset: 0 max(var(--ds-space-gutter), calc((100% - var(--ds-space-container)) / 2));
+  background:
+    repeating-linear-gradient(90deg,
+      rgb(var(--ds-on-accent-rgb) / .07) 0 1px, transparent 1px calc(var(--_col) - 1px),
+      rgb(var(--ds-on-accent-rgb) / .07) calc(var(--_col) - 1px) var(--_col), transparent var(--_col) var(--_period));
+}

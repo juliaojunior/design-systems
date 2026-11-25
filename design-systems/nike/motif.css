@@ -1,0 +1,10 @@
+/* Nike: signature motif. The campaign tile: behind the visual of the hero, a
+   flat black plate with square corners, edge to edge of the column, where the
+   cards land without a shadow, as product shots pinned on a campaign board.
+   The giant condensed headline beside it does the rest. */
+[data-mw-ds="nike"] .ds-visual__backdrop {
+  inset: -6% -4% -8% -2%;
+  background: #111111;
+  -webkit-mask-image: none;
+  mask-image: none;
+}

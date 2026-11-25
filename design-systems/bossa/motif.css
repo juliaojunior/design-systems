@@ -1,0 +1,88 @@
+/* Bossa: signature motif. An early-1960s record sleeve built from two shapes
+   only: a black square standing for the high-contrast photograph (a soft
+   halftone in it, no image) and red dots in three sizes on one diagonal, the
+   big one bleeding over the square's corner. The call to action shows a
+   record half out of its sleeve. Nothing else: the sleeve is economical. */
+
+[data-mw-ds="bossa"] {
+  --bs-square: min(540px, 38vw);
+  --bs-right: 2vw;
+  --bs-top: 128px;
+}
+
+/* Hero: the square (its colour is the text role, so it turns paper-white in
+   the dark mode), the halftone light, and the three dots. */
+[data-mw-ds="bossa"] .ds-motif--hero::before,
+[data-mw-ds="bossa"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  right: var(--bs-right);
+  top: var(--bs-top);
+  width: var(--bs-square);
+  aspect-ratio: 1;
+}
+[data-mw-ds="bossa"] .ds-motif--hero::before { background: var(--ds-text); }
+[data-mw-ds="bossa"] .ds-motif--hero::after {
+  background: radial-gradient(circle, rgb(var(--ds-background-rgb) / .5) 1.3px, transparent 1.8px) 0 0 / 7px 7px;
+  -webkit-mask-image: radial-gradient(58% 52% at 64% 40%, #000, transparent 72%);
+  mask-image: radial-gradient(58% 52% at 64% 40%, #000, transparent 72%);
+}
+[data-mw-ds="bossa"] .ds-motif--hero {
+  background:
+    radial-gradient(circle closest-side, var(--ds-accent) 98%, transparent) right calc(var(--bs-right) + var(--bs-square) - 70px) top calc(var(--bs-top) - 70px) / 140px 140px no-repeat,
+    radial-gradient(circle closest-side, var(--ds-accent) 96%, transparent) right calc(var(--bs-right) + var(--bs-square) + 118px) top calc(var(--bs-top) + 176px) / 32px 32px no-repeat,
+    radial-gradient(circle closest-side, var(--ds-accent) 92%, transparent) right calc(var(--bs-right) + var(--bs-square) + 152px) top calc(var(--bs-top) + 262px) / 12px 12px no-repeat;
+}
+/* Between 960 and 1199 px the gap between the columns is too narrow for the
+   trail: only the big dot stays. */
+@media (min-width: 960px) and (max-width: 1199px) {
+  [data-mw-ds="bossa"] .ds-motif--hero {
+    background: radial-gradient(circle closest-side, var(--ds-accent) 98%, transparent) right calc(var(--bs-right) + var(--bs-square) - 70px) top calc(var(--bs-top) - 70px) / 140px 140px no-repeat;
+  }
+}
+@media (max-width: 959px) {
+  [data-mw-ds="bossa"] { --bs-square: 78vw; --bs-right: 0px; }
+  [data-mw-ds="bossa"] .ds-motif--hero::before,
+  [data-mw-ds="bossa"] .ds-motif--hero::after { top: auto; bottom: 40px; }
+  [data-mw-ds="bossa"] .ds-motif--hero {
+    background:
+      radial-gradient(circle closest-side, var(--ds-accent) 98%, transparent) right calc(78vw - 42px) bottom calc(40px + 78vw - 42px) / 84px 84px no-repeat,
+      radial-gradient(circle closest-side, var(--ds-accent) 92%, transparent) left 4vw bottom calc(40px + 30vw) / 14px 14px no-repeat;
+  }
+}
+
+/* Divider: a hairline that starts with a red dot. */
+[data-mw-ds="bossa"] .ds-rule {
+  height: 12px;
+  border: 0;
+  background:
+    radial-gradient(circle closest-side, var(--ds-accent) 92%, transparent) 0 0 / 12px 12px no-repeat,
+    linear-gradient(var(--ds-text), var(--ds-text)) 0 5px / 100% 1.5px no-repeat;
+}
+
+/* Call to action (red): a record half out of the sleeve, on the right, black
+   with its grooves and a paper label. Hidden where it would reach the text. */
+[data-mw-ds="bossa"] .ds-motif--band {
+  background:
+    radial-gradient(circle, var(--ds-background) 0 13%, #111 13.5% 15%, transparent 15.5%) right -230px center / 560px 560px no-repeat,
+    repeating-radial-gradient(circle, #111 0 3px, #222 3px 4px) right -230px center / 560px 560px no-repeat;
+  -webkit-mask-image: radial-gradient(circle 280px at calc(100% + 50px) 50%, #000 99%, transparent 100%);
+  mask-image: radial-gradient(circle 280px at calc(100% + 50px) 50%, #000 99%, transparent 100%);
+}
+@media (max-width: 1099px) {
+  [data-mw-ds="bossa"] .ds-motif--band { display: none; }
+}
+
+/* Emphasis: no colour on the word; a red dot floats over its last letter,
+   like an accent over the last note. */
+[data-mw-ds="bossa"] .ds-em { position: relative; }
+[data-mw-ds="bossa"] .ds-em::after {
+  content: "";
+  position: absolute;
+  right: -.2em;
+  top: .3em;
+  width: .2em;
+  height: .2em;
+  border-radius: 50%;
+  background: var(--ds-accent);
+}

@@ -1,0 +1,480 @@
+/* Base layer of a delivered page, or of one section, built in a design system
+   from this library. Load order: the system's <id>/tokens.css, the Google
+   Fonts link from its manifest.json, then this file (and
+   lib/primitives/ds-bridge.css when the page uses primitives).
+
+   Markup contract (values from the system's manifest.json):
+     <html data-mw-ds="<id>"                     the whole page in the system
+           data-mw-mode="light|dark"             the mode shown (a section can
+                                                 switch with its own data-mw-mode)
+           data-mw-material="<material>"         the preset that sets --mw-surface-*
+                                                 (lib/primitives/surface.css and friends)
+           data-mw-em="<emphasis>">              the emphasis style: italic | accent |
+                                                 highlight | underline | outline | glow |
+                                                 gradient | none (a variable cannot
+                                                 switch rules, so the style rides on
+                                                 an attribute, set once on the root)
+     <body class="ds-page">                      the page texture hook (.ds-page::before)
+     <div class="ds-motif" aria-hidden="true">   first child of the hero and of the
+                                                 sections that carry the motif
+     <hr class="ds-rule" aria-hidden="true">     the decorative divider between sections
+     <em class="ds-em">                          the emphasised word of a title
+   The optional <id>/motif.css styles those hooks and nothing else.
+
+   Everything reads --ds-* roles; nothing here holds a colour of its own. Text
+   uses only roles the build holds to 4.5:1 (text, text-muted, accent-text,
+   on-accent, and each component's own text colour on its own fill). */
+
+/* ---- Page and section ---- */
+
+[data-mw-ds],
+[data-mw-ds] [data-mw-mode] {
+  background-color: var(--ds-background);
+  color: var(--ds-text);
+}
+
+/* Body type on <body> (not on <html>, so 1rem stays the browser's base), or
+   on the section that carries the system. */
+html[data-mw-ds] > body,
+[data-mw-ds]:not(html) {
+  font-family: var(--ds-body-family);
+  font-size: var(--ds-body-size);
+  font-weight: var(--ds-body-weight);
+  line-height: var(--ds-body-leading);
+  letter-spacing: var(--ds-body-tracking);
+  font-style: var(--ds-body-style);
+}
+
+[data-mw-ds][data-mw-mode="dark"], [data-mw-ds] [data-mw-mode="dark"] { color-scheme: dark; }
+[data-mw-ds][data-mw-mode="light"], [data-mw-ds] [data-mw-mode="light"] { color-scheme: light; }
+
+/* ---- Type ---- */
+
+.ds-display {
+  font-family: var(--ds-display-family);
+  font-size: var(--ds-display-size);
+  font-weight: var(--ds-display-weight);
+  line-height: var(--ds-display-leading);
+  letter-spacing: var(--ds-display-tracking);
+  font-style: var(--ds-display-style);
+  text-transform: var(--ds-display-case);
+  text-wrap: balance;
+}
+
+.ds-headline {
+  font-family: var(--ds-headline-family);
+  font-size: var(--ds-headline-size);
+  font-weight: var(--ds-headline-weight);
+  line-height: var(--ds-headline-leading);
+  letter-spacing: var(--ds-headline-tracking);
+  font-style: var(--ds-headline-style);
+  text-transform: var(--ds-headline-case);
+  text-wrap: balance;
+}
+
+.ds-title {
+  font-family: var(--ds-title-family);
+  font-size: var(--ds-title-size);
+  font-weight: var(--ds-title-weight);
+  line-height: var(--ds-title-leading);
+  letter-spacing: var(--ds-title-tracking);
+  font-style: var(--ds-title-style);
+  text-transform: var(--ds-title-case);
+  text-wrap: balance;
+}
+
+/* The paragraph under a headline: body type a step up, in the secondary ink. */
+.ds-lead {
+  font-family: var(--ds-body-family);
+  font-size: calc(var(--ds-body-size) * 1.2);
+  font-weight: var(--ds-body-weight);
+  line-height: calc(var(--ds-body-leading) * .94);
+  letter-spacing: var(--ds-body-tracking);
+  color: var(--ds-text-muted);
+  text-wrap: pretty;
+}
+
+.ds-label {
+  font-family: var(--ds-label-family);
+  font-size: var(--ds-label-size);
+  font-weight: var(--ds-label-weight);
+  line-height: var(--ds-label-leading);
+  letter-spacing: var(--ds-label-tracking);
+  font-style: var(--ds-label-style);
+  text-transform: var(--ds-label-case);
+}
+
+.ds-small {
+  font-family: var(--ds-body-sm-family);
+  font-size: var(--ds-body-sm-size);
+  font-weight: var(--ds-body-sm-weight);
+  line-height: var(--ds-body-sm-leading);
+  letter-spacing: var(--ds-body-sm-tracking);
+}
+
+/* Secondary text. On a card it takes the material's muted ink, which on glass
+   is the full ink: secondary text over an unknown backdrop would not hold 4.5:1. */
+.ds-muted { color: var(--ds-text-muted); }
+.ds-card .ds-muted { color: var(--mw-surface-ink-muted, var(--ds-text-muted)); }
+
+/* mono is optional in a system: without it, the platform's monospace. */
+.ds-mono {
+  font-family: var(--ds-mono-family, ui-monospace, Menlo, Consolas, monospace);
+  font-size: var(--ds-mono-size, .875em);
+  font-weight: var(--ds-mono-weight, 400);
+  line-height: var(--ds-mono-leading, 1.5);
+  letter-spacing: var(--ds-mono-tracking, normal);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Emphasis: the word a title leans on (data-mw-em on the root) ----
+   Colours come from the token: --ds-em-color (the word's ink), --ds-em-mark
+   (marker, underline, stroke or glow), --ds-em-gradient (gradient fill). The
+   build holds the ink to 4.5:1 on the page (on the marker for highlight), the
+   stroke for outline and every stop for gradient. Without data-mw-em the word
+   is the italic of the title's own family. */
+
+.ds-em { font-style: italic; }
+[data-mw-em] .ds-em { font-style: normal; }
+
+[data-mw-em="italic"] .ds-em {
+  font-family: var(--ds-em-family, var(--ds-display-family));
+  font-style: italic;
+  color: var(--ds-em-color);
+}
+
+[data-mw-em="accent"] .ds-em { color: var(--ds-em-color, var(--ds-accent-text)); }
+
+/* A marker stroke behind the lower part of the word, its ends slanted; each
+   line of a wrapped word gets its own stroke and padding. */
+[data-mw-em="highlight"] .ds-em {
+  color: var(--ds-em-color);
+  padding-inline: .14em;
+  margin-inline: -.06em;
+  background-image: linear-gradient(104deg, transparent .1em, var(--ds-em-mark) .1em, var(--ds-em-mark) calc(100% - .1em), transparent calc(100% - .1em));
+  background-repeat: no-repeat;
+  background-size: 100% .58em;
+  background-position: 0 86%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+[data-mw-em="underline"] .ds-em {
+  color: var(--ds-em-color);
+  text-decoration-line: underline;
+  text-decoration-color: var(--ds-em-mark);
+  text-decoration-thickness: max(3px, .07em);
+  text-underline-offset: .12em;
+  text-decoration-skip-ink: none;
+}
+
+/* Hollow letters drawn by the stroke. Where text-stroke is missing, and under
+   forced colours, the word is solid in the stroke colour (held to 4.5:1). */
+[data-mw-em="outline"] .ds-em { color: var(--ds-em-mark); }
+@supports (-webkit-text-stroke: 1px) {
+  [data-mw-em="outline"] .ds-em {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: max(1.5px, .028em) var(--ds-em-mark);
+  }
+}
+
+[data-mw-em="glow"] .ds-em {
+  color: var(--ds-em-color, var(--ds-accent-text));
+  text-shadow: 0 0 .06em var(--ds-em-mark), 0 0 .38em var(--ds-em-mark);
+}
+
+/* The gradient shows through the letters; without background-clip: text, and
+   under forced colours, the word is solid in its ink. */
+[data-mw-em="gradient"] .ds-em { color: var(--ds-em-color, var(--ds-accent-text)); }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  [data-mw-em="gradient"] .ds-em {
+    background-image: var(--ds-em-gradient, linear-gradient(var(--ds-em-color, var(--ds-accent-text)), var(--ds-em-color, var(--ds-accent-text))));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
+[data-mw-em="none"] .ds-em { color: inherit; }
+
+@media (forced-colors: active) {
+  [data-mw-em] .ds-em {
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+    -webkit-text-stroke: 0;
+    background: none;
+  }
+}
+
+/* Secondary text. On a card it takes the material's muted ink, which on glass
+   is the full ink: secondary text over an unknown backdrop would not hold 4.5:1. */
+.ds-muted { color: var(--ds-text-muted); }
+.ds-card .ds-muted { color: var(--mw-surface-ink-muted, var(--ds-text-muted)); }
+
+/* mono is optional in a system: without it, the platform's monospace. */
+.ds-mono {
+  font-family: var(--ds-mono-family, ui-monospace, Menlo, Consolas, monospace);
+  font-size: var(--ds-mono-size, .875em);
+  font-weight: var(--ds-mono-weight, 400);
+  line-height: var(--ds-mono-leading, 1.5);
+  letter-spacing: var(--ds-mono-tracking, normal);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The emphasised word of a title: the system's contrast style. Default: the
+   italic of the surrounding family, same colour (serif-italic in a serif
+   title). A system sets --ds-em-style, --ds-em-family, --ds-em-weight or
+   --ds-em-color; one left unset inherits from the title. The other styles the
+   library's systems describe use --ds-em-bg and --ds-em-pad (highlight, block,
+   inverse, cut-out), --ds-em-stroke (outline), --ds-em-shadow (glow) and
+   --ds-em-clip: text with a gradient --ds-em-bg and a transparent colour
+   (gradient or chrome text). Unset, each one does nothing. */
+.ds-em {
+  font-style: var(--ds-em-style, italic);
+  font-family: var(--ds-em-family);
+  font-weight: var(--ds-em-weight);
+  color: var(--ds-em-color);
+  background: var(--ds-em-bg);
+  -webkit-background-clip: var(--ds-em-clip);
+  background-clip: var(--ds-em-clip);
+  padding-inline: var(--ds-em-pad);
+  -webkit-text-stroke: var(--ds-em-stroke);
+  text-shadow: var(--ds-em-shadow);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---- Links and focus ---- */
+
+:where([data-mw-ds]) :where(a:not([class])),
+.ds-link {
+  color: var(--ds-accent-text);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: text-decoration-thickness var(--ds-dur-hover) var(--ds-ease-out);
+}
+:where([data-mw-ds]) :where(a:not([class])):hover,
+.ds-link:hover { text-decoration-thickness: 2px; }
+
+/* 2 px in the focus role, 3 px away. On a filled band (accent, inverse),
+   set --ds-focus to the band's ink so the ring keeps 3:1 there. */
+:where([data-mw-ds]) :focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 3px;
+}
+
+/* ---- Buttons: 44 × 44 px at least ---- */
+
+.ds-btn {
+  --_bg: var(--ds-button-primary-bg);
+  --_fg: var(--ds-button-primary-fg);
+  --_border: var(--ds-button-primary-border, 0);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: var(--ds-button-primary-padding);
+  border: var(--_border);
+  border-radius: var(--ds-button-primary-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: var(--ds-button-primary-shadow, none);
+  font-family: var(--ds-label-family);
+  font-size: var(--ds-body-sm-size);
+  font-weight: var(--ds-label-weight);
+  line-height: 1.2;
+  letter-spacing: .01em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate var(--ds-dur-hover) var(--ds-ease-out),
+    box-shadow var(--ds-dur-hover) var(--ds-ease-out),
+    background-color var(--ds-dur-hover) var(--ds-ease-out);
+}
+
+.ds-btn--secondary {
+  --_bg: var(--ds-button-secondary-bg, transparent);
+  --_fg: var(--ds-button-secondary-fg, var(--ds-text));
+  --_border: var(--ds-button-secondary-border, var(--ds-border-width) solid var(--ds-line-strong));
+  padding: var(--ds-button-secondary-padding, var(--ds-button-primary-padding));
+  border-radius: var(--ds-button-secondary-radius, var(--ds-button-primary-radius));
+  box-shadow: var(--ds-button-secondary-shadow, none);
+}
+
+/* A link with a button's target size: no fill, no border. */
+.ds-btn--ghost {
+  --_bg: transparent;
+  --_fg: var(--ds-accent-text);
+  --_border: 0;
+  padding: var(--ds-button-secondary-padding, var(--ds-button-primary-padding));
+  box-shadow: none;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+}
+
+.ds-btn__arrow { display: inline-block; transition: translate var(--ds-dur-hover) var(--ds-ease-out); }
+
+@media (hover: hover) {
+  .ds-btn:hover { translate: 0 -1px; box-shadow: var(--ds-shadow-raised); }
+  .ds-btn:hover .ds-btn__arrow { translate: 3px 0; }
+  .ds-btn--secondary:hover { --_bg: var(--ds-surface); --_fg: var(--ds-text); }
+  .ds-btn--ghost:hover { translate: none; box-shadow: none; text-decoration-thickness: 2px; }
+}
+.ds-btn:active { translate: 0 0; }
+
+/* ---- Card: the system's material ----
+   The material presets set --mw-surface-*; before they exist, or for a system
+   without one, the card component of the system draws it. Sheen and texture
+   are background layers over the fill, the inner shadow joins the outer one
+   (an outer shadow of none voids the pair, as the presets intend), and
+   ::before / ::after stay free for the system's motif.css. */
+
+.ds-card {
+  --_card-fill: var(--mw-surface-bg, var(--ds-card-bg, var(--ds-surface)));
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: var(--ds-card-padding, 24px);
+  border: var(--mw-surface-edge, var(--ds-card-border, 0));
+  border-radius: var(--mw-surface-radius, var(--ds-card-radius, var(--ds-radius-md)));
+  background: var(--mw-surface-sheen, none), var(--mw-surface-texture, none), var(--_card-fill);
+  color: var(--mw-surface-ink, var(--ds-card-fg, var(--ds-text)));
+  box-shadow: var(--mw-surface-shadow-in, 0 0 #0000), var(--mw-surface-shadow, var(--ds-card-shadow, var(--ds-shadow-card, 0 0 #0000)));
+  -webkit-backdrop-filter: var(--mw-surface-filter, none);
+  backdrop-filter: var(--mw-surface-filter, none);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .ds-card { --_card-fill: var(--mw-surface-bg-solid, var(--mw-surface-bg, var(--ds-card-bg, var(--ds-surface)))); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ds-card {
+    --_card-fill: var(--mw-surface-bg-solid, var(--mw-surface-bg, var(--ds-card-bg, var(--ds-surface))));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---- Input ---- */
+
+.ds-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: var(--ds-input-padding);
+  border: var(--ds-input-border, var(--ds-border-width) solid var(--ds-line-strong));
+  border-radius: var(--ds-input-radius);
+  background: var(--ds-input-bg);
+  color: var(--ds-input-fg);
+  font-family: var(--ds-body-family);
+  font-size: max(16px, var(--ds-body-sm-size));
+  line-height: 1.4;
+}
+.ds-input::placeholder { color: var(--ds-text-muted); opacity: 1; }
+
+/* ---- Badge ---- */
+
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  padding: var(--ds-badge-padding);
+  border: var(--ds-badge-border, 0);
+  border-radius: var(--ds-badge-radius);
+  background: var(--ds-badge-bg);
+  color: var(--ds-badge-fg);
+  font-family: var(--ds-label-family);
+  font-size: var(--ds-label-size);
+  font-weight: var(--ds-label-weight);
+  line-height: var(--ds-label-leading);
+  letter-spacing: var(--ds-label-tracking);
+  text-transform: var(--ds-label-case);
+  white-space: nowrap;
+}
+
+/* ---- Nav ---- */
+
+.ds-nav {
+  padding: var(--ds-nav-padding);
+  border-block-end: var(--ds-nav-border, var(--ds-border-width) solid var(--ds-line));
+  background: var(--ds-nav-bg);
+  color: var(--ds-nav-fg);
+  box-shadow: var(--ds-nav-shadow, none);
+}
+
+.ds-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: .3em;
+}
+.ds-nav__link:hover { text-decoration-line: underline; text-decoration-thickness: 1px; }
+
+/* ---- Layout ---- */
+
+.ds-container {
+  box-sizing: border-box;
+  width: min(100% - 2 * var(--ds-space-gutter), var(--ds-space-container));
+  margin-inline: auto;
+}
+
+.ds-section { padding-block: var(--ds-space-section-mobile); }
+@media (min-width: 960px) {
+  .ds-section { padding-block: var(--ds-space-section); }
+}
+
+/* ---- Motif hooks (styled by <id>/motif.css) ----
+   .ds-page::before is a fixed layer behind everything (page texture); a
+   .ds-motif fills its section under the content; .ds-rule is the divider,
+   a hairline in line until the motif redraws it. */
+
+.ds-page { isolation: isolate; }
+.ds-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ds-motif {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+:where(:has(> .ds-motif)) { position: relative; isolation: isolate; }
+:where(:has(> .ds-motif) > :not(.ds-motif)) { position: relative; z-index: 1; }
+
+.ds-rule {
+  display: block;
+  box-sizing: border-box;
+  width: min(100% - 2 * var(--ds-space-gutter), var(--ds-space-container));
+  height: 0;
+  margin: 0 auto;
+  border: 0;
+  border-top: var(--ds-border-width) solid var(--ds-line);
+}
+
+/* ---- Reduced motion: every state is final, nothing moves on hover ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-mw-ds]) :where(a:not([class])), .ds-link, .ds-btn, .ds-btn__arrow { transition: none; }
+  .ds-btn:hover, .ds-btn:hover .ds-btn__arrow { translate: none; }
+}

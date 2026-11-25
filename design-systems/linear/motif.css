@@ -1,0 +1,28 @@
+/* Linear: signature motif. Depth by the surface ladder and a 1 px white glint
+   on the top edge of every lifted panel, as a rendered pixel. No atmospheric
+   gradient, no spotlight, no grid behind the product. */
+
+/* The glint: a hairline of light across the top of the card, fading at both ends. */
+[data-mw-ds="linear"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .16) 50%, transparent);
+  pointer-events: none;
+}
+
+/* Product panels in the hero take the 16 px corner of a screenshot frame. */
+[data-mw-ds="linear"] .ds-visual .ds-card { border-radius: var(--ds-radius-xl); }
+
+/* No checkered backdrop: the dark canvas is the whitespace. */
+[data-mw-ds="linear"] .ds-visual__backdrop { display: none; }
+
+/* The divider: one hairline that fades out at both ends. */
+[data-mw-ds="linear"] .ds-rule {
+  height: 1px;
+  border-top: 0;
+  background: linear-gradient(90deg, transparent, var(--ds-line) 18%, var(--ds-line) 82%, transparent);
+}

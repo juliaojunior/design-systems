@@ -1,0 +1,67 @@
+/* Nórdico: signature motif. A window onto a fjord in the polar night, in
+   flat Nord planes: a slate sky with a pale moon, a rounded fell whose crest
+   is drawn in ice, a dark cliff, the frost-blue water with the moon's broken
+   reflection, the shore. It fills the hero's visual column behind the cards,
+   so the white cards float on the night like lit windows. Around it, the fio
+   de gelo: a 2 px ice line on top of every card and in the middle of the
+   divider; a pale winter light falling from the top of the page; deeper ice
+   ridges at the foot of the call to action. Nothing saturated, nothing moves. */
+
+[data-mw-ds="nordico"] {
+  --no-fjord: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' preserveAspectRatio='xMidYMid slice'%3E %3Crect width='600' height='600' fill='%233B4252'/%3E %3Ccircle cx='520' cy='58' r='30' fill='%23D8DEE9'/%3E %3Cpath d='M0 118 C60 92 110 70 170 76 C240 84 280 112 340 104 C400 96 440 84 600 112 L600 600 L0 600 Z' fill='%23434C5E'/%3E %3Cpath d='M0 118 C60 92 110 70 170 76 C240 84 280 112 340 104 C400 96 440 84 600 112' fill='none' stroke='%2388C0D0' stroke-width='3' stroke-linecap='round'/%3E %3Cpath d='M0 150 C80 150 140 220 220 300 C280 360 340 410 420 440 L420 600 L0 600 Z' fill='%234C566A'/%3E %3Cpath d='M600 96 C570 120 548 190 540 270 C534 340 520 400 470 440 L600 440 Z' fill='%232E3440'/%3E %3Cpath d='M600 96 C570 120 548 190 540 270 C534 340 520 400 470 440' fill='none' stroke='%2388C0D0' stroke-width='2.5' stroke-linecap='round'/%3E %3Crect y='440' width='600' height='160' fill='%235E81AC'/%3E %3Crect y='440' width='600' height='2.5' fill='%2388C0D0'/%3E %3Crect x='488' y='466' width='64' height='3' rx='1.5' fill='%23D8DEE9' opacity='.85'/%3E %3Crect x='502' y='486' width='36' height='3' rx='1.5' fill='%23D8DEE9' opacity='.6'/%3E %3Crect x='512' y='506' width='16' height='3' rx='1.5' fill='%23D8DEE9' opacity='.45'/%3E %3Crect x='40' y='500' width='170' height='2' fill='%2388C0D0' opacity='.4'/%3E %3Cpath d='M0 548 C120 532 220 540 320 552 C420 564 520 552 600 540 L600 600 L0 600 Z' fill='%232E3440'/%3E %3C/svg%3E");
+  --no-glow: var(--ds-surface);
+}
+[data-mw-ds="nordico"][data-mw-mode="dark"] {
+  --no-fjord: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' preserveAspectRatio='xMidYMid slice'%3E %3Crect width='600' height='600' fill='%2322262E'/%3E %3Ccircle cx='520' cy='58' r='30' fill='%234C566A'/%3E %3Cpath d='M0 118 C60 92 110 70 170 76 C240 84 280 112 340 104 C400 96 440 84 600 112 L600 600 L0 600 Z' fill='%232A2F38'/%3E %3Cpath d='M0 118 C60 92 110 70 170 76 C240 84 280 112 340 104 C400 96 440 84 600 112' fill='none' stroke='%2388C0D0' stroke-width='3' stroke-linecap='round'/%3E %3Cpath d='M0 150 C80 150 140 220 220 300 C280 360 340 410 420 440 L420 600 L0 600 Z' fill='%23323843'/%3E %3Cpath d='M600 96 C570 120 548 190 540 270 C534 340 520 400 470 440 L600 440 Z' fill='%231C2027'/%3E %3Cpath d='M600 96 C570 120 548 190 540 270 C534 340 520 400 470 440' fill='none' stroke='%2388C0D0' stroke-width='2.5' stroke-linecap='round'/%3E %3Crect y='440' width='600' height='160' fill='%233E5A7A'/%3E %3Crect y='440' width='600' height='2.5' fill='%2388C0D0'/%3E %3Crect x='488' y='466' width='64' height='3' rx='1.5' fill='%234C566A' opacity='.85'/%3E %3Crect x='502' y='486' width='36' height='3' rx='1.5' fill='%234C566A' opacity='.6'/%3E %3Crect x='512' y='506' width='16' height='3' rx='1.5' fill='%234C566A' opacity='.45'/%3E %3Crect x='40' y='500' width='170' height='2' fill='%2388C0D0' opacity='.4'/%3E %3Cpath d='M0 548 C120 532 220 540 320 552 C420 564 520 552 600 540 L600 600 L0 600 Z' fill='%231C2027'/%3E %3C/svg%3E");
+  --no-glow: rgb(var(--ds-accent-rgb) / .07);
+}
+
+/* Page: winter light, the lighter snow at the top fading to the page. */
+[data-mw-ds="nordico"] .ds-page::before {
+  background: linear-gradient(180deg, var(--no-glow), transparent 55%);
+}
+
+/* Hero: the fjord window, larger than the visual column (above it and past
+   its right edge, where the cards leave the picture visible), with the
+   cards' radius. In the dark mode the same night, one step darker than the
+   page, so the dark cards still stand out. */
+[data-mw-ds="nordico"] .ds-motif--visual {
+  inset: -16% -9% -6% 2%;
+  border-radius: var(--ds-radius-lg);
+  background: var(--no-fjord) 50% 50% / cover no-repeat;
+}
+/* One column: the visual sits right under the hero's note, so the window
+   only grows sideways and down, never up over the text. */
+@media (max-width: 959px) {
+  [data-mw-ds="nordico"] .ds-motif--visual { inset: 0 -2% -4% -2%; }
+}
+
+/* Cards: the ice line, 2 px, on the top edge, 24 px in from each side. */
+[data-mw-ds="nordico"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ds-accent);
+  pointer-events: none;
+}
+
+/* Divider: the hairline, with a 96 px ice line at its centre. */
+[data-mw-ds="nordico"] .ds-rule {
+  height: 3px;
+  border: 0;
+  background:
+    linear-gradient(var(--ds-accent), var(--ds-accent)) 50% 0 / 96px 3px no-repeat,
+    linear-gradient(var(--ds-line), var(--ds-line)) 0 1px / 100% 1px no-repeat;
+}
+
+/* Call to action (ice): deeper ice ridges along the foot, clear of the text. */
+[data-mw-ds="nordico"] .ds-motif--band {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath d='M0 200 L0 168 L420 160 L640 150 L800 118 L900 132 L1010 70 L1100 104 L1180 84 L1290 40 L1380 76 L1440 60 L1440 200 Z' fill='%239CCAD7'/%3E%3Cpath d='M0 200 L0 182 L520 178 L760 166 L880 140 L960 152 L1060 112 L1150 138 L1240 120 L1330 88 L1440 120 L1440 200 Z' fill='%237AB3C4'/%3E%3Cpath d='M0 182 L520 178 L760 166 L880 140 L960 152 L1060 112 L1150 138 L1240 120 L1330 88 L1440 120' fill='none' stroke='%232E3440' stroke-width='3' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E") 0 100% / 100% min(28%, 110px) no-repeat;
+}
+
+/* The fjord window replaces the visual's grid backdrop: no lines across the sky. */
+[data-mw-ds="nordico"] .ds-visual__backdrop { display: none; }

@@ -1,0 +1,53 @@
+/* The Verge: signature motif. Flat colour blocks pasted behind the hero image
+   like flyers on a wall, the highlighted word set on a solid ultraviolet
+   block, and buttons that speak in uppercase mono. Solid colour only: no
+   gradient, no glow, no shadow. */
+
+/* No graph paper: the canvas stays flat near-black. */
+[data-mw-ds="the-verge"] .ds-visual__backdrop {
+  display: none;
+}
+
+/* Two colour-block tiles behind the outlined cards: ultraviolet at the top
+   right, yellow at the bottom left. The cards are opaque, so the text on them
+   never sits on the colour. */
+[data-mw-ds="the-verge"] .ds-motif--visual::before,
+[data-mw-ds="the-verge"] .ds-motif--visual::after {
+  content: "";
+  position: absolute;
+}
+[data-mw-ds="the-verge"] .ds-motif--visual::before {
+  top: -7%;
+  right: -2%;
+  width: 54%;
+  height: 60%;
+  border-radius: 24px;
+  background: #5200ff;
+}
+[data-mw-ds="the-verge"] .ds-motif--visual::after {
+  bottom: -8%;
+  left: 0;
+  width: 46%;
+  height: 34%;
+  border-radius: 20px;
+  background: #ffe14d;
+}
+
+/* The highlighted word: a solid block of ultraviolet behind white letters
+   (7.5:1), as tall as the letters and no taller, so it never covers the line
+   above; the slight rounding of the story tiles. */
+[data-mw-ds="the-verge"][data-mw-em="highlight"] .ds-em {
+  padding-inline: .1em;
+  margin-inline: 0;
+  border-radius: .06em;
+  background-image: linear-gradient(var(--ds-em-mark), var(--ds-em-mark));
+  background-size: 100% 62%;
+  background-position: 0 56%;
+}
+
+/* Buttons in uppercase mono with open tracking, as every label of the brand. */
+[data-mw-ds="the-verge"] .ds-btn {
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}

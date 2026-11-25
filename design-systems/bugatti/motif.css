@@ -1,0 +1,28 @@
+/* Bugatti: no drawn ornament, because the absence of ornament is the
+   signature. This file only puts buttons and navigation in the voice of the
+   spaced monospace (capitals, wide tracking) and removes the grid behind the
+   visual. */
+
+[data-mw-ds="bugatti"] .ds-visual__backdrop { display: none; }
+
+[data-mw-ds="bugatti"] .ds-btn {
+  font-size: .875rem;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+}
+[data-mw-ds="bugatti"] .ds-nav .ds-nav__link {
+  font-family: var(--ds-label-family);
+  font-size: .75rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* The transparent pill fills with white on hover; nothing lifts. */
+@media (hover: hover) {
+  [data-mw-ds="bugatti"] .ds-btn:not(.ds-btn--ghost):hover {
+    --_bg: var(--ds-text);
+    --_fg: var(--ds-background);
+    translate: none;
+    box-shadow: none;
+  }
+}

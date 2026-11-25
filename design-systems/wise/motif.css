@@ -1,0 +1,8 @@
+/* Wise: signature motif. On the dark promotional band of the brand the
+   emphasised word turns lime on ink (13:1), as the brand sets its headlines
+   there; on the light pages it stays in the ink of the title. */
+
+[data-mw-ds="wise"][data-mw-mode="dark"] .ds-em,
+[data-mw-ds="wise"] [data-mw-mode="dark"] .ds-em {
+  color: var(--ds-accent-text);
+}

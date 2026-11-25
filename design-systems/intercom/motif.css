@@ -1,0 +1,6 @@
+/* Intercom: signature motif. Deliberately almost nothing: the reference keeps
+   ornament out so the product screens carry each section. The checkered
+   backdrop behind the hero visual goes away; cream ground, white cards and the
+   hairline do the work. */
+
+[data-mw-ds="intercom"] .ds-visual__backdrop { display: none; }

@@ -1,0 +1,35 @@
+/* Cinema: signature motif. Letterbox: the hero is a lit frame between two black
+   bars, the scene a warm projector glow from the right, with a vignette and
+   film grain over the whole page. The divider is a strip of film with its
+   sprocket holes. The glow stays dark (under 12 % luminance), so the off-white
+   text keeps more than 12:1 and the secondary text more than 6:1. */
+
+[data-mw-ds="cinema"] .ds-motif--hero { background: #000; }
+[data-mw-ds="cinema"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  inset: 56px 0 auto;
+  height: max(280px, min(100% - 112px, 100svh - 200px));
+  background:
+    radial-gradient(120% 120% at 50% 50%, transparent 55%, rgb(0 0 0 / .55)),
+    radial-gradient(46% 70% at 76% 50%, #4A1712, #2A0E0C 45%, transparent 78%),
+    radial-gradient(26% 40% at 92% 20%, rgb(232 163 61 / .2), transparent 70%),
+    linear-gradient(90deg, #100D0C, #17110F);
+}
+@media (max-width: 959px) {
+  [data-mw-ds="cinema"] .ds-motif--hero::before { inset: 32px 0 auto; height: max(280px, min(100% - 64px, 100svh - 120px)); }
+}
+
+[data-mw-ds="cinema"] .ds-page::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .096 -.033'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 220px 220px;
+}
+
+/* The divider: a strip of film with sprocket holes. */
+[data-mw-ds="cinema"] .ds-rule {
+  width: 100%;
+  height: 16px;
+  border: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Crect x='8' y='4' width='12' height='8' rx='2' fill='%230B0A0A'/%3E%3C/svg%3E") left center / 28px 16px repeat-x, #1F1C1C;
+}
+[data-mw-ds="cinema"] .ds-motif--band { background: linear-gradient(90deg, rgb(0 0 0 / .28), transparent 40%, transparent 60%, rgb(0 0 0 / .28)); }
+[data-mw-ds="cinema"] .ds-motif--cards { display: none; }

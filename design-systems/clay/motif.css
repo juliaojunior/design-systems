@@ -1,0 +1,84 @@
+/* Clay: signature motif. Claymation shapes drawn in gradients: behind the
+   hero image, a lavender block with peach and ochre clay hills and three clay
+   balls lit from above; in the cards section, every card takes a flat colour
+   of the palette in turn (lavender, peach, ochre); the closing band turns deep
+   teal with clay hills on its right. Shapes and colour fields only: no
+   characters, no mascots. */
+
+/* ---- Hero image: the lavender block and its clay hills ---- */
+[data-mw-ds="clay"] .ds-visual__backdrop {
+  inset: -8% -2% -11% 2%;
+  border-radius: 24px;
+  -webkit-mask-image: none;
+  mask-image: none;
+  background:
+    radial-gradient(ellipse 30% 34% at 40% 46%, rgb(255 255 255 / .42), rgb(255 255 255 / 0)) 0 100% / 64% 46% no-repeat,
+    radial-gradient(ellipse farthest-side at 50% 100%, #ffbe96 0%, #ffb084 55%, #e98d5c 97%, rgb(233 141 92 / 0) 100%) 0 100% / 64% 46% no-repeat,
+    radial-gradient(ellipse 28% 32% at 44% 44%, rgb(255 255 255 / .38), rgb(255 255 255 / 0)) 100% 100% / 52% 34% no-repeat,
+    radial-gradient(ellipse farthest-side at 50% 100%, #efc35c 0%, #e8b94a 55%, #c7962a 97%, rgb(199 150 42 / 0) 100%) 100% 100% / 52% 34% no-repeat,
+    #b8a4ed;
+}
+
+/* Clay balls: the two discs of the image column, and one more from the motif
+   layer. Light from the top left, a soft contact shadow below. */
+[data-mw-ds="clay"] .ds-visual__shape {
+  display: block;
+}
+[data-mw-ds="clay"] .ds-visual__shape--a {
+  top: -9%;
+  right: auto;
+  left: 0;
+  width: 14%;
+  background: radial-gradient(circle at 34% 30%, #fff0c4 0%, #e8b94a 44%, #b9881f 100%);
+  box-shadow: 0 16px 22px -12px rgb(120 82 10 / .5);
+}
+[data-mw-ds="clay"] .ds-visual__shape--b {
+  top: -6%;
+  bottom: auto;
+  left: auto;
+  right: 12%;
+  width: 8%;
+  background: radial-gradient(circle at 34% 30%, #ffc2d7 0%, #ff4d8b 48%, #c92a62 100%);
+  box-shadow: 0 12px 18px -10px rgb(140 20 60 / .45);
+}
+/* The third ball sits behind the block, half hidden by its left edge. */
+[data-mw-ds="clay"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  top: 40%;
+  left: -5%;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #e2f5ee 0%, #a4d4c5 46%, #6f9f90 100%);
+}
+
+/* ---- Cards section: flat palette fills in turn, edge to edge ---- */
+[data-mw-ds="clay"] :has(> .ds-motif--cards) .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: #b8a4ed;
+}
+[data-mw-ds="clay"] :has(> .ds-motif--cards) .ds-card:nth-child(3n+2)::before { background: #ffb084; }
+[data-mw-ds="clay"] :has(> .ds-motif--cards) .ds-card:nth-child(3n)::before { background: #e8b94a; }
+
+/* ---- Closing band: deep teal, white type (12.3:1), hills on the right ---- */
+[data-mw-ds="clay"] .ds-motif--band {
+  background: #1a3a3a;
+}
+@media (min-width: 1200px) {
+  [data-mw-ds="clay"] .ds-motif--band::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(32%, 440px);
+    height: 78%;
+    background:
+      radial-gradient(ellipse farthest-side at 50% 100%, #ffbe96 0%, #ffb084 55%, #e98d5c 97%, rgb(233 141 92 / 0) 100%) 0 100% / 78% 74% no-repeat,
+      radial-gradient(ellipse farthest-side at 50% 100%, #c6b6f2 0%, #b8a4ed 55%, #8f78d6 97%, rgb(143 120 214 / 0) 100%) 100% 100% / 70% 100% no-repeat;
+  }
+}

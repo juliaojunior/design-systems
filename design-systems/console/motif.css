@@ -1,0 +1,67 @@
+/* Console: signature motif. A terminal session, not a retro tube: a dot grid
+   under the page, a status bar along the foot of the hero (a peach segment on
+   the left, a mint dot of "service up" on the right, like a terminal
+   multiplexer), the active pane marked by a peach corner, and the block cursor
+   right after the emphasised word. No scanlines, no glow. */
+
+/* Page: a 1 px dot every 24 px in the line colour. */
+[data-mw-ds="console"] .ds-page::before {
+  background-image: radial-gradient(circle at 1px 1px, var(--ds-line) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* Hero: brighter dots around the visual, and the status bar at the foot. */
+[data-mw-ds="console"] .ds-motif--hero {
+  background:
+    /* status bar: peach segment, a darker step, the bar, the mint dot */
+    radial-gradient(circle at calc(100% - clamp(28px, 4vw, 64px)) calc(100% - 14px), var(--ds-focus) 3.5px, transparent 4.5px),
+    linear-gradient(90deg, var(--ds-accent) 0 clamp(96px, 12vw, 168px), var(--ds-surface-2) 0 calc(clamp(96px, 12vw, 168px) + 64px), transparent 0) 0 100% / 100% 28px no-repeat,
+    linear-gradient(var(--ds-surface), var(--ds-surface)) 0 100% / 100% 28px no-repeat,
+    /* the dots, lit around the visual */
+    radial-gradient(circle at 1px 1px, rgb(var(--ds-text-muted-rgb) / .38) 1px, transparent 1.5px) 0 0 / 24px 24px;
+  -webkit-mask: linear-gradient(#000, #000) 0 100% / 100% 28px no-repeat, radial-gradient(30% 56% at 79% 50%, #000 30%, transparent 76%);
+  mask: linear-gradient(#000, #000) 0 100% / 100% 28px no-repeat, radial-gradient(30% 56% at 79% 50%, #000 30%, transparent 76%);
+}
+/* Sections: no ornament beyond the page dots. */
+
+/* Cards: the active-pane corner, 1 px peach along the top-left. */
+[data-mw-ds="console"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 44px;
+  height: 28px;
+  border-top: 2px solid var(--ds-accent);
+  border-left: 2px solid var(--ds-accent);
+  border-top-left-radius: inherit;
+  pointer-events: none;
+}
+
+/* The block cursor after the emphasised word: a solid peach cell, parked and
+   lit (a page may blink it while the reader types; the motif never does). */
+[data-mw-ds="console"] .ds-em::after {
+  content: "";
+  display: inline-block;
+  width: .52em;
+  height: .82em;
+  margin-left: .08em;
+  vertical-align: -.04em;
+  background: var(--ds-accent);
+}
+
+/* Divider: a status line, a peach segment then the rule. */
+[data-mw-ds="console"] .ds-rule {
+  height: 2px;
+  border: 0;
+  background: linear-gradient(90deg, var(--ds-accent) 0 64px, var(--ds-line) 64px);
+}
+
+/* Narrow screens: the copy runs the full width above the visual, so the
+   drawing moves down behind the visual and never crosses the text. */
+@media (max-width: 959px) {
+  [data-mw-ds="console"] .ds-motif--hero {
+    -webkit-mask: linear-gradient(#000, #000) 0 100% / 100% 28px no-repeat, linear-gradient(180deg, transparent 52%, #000 62%);
+    mask: linear-gradient(#000, #000) 0 100% / 100% 28px no-repeat, linear-gradient(180deg, transparent 52%, #000 62%);
+  }
+}

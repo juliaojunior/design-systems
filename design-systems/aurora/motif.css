@@ -1,0 +1,89 @@
+/* Aurora: signature motif. An arched ribbon of polar light hangs behind the
+   hero's glass: violet crown, cyan, a green hem, cut into vertical rays and
+   drifting slowly. They peak at about .65 behind the visual (glass text
+   still clears 4.5:1 on its own tint) and fall to about .12 under the copy. A thin field of
+   stars sits behind them, right of the copy; cards wear an aurora-coloured rim, as if the glass
+   bent the light at its edge. */
+
+/* Hero: the curtains. */
+[data-mw-ds="aurora"] .ds-motif--hero {
+  overflow: hidden;
+}
+/* A sparse star field over the right of the hero, behind the curtains and
+   the glass, never under the copy. */
+[data-mw-ds="aurora"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 30%, rgb(var(--ds-text-rgb) / .6) 0 .7px, transparent 1.2px) 0 0 / 137px 151px,
+    radial-gradient(circle at 70% 80%, rgb(var(--ds-text-rgb) / .4) 0 .6px, transparent 1.1px) 0 0 / 89px 97px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 50%, #000 62%);
+  mask-image: linear-gradient(90deg, transparent 50%, #000 62%);
+}
+[data-mw-ds="aurora"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  inset: -4% -10% 8% 32%;
+  /* colour of the ribbon: green hem at the bottom, cyan, violet crown */
+  background: linear-gradient(180deg, transparent 4%, rgb(var(--ds-accent-rgb) / .55) 24%, rgb(var(--ds-data-2-rgb) / .6) 46%, rgb(var(--ds-data-4-rgb) / .7) 60%, rgb(var(--ds-data-3-rgb) / .3) 66%, transparent 74%);
+  /* the shape: an arched ribbon, cut into vertical rays */
+  -webkit-mask-image:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / .25) 0 4px, #000 7px 11px, rgb(0 0 0 / .55) 14px 17px, #000 21px 23px, rgb(0 0 0 / .3) 27px 30px),
+    radial-gradient(85% 120% at 46% 108%, transparent 46%, #000 58%, #000 70%, transparent 84%),
+    linear-gradient(90deg, rgb(0 0 0 / .2) 0 18%, #000 40%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / .25) 0 4px, #000 7px 11px, rgb(0 0 0 / .55) 14px 17px, #000 21px 23px, rgb(0 0 0 / .3) 27px 30px),
+    radial-gradient(85% 120% at 46% 108%, transparent 46%, #000 58%, #000 70%, transparent 84%),
+    linear-gradient(90deg, rgb(0 0 0 / .2) 0 18%, #000 40%);
+  mask-composite: intersect, intersect;
+  filter: blur(7px);
+  transform: skewX(-10deg);
+  transform-origin: 50% 100%;
+}
+/* A softer second veil that keeps the ribbon's light alive behind the glass
+   and fades to about .12 under the copy. */
+[data-mw-ds="aurora"] .ds-motif--hero {
+  background:
+    radial-gradient(38% 46% at 70% 30%, rgb(var(--ds-accent-rgb) / .16), transparent 72%),
+    radial-gradient(30% 30% at 80% 70%, rgb(var(--ds-data-4-rgb) / .1), transparent 72%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-mw-ds="aurora"] .ds-motif--hero::before { animation: aurora-drift 26s ease-in-out infinite alternate; }
+}
+@keyframes aurora-drift {
+  to { transform: skewX(-4deg) translateX(2.5%); }
+}
+
+/* Cards: the light bent at the rim, a 1 px aurora edge. */
+[data-mw-ds="aurora"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from 210deg, rgb(var(--ds-data-1-rgb) / .7), rgb(var(--ds-data-2-rgb) / .55), rgb(var(--ds-data-4-rgb) / .35), rgb(var(--ds-data-3-rgb) / .5), rgb(var(--ds-data-1-rgb) / .7));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Divider: a band of aurora, 1 px, with its glow. */
+[data-mw-ds="aurora"] .ds-rule {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--ds-data-1), var(--ds-data-2), var(--ds-data-4), transparent);
+  box-shadow: 0 0 18px rgb(var(--ds-data-2-rgb) / .45);
+}
+
+/* Narrow screens: the copy runs the full width above the visual, so the
+   drawing moves down behind the visual and never crosses the text. */
+@media (max-width: 959px) {
+  [data-mw-ds="aurora"] .ds-motif--hero {
+    -webkit-mask-image: linear-gradient(180deg, transparent 46%, #000 58%);
+    mask-image: linear-gradient(180deg, transparent 46%, #000 58%);
+  }
+}

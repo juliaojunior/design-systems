@@ -1,0 +1,54 @@
+/* Bento: signature motif. The tile board: rounded tiles of three sizes on the
+   grey board, 12 px apart, behind the hero's visual, so the product cards land
+   on a grid. One tile is the orange of the action (the power light), one is
+   graphite; the rest are a step darker than the board, so the white cards stay
+   the brightest tiles. Drawn as SVG masks over the roles, so both modes follow. */
+
+[data-mw-ds="bento"] .ds-motif--hero,
+[data-mw-ds="bento"] .ds-motif--hero::before,
+[data-mw-ds="bento"] .ds-motif--hero::after {
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: right center;
+  mask-position: right center;
+}
+[data-mw-ds="bento"] .ds-motif--hero {
+  inset: 7% max(16px, calc(50% - 640px)) 5% 52%;
+  background: var(--ds-surface-2);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 580'%3E%3Crect x='0' y='0' width='292' height='190' rx='26'/%3E%3Crect x='304' y='0' width='150' height='190' rx='26'/%3E%3Crect x='466' y='0' width='174' height='190' rx='26'/%3E%3Crect x='0' y='202' width='190' height='190' rx='26'/%3E%3Crect x='202' y='202' width='438' height='190' rx='26'/%3E%3Crect x='0' y='404' width='430' height='176' rx='26'/%3E%3Crect x='442' y='404' width='198' height='176' rx='26'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 580'%3E%3Crect x='0' y='0' width='292' height='190' rx='26'/%3E%3Crect x='304' y='0' width='150' height='190' rx='26'/%3E%3Crect x='466' y='0' width='174' height='190' rx='26'/%3E%3Crect x='0' y='202' width='190' height='190' rx='26'/%3E%3Crect x='202' y='202' width='438' height='190' rx='26'/%3E%3Crect x='0' y='404' width='430' height='176' rx='26'/%3E%3Crect x='442' y='404' width='198' height='176' rx='26'/%3E%3C/svg%3E");
+}
+[data-mw-ds="bento"] .ds-motif--hero::before,
+[data-mw-ds="bento"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+[data-mw-ds="bento"] .ds-motif--hero::before {
+  background: var(--ds-accent);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 580'%3E%3Crect x='466' y='0' width='174' height='190' rx='26'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 580'%3E%3Crect x='466' y='0' width='174' height='190' rx='26'/%3E%3C/svg%3E");
+}
+[data-mw-ds="bento"] .ds-motif--hero::after {
+  background: var(--ds-text);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 580'%3E%3Crect x='442' y='404' width='198' height='176' rx='26'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 580'%3E%3Crect x='442' y='404' width='198' height='176' rx='26'/%3E%3C/svg%3E");
+}
+/* One column: the board sits under the visual, at the bottom of the hero. */
+@media (max-width: 959px) {
+  [data-mw-ds="bento"] .ds-motif--hero { inset: auto 12px 24px; height: min(92vw, 520px); }
+  [data-mw-ds="bento"] .ds-motif--hero,
+  [data-mw-ds="bento"] .ds-motif--hero::before,
+  [data-mw-ds="bento"] .ds-motif--hero::after {
+    -webkit-mask-position: center bottom;
+    mask-position: center bottom;
+  }
+}
+
+/* The cards section and the final band keep the plain board. */
+[data-mw-ds="bento"] :is(.ds-motif--cards, .ds-motif--band) { display: none; }
+
+/* No rules between sections: the 12 px gap and the board do the separating. */
+[data-mw-ds="bento"] .ds-rule { border-top-color: transparent; }

@@ -1,0 +1,9 @@
+/* Supabase: signature motif. The product is the argument: the panels of the
+   hero sit as stacked windows with the level-2 shadow, over a clean canvas
+   with no grid and no atmospheric gradient. */
+
+[data-mw-ds="supabase"] .ds-visual .ds-card { box-shadow: 0 8px 24px rgb(0 0 0 / .32); }
+[data-mw-ds="supabase"][data-mw-mode="light"] .ds-visual .ds-card,
+[data-mw-ds="supabase"] [data-mw-mode="light"] .ds-visual .ds-card { box-shadow: 0 8px 24px rgb(0 0 0 / .08); }
+
+[data-mw-ds="supabase"] .ds-visual__backdrop { display: none; }

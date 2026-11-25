@@ -1,0 +1,76 @@
+/* Synthwave: signature motif. A striped sun sets behind the hero's visual and
+   a neon grid floor runs from the horizon (at 80 % of the hero) towards the
+   reader: magenta horizontals, cyan lines converging on the sun. The sky
+   glows violet at the horizon. Cards carry a sunset line on their top edge,
+   the divider is the same line, and the emphasised word is filled with the
+   sunset (the token). */
+
+[data-mw-ds="synthwave"] .ds-motif--hero {
+  --_hz: 80%;
+  --_sx: 76%;
+  --_r: clamp(150px, 25vw, 360px);
+  overflow: hidden;
+  background:
+    radial-gradient(42% 30% at var(--_sx) var(--_hz), rgb(var(--ds-accent-rgb) / .28), transparent 70%),
+    linear-gradient(180deg, transparent 30%, rgb(var(--ds-data-5-rgb) / .12) var(--_hz), transparent calc(var(--_hz) + .5%));
+}
+/* The sun, setting: its centre sits on the horizon, so only the upper half
+   shows, yellow crown into orange into pink, cut by bands that thicken
+   towards the horizon. It stays below the title even when the title runs
+   the full width. */
+[data-mw-ds="synthwave"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--_sx) - var(--_r));
+  top: calc(var(--_hz) - var(--_r));
+  width: calc(2 * var(--_r));
+  height: calc(2 * var(--_r));
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--ds-data-3) 4%, var(--ds-data-4) 30%, var(--ds-accent) 50%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0 25%, transparent 25% 26.5%, #000 26.5% 32%, transparent 32% 34.5%, #000 34.5% 39%, transparent 39% 42.5%, #000 42.5% 46%, transparent 46% 50%, transparent 50%);
+  mask-image: linear-gradient(180deg, #000 0 25%, transparent 25% 26.5%, #000 26.5% 32%, transparent 32% 34.5%, #000 34.5% 39%, transparent 39% 42.5%, #000 42.5% 46%, transparent 46% 50%, transparent 50%);
+}
+/* The floor: a square grid laid flat in perspective below the horizon. */
+[data-mw-ds="synthwave"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  top: var(--_hz);
+  height: 120%;
+  background:
+    linear-gradient(rgb(var(--ds-accent-rgb) / .7) 2px, transparent 2px) 0 0 / 100% 56px,
+    linear-gradient(90deg, rgb(var(--ds-focus-rgb) / .6) 2px, transparent 2px) calc(50% + (var(--_sx) - 50%) * 2) 0 / 56px 100%;
+  transform: perspective(260px) rotateX(64deg);
+  transform-origin: calc(50% + (var(--_sx) - 50%) * 2) 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%);
+  mask-image: linear-gradient(180deg, transparent, #000 18%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-mw-ds="synthwave"] .ds-motif--hero::before { animation: synthwave-road 4s linear infinite; }
+}
+@keyframes synthwave-road {
+  from { background-position: 0 0, calc(50% + (var(--_sx) - 50%) * 2) 0; }
+  to { background-position: 0 56px, calc(50% + (var(--_sx) - 50%) * 2) 0; }
+}
+
+/* Cards: the horizon line on the top edge. */
+[data-mw-ds="synthwave"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ds-accent), var(--ds-data-4), var(--ds-data-3));
+  box-shadow: 0 0 12px rgb(var(--ds-accent-rgb) / .5);
+  pointer-events: none;
+}
+
+/* Divider: the sunset line, with its glow. */
+[data-mw-ds="synthwave"] .ds-rule {
+  height: 2px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--ds-accent) 20%, var(--ds-data-4) 50%, var(--ds-data-3) 80%, transparent);
+  box-shadow: 0 0 18px rgb(var(--ds-accent-rgb) / .5);
+}

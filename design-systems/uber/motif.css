@@ -1,0 +1,13 @@
+/* Uber: signature motif. The request card of the hero: behind the visual, a
+   white card with 16 px corners and the card drop of the reference
+   (0 4px 16px at 16 %), so the grey chip cards of the visual read as the input
+   rows stacked inside it. Below the hero the page stays flat; the closing band
+   is already black (the accent). */
+[data-mw-ds="uber"] .ds-visual__backdrop {
+  inset: -4% -3% -6% 3%;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 16px rgb(0 0 0 / .16);
+  -webkit-mask-image: none;
+  mask-image: none;
+}

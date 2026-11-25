@@ -1,0 +1,53 @@
+/* SpaceX: signature motif. The brand's colour lives in launch and orbital
+   photography; with no photo, the foot of the hero carries the limb of a planet
+   seen from orbit: the night side a shade above black, a 1 px line of light on
+   its edge and a thin blue atmosphere glow above it, always under the text.
+   Buttons and navigation speak in tracked capitals. */
+
+[data-mw-ds="spacex"] .ds-motif--hero {
+  --sx-night: #06080B;
+  --sx-edge: #D3E3F7;
+  --sx-air: rgb(91 155 224 / .42);
+  background:
+    radial-gradient(ellipse 82% 44% at 50% 136%,
+      var(--sx-night) 0%,
+      var(--sx-night) 99.2%,
+      var(--sx-edge) 99.5%,
+      var(--sx-air) 99.9%,
+      rgb(91 155 224 / .12) 102.5%,
+      transparent 106%);
+}
+[data-mw-ds="spacex"][data-mw-mode="light"] .ds-motif--hero {
+  --sx-night: var(--ds-surface);
+  --sx-edge: var(--ds-line-strong);
+  --sx-air: rgb(var(--ds-line-strong-rgb) / .18);
+}
+@media (max-width: 959px) {
+  [data-mw-ds="spacex"] .ds-motif--hero { background-size: 100% 100%; background-position: 0 4%; }
+}
+
+/* No grid behind the visual: the brand has no decorative shapes. */
+[data-mw-ds="spacex"] .ds-visual__backdrop { display: none; }
+
+/* Every chrome element in tracked capitals: buttons and navigation. */
+[data-mw-ds="spacex"] .ds-btn {
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+[data-mw-ds="spacex"] .ds-nav .ds-nav__link {
+  font-family: var(--ds-label-family);
+  font-weight: var(--ds-label-weight);
+  font-size: var(--ds-label-size);
+  letter-spacing: var(--ds-label-tracking);
+  text-transform: uppercase;
+}
+
+/* The ghost pill fills with the ink on hover; nothing lifts. */
+@media (hover: hover) {
+  [data-mw-ds="spacex"] .ds-btn:not(.ds-btn--ghost):hover {
+    --_bg: var(--ds-text);
+    --_fg: var(--ds-background);
+    translate: none;
+    box-shadow: none;
+  }
+}

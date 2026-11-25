@@ -1,0 +1,30 @@
+/* Figma: signature motif. The colour block: the product cards of the hero land
+   on a lilac panel with 32 px corners, and the cards section sits on a lime
+   panel, so the page alternates white, one block, white, another block. Flat
+   fills only: no shadow, no gradient. Text over the blocks stays black. */
+
+/* Lilac block behind the hero visual. */
+[data-mw-ds="figma"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: -7% -4% -9% -5%;
+  border-radius: 32px;
+  background: #C5B0F4;
+}
+
+/* The checkered backdrop is not part of this style. */
+[data-mw-ds="figma"] .ds-visual__backdrop { display: none; }
+
+/* Lime block under the cards section, inset from the page edge so its corners
+   read; on a phone it bleeds to the edge, as in the reference. */
+[data-mw-ds="figma"] .ds-motif--cards {
+  inset: 0 max(12px, calc(50% - 664px));
+  border-radius: 24px;
+  background: #DCEEB1;
+}
+@media (max-width: 767px) {
+  [data-mw-ds="figma"] .ds-motif--cards { inset: 0; border-radius: 0; }
+}
+
+/* The page returns to white between blocks: no drawn rule. */
+[data-mw-ds="figma"] .ds-rule { border-top-color: transparent; }

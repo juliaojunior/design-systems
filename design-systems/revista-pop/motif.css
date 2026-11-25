@@ -1,0 +1,82 @@
+/* Revista Pop: signature motif. A magazine cover: a flat pink block runs off
+   the right edge of the hero behind the picture, with a yellow halftone in its
+   corner and a yellow cover sticker (a starburst with a black outline) pinned
+   in its top corner; the highlighted word sits on a solid yellow block; sections are
+   cut by a 6 px black bar and the closing band carries a yellow halftone. */
+
+/* Hero: the colour block, full bleed to the right. */
+[data-mw-ds="revista-pop"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+  background: linear-gradient(var(--ds-accent), var(--ds-accent)) right 0 top 0 / 41% 100% no-repeat;
+}
+/* Halftone in the bottom-right corner of the block. */
+[data-mw-ds="revista-pop"] :has(> .ds-motif):has(.ds-display) > .ds-motif::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 30%;
+  height: 46%;
+  background: radial-gradient(circle at center, var(--ds-surface) 3px, transparent 3.6px) 0 0 / 12px 12px;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(circle at 100% 100%, #000 10%, transparent 72%);
+}
+/* The cover sticker, pinned on the left edge of the block. */
+[data-mw-ds="revista-pop"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after {
+  content: "";
+  position: absolute;
+  right: 2.5%;
+  top: 5%;
+  width: 150px;
+  height: 150px;
+  rotate: -12deg;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 4L115.2 23.5L136.7 11.3L143.3 35.1L167.9 32.1L164.9 56.7L188.7 63.3L176.5 84.8L196 100L176.5 115.2L188.7 136.7L164.9 143.3L167.9 167.9L143.3 164.9L136.7 188.7L115.2 176.5L100 196L84.8 176.5L63.3 188.7L56.7 164.9L32.1 167.9L35.1 143.3L11.3 136.7L23.5 115.2L4 100L23.5 84.8L11.3 63.3L35.1 56.7L32.1 32.1L56.7 35.1L63.3 11.3L84.8 23.5Z' fill='%23FFD23F' stroke='%23111111' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='100' cy='100' r='52' fill='none' stroke='%23111111' stroke-width='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (max-width: 959px) {
+  /* Narrow: the block becomes the lower band where the picture sits. */
+  [data-mw-ds="revista-pop"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+    background: linear-gradient(var(--ds-accent), var(--ds-accent)) 0 100% / 100% 38% no-repeat;
+  }
+  [data-mw-ds="revista-pop"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after { top: auto; right: 4%; bottom: 32%; width: 92px; height: 92px; }
+}
+
+/* The cover block behind the highlighted word: solid, straight-edged. */
+[data-mw-ds="revista-pop"] .ds-em {
+  background-image: linear-gradient(var(--ds-em-mark), var(--ds-em-mark));
+  background-size: 100% 64%;
+  background-position: 0 56%;
+  padding-inline: .06em;
+  margin-inline: 0;
+}
+
+/* Cards: a black bar across the top, like a cover line box. */
+[data-mw-ds="revista-pop"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: var(--ds-text);
+  pointer-events: none;
+}
+
+[data-mw-ds="revista-pop"] .ds-rule {
+  height: 6px;
+  border-top: 0;
+  background: var(--ds-text);
+}
+
+/* Closing band (pink): a yellow halftone fading in from the right. */
+[data-mw-ds="revista-pop"] :has(> .ds-motif):not(:has(.ds-display, .ds-card)) > .ds-motif {
+  background: radial-gradient(circle at center, var(--ds-surface) 3px, transparent 3.6px) 0 0 / 12px 12px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 52%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 52%, #000 100%);
+}
+[data-mw-ds="revista-pop"][data-mw-mode="dark"] :has(> .ds-motif):not(:has(.ds-display, .ds-card)) > .ds-motif {
+  background: radial-gradient(circle at center, var(--ds-data-2) 3px, transparent 3.6px) 0 0 / 12px 12px;
+}
+
+/* Dark edition: the block starts lower, under the picture only, because light
+   type cannot sit on the pink. */
+[data-mw-ds="revista-pop"][data-mw-mode="dark"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+  background: linear-gradient(var(--ds-accent), var(--ds-accent)) right 0 bottom 0 / 41% 64% no-repeat;
+}
+[data-mw-ds="revista-pop"][data-mw-mode="dark"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after { display: none; }

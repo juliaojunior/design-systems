@@ -1,0 +1,41 @@
+/* Ferrari: signature motif. In place of the car photograph, the visual column
+   of the hero carries a square-cornered racing-paint plate in the brand's red
+   gradient with a diagonal varnish highlight, and the grey cards rest on it.
+   The closing band repeats the same livery gradient. Buttons and navigation
+   speak in tracked capitals; corners stay square. */
+
+/* The racing-paint plate: brand gradient (#A00C01 to Rosso Corsa at 64 %),
+   a soft diagonal sheen like lacquer under studio light. */
+[data-mw-ds="ferrari"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: -6% 4% 10% 14%;
+  background:
+    linear-gradient(118deg, transparent 38%, rgb(255 255 255 / .16) 47%, rgb(255 255 255 / .04) 53%, transparent 60%),
+    linear-gradient(180deg, #A00C01, #DA291C 64%);
+}
+@media (max-width: 599px) {
+  [data-mw-ds="ferrari"] .ds-motif--visual::before { inset: -4% 0 14% 10%; }
+}
+[data-mw-ds="ferrari"] .ds-visual__backdrop { display: none; }
+
+/* The livery band: the same gradient on the closing band (the label stays
+   white, darker red only raises its contrast). */
+[data-mw-ds="ferrari"] .ds-motif--band {
+  background: linear-gradient(180deg, #A00C01, #DA291C 64%);
+}
+
+/* Tracked capitals on every button and navigation link. */
+[data-mw-ds="ferrari"] .ds-btn {
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+[data-mw-ds="ferrari"] .ds-nav .ds-nav__link {
+  font-weight: 600;
+  font-size: .8125rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* Colour-only interactions. */
+[data-mw-ds="ferrari"] .ds-btn:hover { translate: none; box-shadow: none; }

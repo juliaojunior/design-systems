@@ -1,0 +1,78 @@
+/* Café: signature motif. The cup seen from above: crema, the espresso edge,
+   the ceramic lip and the saucer, cropped at the hero's top right; a coffee
+   ring left on the paper at the lower left; a perforated tear line inside every
+   card, like a sack label; a row of beans as the divider; kraft grain on the
+   page. No text, no network. */
+
+[data-mw-ds="cafe"] {
+  --cf-ring: rgb(var(--ds-accent-text-rgb) / .34);
+  --cf-beans: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cg transform='rotate(-24 14 7)'%3E%3Cellipse cx='14' cy='7' rx='7.5' ry='5' fill='%23A8682E'/%3E%3Cpath d='M7.5 7.6c3-2 6 1.4 9-.6 1.6-1 3-1 3.6-.8' fill='none' stroke='%23F4EADD' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+}
+[data-mw-ds="cafe"][data-mw-mode="dark"] {
+  --cf-beans: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cg transform='rotate(-24 14 7)'%3E%3Cellipse cx='14' cy='7' rx='7.5' ry='5' fill='%23D08A4E'/%3E%3Cpath d='M7.5 7.6c3-2 6 1.4 9-.6 1.6-1 3-1 3.6-.8' fill='none' stroke='%231A120D' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Sections with a motif: a double coffee ring at the top right. */
+[data-mw-ds="cafe"] .ds-motif {
+  background:
+    radial-gradient(circle 92px at calc(100% - 120px) 96px, transparent 86px, var(--cf-ring) 87px 89px, transparent 90px),
+    radial-gradient(circle 92px at calc(100% - 96px) 120px, transparent 87px, var(--cf-ring) 88px 89.5px, transparent 90.5px);
+}
+
+/* Hero: the cup from above at the top right, and a ring at the lower left. */
+[data-mw-ds="cafe"] .ds-motif.ds-motif--hero {
+  background:
+    radial-gradient(circle 46px at calc(100% - 196px) 136px, rgb(255 255 255 / .32), transparent 46px),
+    radial-gradient(circle 330px at calc(100% - 140px) 150px,
+      #EBCB9C 0, #E0AE76 104px, #C88A52 160px, #9A5E33 178px, #5A3420 186px, #5A3420 190px,
+      #FFFBF5 192px, #FFFBF5 222px, #D8C4AC 223px, #EEE1CE 224px, #EEE1CE 314px, #D8C4AC 315px, transparent 316px),
+    radial-gradient(circle 70px at 58px calc(100% - 96px), transparent 63px, var(--cf-ring) 64px 66.5px, transparent 67.5px),
+    radial-gradient(circle 70px at 74px calc(100% - 112px), transparent 64px, rgb(var(--ds-accent-text-rgb) / .2) 65px 66px, transparent 67px);
+}
+[data-mw-ds="cafe"][data-mw-mode="dark"] .ds-motif.ds-motif--hero {
+  background:
+    radial-gradient(circle 46px at calc(100% - 196px) 136px, rgb(255 255 255 / .18), transparent 46px),
+    radial-gradient(circle 330px at calc(100% - 140px) 150px,
+      #C99059 0, #B3743F 104px, #8F5527 160px, #5E361B 178px, #2A1A10 186px, #2A1A10 190px,
+      #3A2B20 192px, #3A2B20 222px, #4A382A 223px, #2F2219 224px, #2F2219 314px, #4A382A 315px, transparent 316px),
+    radial-gradient(circle 70px at 58px calc(100% - 96px), transparent 63px, var(--cf-ring) 64px 66.5px, transparent 67.5px);
+}
+@media (max-width: 959px) {
+  /* One column: the copy runs under the cup, so only the rings stay. */
+  [data-mw-ds="cafe"] .ds-motif.ds-motif--hero,
+  [data-mw-ds="cafe"][data-mw-mode="dark"] .ds-motif.ds-motif--hero {
+    background:
+      radial-gradient(circle 92px at calc(100% - 40px) calc(100% - 60px), transparent 86px, var(--cf-ring) 87px 89px, transparent 90px),
+      radial-gradient(circle 92px at calc(100% - 20px) calc(100% - 40px), transparent 87px, var(--cf-ring) 88px 89.5px, transparent 90.5px);
+  }
+  [data-mw-ds="cafe"] .ds-motif { -webkit-mask-image: linear-gradient(90deg, transparent 55%, #000 80%); mask-image: linear-gradient(90deg, transparent 55%, #000 80%); }
+}
+
+/* Cards: the tear line of a sack label, 12 px below the top edge. */
+[data-mw-ds="cafe"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--ds-line-strong) 0 6px, transparent 6px 11px);
+}
+
+/* Page: kraft, warm specks at about 5 %. */
+[data-mw-ds="cafe"] .ds-page::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .26 0 0 0 0 .14 0 0 0 1.7 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  opacity: .09;
+}
+[data-mw-ds="cafe"][data-mw-mode="dark"] .ds-page::before { filter: invert(1) sepia(.4); opacity: .05; }
+
+/* Rule: seven beans in a row, centred. */
+[data-mw-ds="cafe"] .ds-rule {
+  width: 196px;
+  height: 14px;
+  border: 0;
+  background: var(--cf-beans) center / 28px 14px repeat-x;
+}

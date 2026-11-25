@@ -1,0 +1,35 @@
+/* Apple: signature motif. The page is a stack of tiles that touch without a
+   rule: the change of background is the divider. Three moves carry it here: a
+   frosted bar at the top, the single soft product shadow under the visual of
+   the hero, and a closing band painted as a near-black tile. */
+
+/* Frosted bar: the nav fill is the pearl at 80 % (tokens); the blur lets the
+   content run under it, as the sticky sub-navigation does. */
+[data-mw-ds="apple"] .ds-nav {
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* No hairline between sections: the next tile is the divider. */
+[data-mw-ds="apple"] .ds-rule { border-top-color: transparent; }
+
+/* The one shadow of the system, under the object that rests on the surface.
+   Drawn by the free ::after of each card of the visual, so the card fill and
+   its text stay untouched. */
+[data-mw-ds="apple"] .ds-visual .ds-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 3px 5px 30px rgb(0 0 0 / .22);
+  pointer-events: none;
+}
+[data-mw-ds="apple"][data-mw-mode="dark"] .ds-visual .ds-card::after { box-shadow: 3px 5px 30px rgb(0 0 0 / .6); }
+
+/* Product stage: no graph paper behind the visual, the white is the stage. */
+[data-mw-ds="apple"] .ds-visual__backdrop { display: none; }
+
+/* The closing band is a dark tile, not a coloured strip. The band text is the
+   on-accent white (17:1 on this tile); its button keeps the page fill. */
+[data-mw-ds="apple"] .ds-motif--band { background: #272729; }

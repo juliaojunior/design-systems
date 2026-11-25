@@ -1,0 +1,26 @@
+/* DJI: signature motif. The hero visual becomes two square studio tiles side
+   by side, split by the brand's 16 px white gutter: grey backdrops lighter at
+   the top and deeper at the floor, each with the soft floor shadow of a
+   rendered product. The panels rest on them as the render rests on its tile.
+   Square corners, no pattern. */
+
+[data-mw-ds="dji"] .ds-motif--visual::before,
+[data-mw-ds="dji"] .ds-motif--visual::after {
+  content: "";
+  position: absolute;
+  top: -6%;
+  bottom: -8%;
+  background:
+    radial-gradient(ellipse 60% 6% at 50% 91%, rgb(38 38 38 / .16), transparent 72%),
+    linear-gradient(180deg, #F1F2F3 0%, #E9EBED 55%, #DADDE0 100%);
+}
+[data-mw-ds="dji"] .ds-motif--visual::before { left: 3%; right: calc(48.5% + 8px); }
+[data-mw-ds="dji"] .ds-motif--visual::after { left: calc(51.5% + 8px); right: -3%; }
+@media (max-width: 599px) {
+  [data-mw-ds="dji"] .ds-motif--visual::before { left: 0; right: calc(50% + 8px); top: -4%; bottom: -6%; }
+  [data-mw-ds="dji"] .ds-motif--visual::after { left: calc(50% + 8px); right: 0; top: -4%; bottom: -6%; }
+}
+[data-mw-ds="dji"] .ds-visual__backdrop { display: none; }
+
+/* Pills change colour only. */
+[data-mw-ds="dji"] .ds-btn:hover { translate: none; box-shadow: none; }

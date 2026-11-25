@@ -1,0 +1,16 @@
+/* Revolut: signature motif. The glow of the device: a soft cobalt halo behind
+   the visual column of the hero, as a phone screen lights the dark around it.
+   It is the only atmosphere the brand allows; the cards above it keep their
+   own fill, so no text sits on the glow. The light mode drops it. */
+
+[data-mw-ds="revolut"] .ds-visual__backdrop { display: none; }
+
+[data-mw-ds="revolut"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: -18% -14% -22% -6%;
+  background:
+    radial-gradient(closest-side, rgb(99 113 255 / .55), rgb(73 79 223 / .22) 55%, rgb(73 79 223 / 0) 100%);
+  filter: blur(8px);
+}
+[data-mw-ds="revolut"][data-mw-mode="light"] .ds-motif--visual::before { display: none; }

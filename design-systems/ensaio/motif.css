@@ -1,0 +1,60 @@
+/* Ensaio: signature motif. A book page: the running head (a hairline across
+   the text block, opened by a short green rule), the green bookmark ribbon
+   hanging from the top of the hero, a green rule along the left edge of every
+   note, three asterisks as the section break and book-cloth on the closing
+   band. Fine paper grain under all of it. */
+
+[data-mw-ds="ensaio"] .ds-page::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: .06;
+}
+[data-mw-ds="ensaio"][data-mw-mode="dark"] .ds-page::before { filter: invert(1); opacity: .04; }
+
+/* Hero: running head and ribbon, aligned to the container. */
+[data-mw-ds="ensaio"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+  inset: 0 max(var(--ds-space-gutter), calc((100% - var(--ds-space-container)) / 2));
+  background:
+    linear-gradient(var(--ds-accent), var(--ds-accent)) 0 28px / 56px 3px no-repeat,
+    linear-gradient(var(--ds-line-strong), var(--ds-line-strong)) 0 29px / 100% 1px no-repeat;
+}
+[data-mw-ds="ensaio"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: clamp(8px, 4%, 56px);
+  width: 26px;
+  height: min(38%, 300px);
+  background: var(--ds-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 13px), 0 100%);
+}
+@media (max-width: 759px) {
+  /* On a phone the title runs the full width: a short ribbon above it. */
+  [data-mw-ds="ensaio"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after { right: 0; width: 20px; height: 64px; }
+}
+
+/* The note: a green rule down the left edge. */
+[data-mw-ds="ensaio"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 3px;
+  background: var(--ds-accent);
+  pointer-events: none;
+}
+
+/* Section break: three asterisks, centred, in the strong line colour. */
+[data-mw-ds="ensaio"] .ds-rule {
+  height: 14px;
+  border-top: 0;
+  background: var(--ds-line-strong);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 14'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v10M7.7 4.5l8.6 5M7.7 9.5l8.6-5M48 2v10M43.7 4.5l8.6 5M43.7 9.5l8.6-5M84 2v10M79.7 4.5l8.6 5M79.7 9.5l8.6-5'/%3E%3C/g%3E%3C/svg%3E") center / 96px 14px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 14'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v10M7.7 4.5l8.6 5M7.7 9.5l8.6-5M48 2v10M43.7 4.5l8.6 5M43.7 9.5l8.6-5M84 2v10M79.7 4.5l8.6 5M79.7 9.5l8.6-5'/%3E%3C/g%3E%3C/svg%3E") center / 96px 14px no-repeat;
+}
+
+/* Closing band: book-cloth, a fine weave of the paper colour over the green. */
+[data-mw-ds="ensaio"] :has(> .ds-motif):not(:has(.ds-display, .ds-card)) > .ds-motif {
+  background:
+    repeating-linear-gradient(0deg, rgb(var(--ds-on-accent-rgb) / .045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(var(--ds-on-accent-rgb) / .035) 0 1px, transparent 1px 3px);
+}

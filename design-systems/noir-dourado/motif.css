@@ -1,0 +1,87 @@
+/* Noir Dourado: signature motif. Gold corner brackets frame the hero, every
+   card and the closing band; a vitrine light pools behind the piece; the page
+   carries a film grain. No text, no network. */
+
+/* Bracket ink: gold on the page; on the gold band, the band's dark ink. */
+[data-mw-ds="noir-dourado"] .ds-motif {
+  --nd-ink: rgb(var(--ds-accent-rgb) / .7);
+  --nd-in: 28px;
+  --nd-arm: 64px;
+  background:
+    linear-gradient(var(--nd-ink), var(--nd-ink)) left var(--nd-in) top var(--nd-in) / var(--nd-arm) 1px no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) left var(--nd-in) top var(--nd-in) / 1px var(--nd-arm) no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) right var(--nd-in) top var(--nd-in) / var(--nd-arm) 1px no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) right var(--nd-in) top var(--nd-in) / 1px var(--nd-arm) no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) left var(--nd-in) bottom var(--nd-in) / var(--nd-arm) 1px no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) left var(--nd-in) bottom var(--nd-in) / 1px var(--nd-arm) no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) right var(--nd-in) bottom var(--nd-in) / var(--nd-arm) 1px no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) right var(--nd-in) bottom var(--nd-in) / 1px var(--nd-arm) no-repeat;
+}
+/* Hero (the section that holds the display title): brackets with longer arms,
+   a second inner pair 10 px in, and the vitrine light behind the visual. */
+[data-mw-ds="noir-dourado"] .ds-motif.ds-motif--hero {
+  --nd-ink: rgb(var(--ds-accent-rgb) / .85);
+  --nd-in: 32px;
+  --nd-arm: 96px;
+  background:
+    linear-gradient(var(--nd-ink), var(--nd-ink)) left var(--nd-in) top var(--nd-in) / var(--nd-arm) 1px no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) left var(--nd-in) top var(--nd-in) / 1px var(--nd-arm) no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) right var(--nd-in) top var(--nd-in) / var(--nd-arm) 1px no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) right var(--nd-in) top var(--nd-in) / 1px var(--nd-arm) no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) left var(--nd-in) bottom var(--nd-in) / var(--nd-arm) 1px no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) left var(--nd-in) bottom var(--nd-in) / 1px var(--nd-arm) no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) right var(--nd-in) bottom var(--nd-in) / var(--nd-arm) 1px no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) right var(--nd-in) bottom var(--nd-in) / 1px var(--nd-arm) no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) left calc(var(--nd-in) + 10px) top calc(var(--nd-in) + 10px) / 28px 1px no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) left calc(var(--nd-in) + 10px) top calc(var(--nd-in) + 10px) / 1px 28px no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) right calc(var(--nd-in) + 10px) bottom calc(var(--nd-in) + 10px) / 28px 1px no-repeat,
+    linear-gradient(var(--nd-ink), var(--nd-ink)) right calc(var(--nd-in) + 10px) bottom calc(var(--nd-in) + 10px) / 1px 28px no-repeat,
+    radial-gradient(ellipse 34% 52% at 74% 50%, rgb(var(--ds-accent-rgb) / .2), rgb(var(--ds-accent-rgb) / .06) 48%, transparent 72%);
+}
+[data-mw-ds="noir-dourado"] .ds-motif.ds-motif--band { --nd-ink: rgb(var(--ds-on-accent-rgb) / .55); }
+@media (max-width: 599px) {
+  [data-mw-ds="noir-dourado"] .ds-motif { --nd-in: 10px; --nd-arm: 36px; }
+  [data-mw-ds="noir-dourado"] .ds-motif.ds-motif--hero { --nd-in: 10px; --nd-arm: 44px; }
+}
+
+/* Cards: the four corners drawn in gold over the card's own hairline. */
+[data-mw-ds="noir-dourado"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  pointer-events: none;
+  --c: var(--ds-accent);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left top / 1px 18px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 1px 18px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 1px 18px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 1px 18px no-repeat;
+}
+
+/* Page: film grain, light specks on the black (dark specks in the light mode). */
+[data-mw-ds="noir-dourado"] .ds-page::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .8 0 0 0 1.5 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: .045;
+}
+[data-mw-ds="noir-dourado"][data-mw-mode="light"] .ds-page::before { filter: invert(1); opacity: .05; }
+
+/* Rule: a 200 px gold hairline that fades at both ends, with a small lozenge. */
+[data-mw-ds="noir-dourado"] .ds-rule {
+  width: 200px;
+  height: 9px;
+  border: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M4.5 .5l4 4-4 4-4-4z' fill='none' stroke='%23C99A45'/%3E%3C/svg%3E") center / 9px 9px no-repeat,
+    linear-gradient(90deg, transparent, var(--ds-accent) 30%, transparent 46%, transparent 54%, var(--ds-accent) 70%, transparent) center / 100% 1px no-repeat;
+}
+[data-mw-ds="noir-dourado"][data-mw-mode="light"] .ds-rule {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M4.5 .5l4 4-4 4-4-4z' fill='none' stroke='%237D5F25'/%3E%3C/svg%3E") center / 9px 9px no-repeat,
+    linear-gradient(90deg, transparent, var(--ds-accent) 30%, transparent 46%, transparent 54%, var(--ds-accent) 70%, transparent) center / 100% 1px no-repeat;
+}

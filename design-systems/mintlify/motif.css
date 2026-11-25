@@ -1,0 +1,31 @@
+/* Mintlify: signature motif. The sky at the top of the page: a vertical wash
+   from sky blue to cream that dissolves into the white page, with soft clouds
+   drawn by radial gradients. Below the hero the page stays flat. */
+
+[data-mw-ds="mintlify"] .ds-motif--hero {
+  background:
+    radial-gradient(26% 12% at 8% 90%, rgb(255 255 255 / .95), rgb(255 255 255 / 0) 72%),
+    radial-gradient(20% 14% at 22% 84%, rgb(255 255 255 / .9), rgb(255 255 255 / 0) 72%),
+    radial-gradient(30% 11% at 38% 94%, rgb(255 255 255 / .9), rgb(255 255 255 / 0) 72%),
+    radial-gradient(24% 13% at 62% 90%, rgb(255 255 255 / .85), rgb(255 255 255 / 0) 72%),
+    radial-gradient(22% 15% at 80% 82%, rgb(255 255 255 / .9), rgb(255 255 255 / 0) 72%),
+    radial-gradient(28% 10% at 94% 92%, rgb(255 255 255 / .9), rgb(255 255 255 / 0) 72%),
+    radial-gradient(18% 6% at 70% 22%, rgb(255 255 255 / .35), rgb(255 255 255 / 0) 72%),
+    radial-gradient(14% 5% at 20% 14%, rgb(255 255 255 / .3), rgb(255 255 255 / 0) 72%),
+    linear-gradient(180deg, #87A8C8 0%, #A9C0D4 30%, #C9D6DF 52%, #F5E9D8 82%, #FFFFFF 100%);
+}
+
+/* The product mockup floats on the sky with the reference's long soft shadow,
+   drawn by the card's free ::after layer so the card itself is untouched. */
+[data-mw-ds="mintlify"] .ds-hero .ds-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 24px 48px -8px rgb(0 0 0 / .12);
+  pointer-events: none;
+}
+
+/* No graph paper behind the visual: the sky is the backdrop. */
+[data-mw-ds="mintlify"] .ds-visual__backdrop { display: none; }

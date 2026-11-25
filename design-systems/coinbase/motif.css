@@ -1,0 +1,22 @@
+/* Coinbase: signature motif. The layered product screens: behind the cards of
+   the hero, a dark plate with the 24 px card radius, tilted a few degrees, as
+   the stacked product screens of the brand's dark hero. In the dark mode the
+   plate lifts one step so it still reads behind the raised cards. No text
+   sits on it: the cards keep their own fill. */
+
+[data-mw-ds="coinbase"] .ds-visual__backdrop { display: none; }
+
+[data-mw-ds="coinbase"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: -2% 2% 10% 14%;
+  border-radius: 24px;
+  background: #0A0B0D;
+  rotate: -5deg;
+}
+[data-mw-ds="coinbase"][data-mw-mode="dark"] .ds-motif--visual::before {
+  background: #22252B;
+}
+@media (max-width: 599px) {
+  [data-mw-ds="coinbase"] .ds-motif--visual::before { inset: 0 6% 14% 6%; rotate: -3deg; }
+}

@@ -1,0 +1,5 @@
+/* Airbnb: signature motif. The brand is carried by the tokens (white, the
+   coral on actions, the single three-layer shadow, 14 px corners); the only
+   ornament the page drops is the graph paper behind the visual, because the
+   brand shows photographs on plain white, never a technical grid. */
+[data-mw-ds="airbnb"] .ds-visual__backdrop { display: none; }

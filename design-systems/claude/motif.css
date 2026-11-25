@@ -1,0 +1,47 @@
+/* Claude: signature motif. A dark product window behind the hero cards, with
+   abstract code lines (a line-number column and syntax bars in coral, sea green,
+   amber and grey), as the brand shows its product chrome instead of an
+   illustration. One loose coral stroke drawn by hand at the margin of the visual.
+   No grid paper, no texture: the cream canvas stays clean. */
+
+[data-mw-ds="claude"] .ds-visual__backdrop { display: none; }
+
+/* The window: near-black warm surface, 16 px corners, a slightly lighter tab strip
+   on top and the code drawn as an SVG of rectangles (no glyphs). */
+[data-mw-ds="claude"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  top: -15%;
+  left: -6%;
+  width: 70%;
+  height: 66%;
+  border-radius: 16px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMinYMin slice'%3E%3Crect width='400' height='26' fill='%23252320'/%3E%3Crect x='14' y='9' width='58' height='8' rx='4' fill='%23a09d96' fill-opacity='.5'/%3E%3Crect x='80' y='9' width='44' height='8' rx='4' fill='%23a09d96' fill-opacity='.22'/%3E%3Cg fill='%236c6a64'%3E%3Crect x='16' y='44' width='9' height='6' rx='1'/%3E%3Crect x='16' y='64' width='9' height='6' rx='1'/%3E%3Crect x='16' y='84' width='9' height='6' rx='1'/%3E%3Crect x='16' y='104' width='9' height='6' rx='1'/%3E%3Crect x='16' y='124' width='9' height='6' rx='1'/%3E%3Crect x='16' y='144' width='9' height='6' rx='1'/%3E%3Crect x='16' y='164' width='9' height='6' rx='1'/%3E%3Crect x='16' y='184' width='9' height='6' rx='1'/%3E%3Crect x='16' y='204' width='9' height='6' rx='1'/%3E%3Crect x='16' y='224' width='9' height='6' rx='1'/%3E%3Crect x='16' y='244' width='9' height='6' rx='1'/%3E%3Crect x='16' y='264' width='9' height='6' rx='1'/%3E%3C/g%3E%3Cg fill='%23cc785c'%3E%3Crect x='40' y='43' width='46' height='8' rx='2'/%3E%3Crect x='56' y='103' width='34' height='8' rx='2'/%3E%3Crect x='56' y='183' width='40' height='8' rx='2'/%3E%3Crect x='40' y='243' width='52' height='8' rx='2'/%3E%3C/g%3E%3Cg fill='%23e8e0d2' fill-opacity='.78'%3E%3Crect x='92' y='43' width='120' height='8' rx='2'/%3E%3Crect x='56' y='63' width='150' height='8' rx='2'/%3E%3Crect x='96' y='103' width='98' height='8' rx='2'/%3E%3Crect x='72' y='143' width='128' height='8' rx='2'/%3E%3Crect x='102' y='183' width='84' height='8' rx='2'/%3E%3Crect x='72' y='203' width='170' height='8' rx='2'/%3E%3Crect x='98' y='243' width='64' height='8' rx='2'/%3E%3C/g%3E%3Cg fill='%235db8a6'%3E%3Crect x='212' y='63' width='72' height='8' rx='2'/%3E%3Crect x='72' y='123' width='60' height='8' rx='2'/%3E%3Crect x='248' y='203' width='56' height='8' rx='2'/%3E%3C/g%3E%3Cg fill='%23e8a55a'%3E%3Crect x='200' y='103' width='44' height='8' rx='2'/%3E%3Crect x='138' y='123' width='90' height='8' rx='2'/%3E%3Crect x='72' y='163' width='38' height='8' rx='2'/%3E%3C/g%3E%3Cg fill='%23a09d96' fill-opacity='.55'%3E%3Crect x='40' y='83' width='180' height='8' rx='2'/%3E%3Crect x='40' y='223' width='120' height='8' rx='2'/%3E%3Crect x='116' y='163' width='110' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E") left top / cover no-repeat,
+    #181715;
+  box-shadow: 0 1px 0 rgb(250 249 245 / .04) inset;
+}
+[data-mw-ds="claude"][data-mw-mode="dark"] .ds-motif--visual::before,
+[data-mw-ds="claude"] [data-mw-mode="dark"] .ds-motif--visual::before {
+  background-color: #1f1e1b;
+  box-shadow: 0 0 0 1px #33312d;
+}
+
+/* The hand-drawn coral line: one open stroke under the visual, as the brand's
+   line-art on cream. A mask filled with the original coral, so it follows no text. */
+[data-mw-ds="claude"] .ds-motif--visual::after {
+  content: "";
+  position: absolute;
+  right: -2%;
+  bottom: -10%;
+  width: 46%;
+  height: clamp(44px, 6vw, 72px);
+  background: var(--ds-focus);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 60' preserveAspectRatio='none'%3E%3Cpath d='M6 40c22-26 44-30 62-12s34 22 56 4 46-24 66-8 30 14 44 2' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 60' preserveAspectRatio='none'%3E%3Cpath d='M6 40c22-26 44-30 62-12s34 22 56 4 46-24 66-8 30 14 44 2' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  rotate: -3deg;
+}
+@media (max-width: 599px) {
+  [data-mw-ds="claude"] .ds-motif--visual::before { top: -8%; left: 0; width: 86%; height: 60%; }
+  [data-mw-ds="claude"] .ds-motif--visual::after { bottom: -6%; width: 64%; }
+}

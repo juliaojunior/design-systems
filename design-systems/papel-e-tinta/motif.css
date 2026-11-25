@@ -1,0 +1,52 @@
+/* Papel & Tinta: signature motif. The grain of the sheet on the whole page and
+   a double 1 px rule between sections, as in a printed magazine. Nothing else:
+   cards keep their own fio and the hero stays clean. */
+
+/* Grain: SVG noise reduced to black specks, at about 3 % over the paper. In the
+   dark mode the same specks turn light, so the burnt paper keeps its tooth. */
+[data-mw-ds="papel-e-tinta"] .ds-page::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: .07;
+}
+[data-mw-ds="papel-e-tinta"][data-mw-mode="dark"] .ds-page::before { filter: invert(1); opacity: .045; }
+
+/* The rule: two hairlines 2 px apart, in the strong line colour. */
+[data-mw-ds="papel-e-tinta"] .ds-rule {
+  height: 4px;
+  border-top: 1px solid var(--ds-line-strong);
+  border-bottom: 1px solid var(--ds-line-strong);
+}
+
+/* The editor's red pen: a hand-drawn loop around the emphasised word of the hero,
+   left slightly open, as a proofreader circles a word on the galley. Drawn as a
+   mask filled with the accent, so it follows the mode; the word keeps its ink. */
+[data-mw-ds="papel-e-tinta"] .ds-hero .ds-em { position: relative; }
+[data-mw-ds="papel-e-tinta"] .ds-hero .ds-em::after {
+  content: "";
+  position: absolute;
+  inset: -.16em -.3em -.1em -.24em;
+  background: var(--ds-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' preserveAspectRatio='none'%3E%3Cpath d='M152 9C118 1 56 2 27 14 6 23 2 44 17 58c19 18 84 21 132 13 33-6 48-22 42-38-4-12-22-20-46-23' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' preserveAspectRatio='none'%3E%3Cpath d='M152 9C118 1 56 2 27 14 6 23 2 44 17 58c19 18 84 21 132 13 33-6 48-22 42-38-4-12-22-20-46-23' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  rotate: -2.5deg;
+  pointer-events: none;
+}
+
+/* A proofreader's mark in the margin of the visual: a caret with a short
+   insertion stroke, in the same red pen. */
+[data-mw-ds="papel-e-tinta"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  top: 2%;
+  left: -7%;
+  width: clamp(48px, 6vw, 84px);
+  aspect-ratio: 1;
+  background: var(--ds-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 46 26 18l14 28M18 52c10-3 24-3 38-1M44 12c4 4 8 6 12 6' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 46 26 18l14 28M18 52c10-3 24-3 38-1M44 12c4 4 8 6 12 6' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  rotate: -8deg;
+}
+@media (max-width: 767px) {
+  [data-mw-ds="papel-e-tinta"] .ds-motif--visual::before { left: auto; right: 2%; }
+}

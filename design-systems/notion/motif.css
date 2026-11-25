@@ -1,0 +1,63 @@
+/* Notion: signature motif. Small coloured notes and a few thin wires scattered
+   around the product screen of the hero, as in the reference's opening band,
+   and the pastel feature cards of the cards section. The notes sit behind the
+   cards of the visual and outside the text column; nothing here is text. */
+
+/* Sticky notes: rounded squares in the property colours, a few degrees off
+   axis, placed around the visual. Fixed colours: they read on white and on the
+   navy of the alternate mode alike. */
+[data-mw-ds="notion"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: -6% -3% -8% -3%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23F5D75E' transform='rotate(-8 12 12)'/%3E%3C/svg%3E") 4% 2% / 30px 30px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23FF64C8' transform='rotate(10 12 12)'/%3E%3C/svg%3E") 97% 0% / 22px 22px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23DD5B00' transform='rotate(6 12 12)'/%3E%3C/svg%3E") 100% 58% / 26px 26px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%232A9D99' transform='rotate(-12 12 12)'/%3E%3C/svg%3E") 0% 92% / 24px 24px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%237B3FF2' transform='rotate(14 12 12)'/%3E%3C/svg%3E") 58% 100% / 18px 18px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%231AAE39' transform='rotate(-5 12 12)'/%3E%3C/svg%3E") 46% 0% / 16px 16px no-repeat;
+}
+
+/* Mesh wires: three thin curves joining the notes, in the strong line colour
+   (a mask, so the wire follows the mode). */
+[data-mw-ds="notion"] .ds-motif--visual::after {
+  content: "";
+  position: absolute;
+  inset: -6% -3% -8% -3%;
+  background: var(--ds-line-strong);
+  opacity: .55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2' vector-effect='non-scaling-stroke'%3E%3Cpath d='M18 8C90 40 150-4 190 6s110 2 200-4'/%3E%3Cpath d='M394 178c-40 30-30 90-80 110s-120-10-170 10'/%3E%3Cpath d='M8 278c30-60 10-140 30-200S6 30 18 8'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2' vector-effect='non-scaling-stroke'%3E%3Cpath d='M18 8C90 40 150-4 190 6s110 2 200-4'/%3E%3Cpath d='M394 178c-40 30-30 90-80 110s-120-10-170 10'/%3E%3Cpath d='M8 278c30-60 10-140 30-200S6 30 18 8'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* The notes float a few pixels, slowly, when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-mw-ds="notion"] .ds-motif--visual::before { animation: notion-notes 6s ease-in-out infinite alternate; }
+  @keyframes notion-notes { to { translate: 0 -4px; } }
+}
+
+/* The checkered backdrop of the reference page is not part of this style. */
+[data-mw-ds="notion"] .ds-visual__backdrop { display: none; }
+
+/* Pastel feature cards: in a section that carries the cards motif, the cards
+   take the peach, mint and lavender tints in turn, ink unchanged. In the navy
+   mode the same hues are mixed into the surface, so white ink still reads. */
+[data-mw-ds="notion"] .ds-motif--cards ~ * .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: #FFE8D4;
+}
+[data-mw-ds="notion"] .ds-motif--cards ~ * .ds-card:nth-child(3n+2)::before { background: #D9F3E1; }
+[data-mw-ds="notion"] .ds-motif--cards ~ * .ds-card:nth-child(3n)::before { background: #E6E0F5; }
+:is([data-mw-ds="notion"][data-mw-mode="dark"], [data-mw-ds="notion"] [data-mw-mode="dark"]) .ds-motif--cards ~ * .ds-card::before { background: color-mix(in srgb, #DD5B00 16%, var(--ds-surface)); }
+:is([data-mw-ds="notion"][data-mw-mode="dark"], [data-mw-ds="notion"] [data-mw-mode="dark"]) .ds-motif--cards ~ * .ds-card:nth-child(3n+2)::before { background: color-mix(in srgb, #1AAE39 16%, var(--ds-surface)); }
+:is([data-mw-ds="notion"][data-mw-mode="dark"], [data-mw-ds="notion"] [data-mw-mode="dark"]) .ds-motif--cards ~ * .ds-card:nth-child(3n)::before { background: color-mix(in srgb, #7B3FF2 18%, var(--ds-surface)); }
+
+@media (max-width: 599px) {
+  [data-mw-ds="notion"] .ds-motif--visual::before,
+  [data-mw-ds="notion"] .ds-motif--visual::after { inset: -4% 0 -6%; }
+}

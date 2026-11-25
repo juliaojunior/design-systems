@@ -1,0 +1,57 @@
+/* Stripe: signature motif. The gradient mesh: a band of cream, sherbet orange,
+   lavender, indigo and ruby across the top of the hero, its lower edge cut on
+   a diagonal that falls to the right. Pastel on the left, where the title sits
+   (navy ink keeps more than 8:1 on it), saturated on the right, behind the
+   white product panels. On small screens the band moves behind the visual
+   column, which then sits below the copy. The closing band turns from flat
+   indigo into an indigo fall. */
+
+[data-mw-ds="stripe"] .ds-visual__backdrop { display: none; }
+
+[data-mw-ds="stripe"] .ds-motif--hero { overflow: hidden; }
+[data-mw-ds="stripe"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 74%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 30%);
+  background:
+    radial-gradient(34% 62% at 100% 78%, #F96BEE 0%, rgb(249 107 238 / 0) 72%),
+    radial-gradient(40% 74% at 88% 26%, #EA2261 0%, rgb(234 34 97 / 0) 70%),
+    radial-gradient(34% 86% at 68% 58%, #533AFD 0%, rgb(83 58 253 / 0) 72%),
+    radial-gradient(34% 80% at 42% 6%, #C9C2FB 0%, rgb(201 194 251 / 0) 76%),
+    radial-gradient(30% 54% at 20% 0%, #FFB27A 0%, rgb(255 178 122 / 0) 74%),
+    linear-gradient(90deg, #F5E9D4 0%, #F7E4D2 22%, #E4DCFB 44%, #9C8CFD 60%, #6E4BFD 76%, #D23A9E 100%);
+}
+
+/* Dark mode: the same band in the brand's night colours. Indigo and deep indigo
+   on the left, where white text keeps more than 6:1; ruby and magenta on the
+   right, behind the panels. */
+[data-mw-ds="stripe"][data-mw-mode="dark"] .ds-motif--hero::before {
+  background:
+    radial-gradient(34% 62% at 100% 78%, #F96BEE 0%, rgb(249 107 238 / 0) 72%),
+    radial-gradient(40% 74% at 88% 26%, #EA2261 0%, rgb(234 34 97 / 0) 70%),
+    radial-gradient(40% 90% at 64% 52%, #533AFD 0%, rgb(83 58 253 / 0) 74%),
+    linear-gradient(90deg, #1C1E54 0%, #24236F 30%, #2E2B8C 46%, #4434D4 62%, #6E3FD8 80%, #B0349C 100%);
+}
+
+/* Small screens: the copy comes first and runs the full width, so the band
+   leaves the hero and sits behind the product panels instead. */
+[data-mw-ds="stripe"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: 6% -24px 16%;
+  display: none;
+  clip-path: polygon(0 16%, 100% 0, 100% 84%, 0 100%);
+  background: linear-gradient(100deg, #FFB27A 0%, #C9C2FB 26%, #533AFD 58%, #EA2261 82%, #F96BEE 100%);
+}
+@media (max-width: 959px) {
+  [data-mw-ds="stripe"] .ds-motif--hero::before { display: none; }
+  [data-mw-ds="stripe"] .ds-motif--visual::before { display: block; }
+}
+
+/* The closing band: an indigo fall instead of a flat fill (white stays above
+   6:1 on every stop). */
+[data-mw-ds="stripe"] .ds-motif--band {
+  background: linear-gradient(115deg, #533AFD 0%, #4434D4 55%, #2E2B8C 100%);
+}

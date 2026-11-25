@@ -1,0 +1,75 @@
+/* Neo-Brutal: signature motif. The hard offset shadow and the 3 px outline
+   come from the tokens; this file adds what makes it a collage: a sticker
+   (an eight-point star, outlined, with its own hard shadow), a dot grid
+   behind the hero's visual, pastel fills on the cards, a yellow tape
+   between sections and the word in a yellow block with its own shadow. */
+
+[data-mw-ds="neo-brutal"] {
+  --nb-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 112'%3E%3Cpolygon points='50.0,4.0 61.9,21.4 82.5,17.5 78.6,38.1 96.0,50.0 78.6,61.9 82.5,82.5 61.9,78.6 50.0,96.0 38.1,78.6 17.5,82.5 21.4,61.9 4.0,50.0 21.4,38.1 17.5,17.5 38.1,21.4' transform='translate(9 9)' fill='%230A0A0A'/%3E%3Cpolygon points='50.0,4.0 61.9,21.4 82.5,17.5 78.6,38.1 96.0,50.0 78.6,61.9 82.5,82.5 61.9,78.6 50.0,96.0 38.1,78.6 17.5,82.5 21.4,61.9 4.0,50.0 21.4,38.1 17.5,17.5 38.1,21.4' fill='%23FFE03D' stroke='%230A0A0A' stroke-width='4' stroke-linejoin='round' transform='translate(3 3)'/%3E%3C/svg%3E");
+  --nb-grid: rgb(var(--ds-text-rgb) / .22);
+}
+[data-mw-ds="neo-brutal"][data-mw-mode="dark"] {
+  --nb-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 112'%3E%3Cpolygon points='50.0,4.0 61.9,21.4 82.5,17.5 78.6,38.1 96.0,50.0 78.6,61.9 82.5,82.5 61.9,78.6 50.0,96.0 38.1,78.6 17.5,82.5 21.4,61.9 4.0,50.0 21.4,38.1 17.5,17.5 38.1,21.4' transform='translate(9 9)' fill='%23FFF8E6'/%3E%3Cpolygon points='50.0,4.0 61.9,21.4 82.5,17.5 78.6,38.1 96.0,50.0 78.6,61.9 82.5,82.5 61.9,78.6 50.0,96.0 38.1,78.6 17.5,82.5 21.4,61.9 4.0,50.0 21.4,38.1 17.5,17.5 38.1,21.4' fill='%23FFE03D' stroke='%23FFF8E6' stroke-width='4' stroke-linejoin='round' transform='translate(3 3)'/%3E%3C/svg%3E");
+  --nb-grid: rgb(var(--ds-text-rgb) / .16);
+}
+
+/* Hero: a star sticker over the top-right corner, and a dot grid (2 px dots
+   every 22 px) only behind the visual, below the title's lines. */
+[data-mw-ds="neo-brutal"] .ds-motif--hero {
+  background: var(--nb-star) right 4% top 7% / 150px 150px no-repeat;
+}
+[data-mw-ds="neo-brutal"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  inset: 34% 0 0 52%;
+  background: radial-gradient(circle, var(--nb-grid) 1.6px, transparent 2px) 0 0 / 22px 22px;
+}
+@media (max-width: 959px) {
+  [data-mw-ds="neo-brutal"] .ds-motif--hero { background: var(--nb-star) right 3% bottom 32% / 92px 92px no-repeat; }
+  [data-mw-ds="neo-brutal"] .ds-motif--hero::before { inset: 58% 0 0 0; }
+}
+
+/* Cards: pastel fills in turn (yellow, pink, mint), under the content and
+   inside the outline. Black text stays above 14:1 on all three. Light only:
+   in the dark mode the cards keep their dark fill. */
+[data-mw-ds="neo-brutal"]:not([data-mw-mode="dark"]) .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: calc(var(--ds-radius-md) - 3px);
+  background: #FFF1A8;
+  pointer-events: none;
+}
+[data-mw-ds="neo-brutal"]:not([data-mw-mode="dark"]) .ds-card:nth-child(3n + 2)::before { background: #FFD3E6; }
+[data-mw-ds="neo-brutal"]:not([data-mw-mode="dark"]) .ds-card:nth-child(3n)::before { background: #C8F5DC; }
+
+/* Divider: a strip of yellow tape between two 3 px lines. */
+[data-mw-ds="neo-brutal"] .ds-rule {
+  height: 20px;
+  border-block: 3px solid var(--ds-text);
+  background: var(--ds-accent);
+}
+
+/* Call to action (yellow): a star sticker on the right, clear of the text. */
+[data-mw-ds="neo-brutal"] .ds-motif--band {
+  background: var(--nb-star) right 8% center / 180px 180px no-repeat;
+}
+@media (max-width: 759px) {
+  [data-mw-ds="neo-brutal"] .ds-motif--band { background: none; }
+}
+
+/* Emphasis: on the light page, the word sits in a yellow block with a 2 px
+   outline and a 4 px hard shadow; the block is an inline-block of one line,
+   so it never runs into the line above (keep the emphasis to one or two words). In the dark mode the block would run under
+   the light line above, so the word is set in yellow instead (14:1). */
+[data-mw-ds="neo-brutal"]:not([data-mw-mode="dark"]) .ds-em {
+  display: inline-block;
+  line-height: 1;
+  color: var(--ds-on-accent);
+  background: var(--ds-accent);
+  padding: 0 .1em .06em;
+  margin-inline: .04em;
+  box-shadow: 0 0 0 2px var(--ds-text), 4px 4px 0 2px var(--ds-text);
+}
+[data-mw-ds="neo-brutal"][data-mw-mode="dark"] .ds-em { background: none; color: var(--ds-accent-text); }

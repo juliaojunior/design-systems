@@ -1,0 +1,23 @@
+/* Superhuman: signature motif. The violet sky over the indigo hero: a radial
+   wash of lilac and sky blue lit behind the visual column, where the
+   reference places its twilight portrait. On the dark pole the hero and nav
+   actions become pills (the reference's hero-only pill); on the light pole
+   the final band takes the brand's deep petrol. */
+
+[data-mw-ds="superhuman"]:not([data-mw-mode="light"]) .ds-motif--hero {
+  background:
+    radial-gradient(34% 46% at 84% 26%, rgb(127 178 255 / .42), rgb(127 178 255 / 0) 70%),
+    radial-gradient(52% 74% at 76% 58%, rgb(201 180 250 / .5), rgb(201 180 250 / 0) 72%),
+    radial-gradient(70% 90% at 100% 100%, rgb(14 12 31 / .7), rgb(14 12 31 / 0) 70%);
+}
+
+[data-mw-ds="superhuman"]:not([data-mw-mode="light"]) :is(.ds-hero, .ds-nav) .ds-btn {
+  border-radius: 9999px;
+}
+
+/* Light pole: the closing band in deep petrol under the band's content. */
+[data-mw-ds="superhuman"][data-mw-mode="light"] .ds-motif--band {
+  background: #0E3030;
+}
+
+[data-mw-ds="superhuman"] .ds-visual__backdrop { display: none; }

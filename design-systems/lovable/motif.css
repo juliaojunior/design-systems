@@ -1,0 +1,27 @@
+/* Lovable: signature motif. The diffuse dawn: three large blurred lights (blue,
+   pink, orange) rise behind the hero visual and spread to the bottom edge of the
+   section, like the warm wash behind the brand's prompt field. The copy column
+   stays on bare cream. */
+
+[data-mw-ds="lovable"] .ds-visual__backdrop { display: none; }
+[data-mw-ds="lovable"] .ds-btn:active { opacity: .8; }
+
+[data-mw-ds="lovable"] .ds-motif--hero { overflow: hidden; }
+[data-mw-ds="lovable"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(26% 36% at 74% 32%, rgb(91 140 255 / .5), rgb(91 140 255 / 0) 100%),
+    radial-gradient(28% 40% at 86% 66%, rgb(255 102 170 / .5), rgb(255 102 170 / 0) 100%),
+    radial-gradient(38% 34% at 66% 100%, rgb(255 140 66 / .55), rgb(255 140 66 / 0) 100%),
+    radial-gradient(24% 26% at 96% 18%, rgb(255 102 170 / .28), rgb(255 102 170 / 0) 100%);
+}
+@media (max-width: 959px) {
+  [data-mw-ds="lovable"] .ds-motif--hero::before {
+    background:
+      radial-gradient(60% 18% at 30% 70%, rgb(91 140 255 / .45), rgb(91 140 255 / 0) 100%),
+      radial-gradient(60% 20% at 80% 82%, rgb(255 102 170 / .45), rgb(255 102 170 / 0) 100%),
+      radial-gradient(80% 16% at 50% 100%, rgb(255 140 66 / .5), rgb(255 140 66 / 0) 100%);
+  }
+}

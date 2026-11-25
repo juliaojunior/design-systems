@@ -1,0 +1,41 @@
+/* Framer: signature motif. The gradient spotlight card: a 30 px panel of live
+   colour (violet into magenta into a sunset orange) behind the product cards of
+   the hero, glowing on the black artboard. It is a card, never a section
+   background; the charcoal cards keep the text off the colour. */
+
+[data-mw-ds="framer"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: -6% -4% -9% -6%;
+  border-radius: 30px;
+  background:
+    radial-gradient(60% 70% at 85% 95%, rgb(255 122 61 / .95), transparent 70%),
+    radial-gradient(55% 60% at 12% 18%, rgb(106 76 245 / 1), transparent 72%),
+    radial-gradient(70% 80% at 70% 30%, rgb(212 77 240 / .9), transparent 75%),
+    #3A1F8F;
+  background-size: 140% 140%;
+  background-position: 0% 0%;
+}
+
+/* A soft glow of the same colours leaks onto the black around the card. */
+[data-mw-ds="framer"] .ds-motif--visual::after {
+  content: "";
+  position: absolute;
+  inset: 4% 6% 2% 10%;
+  z-index: -1;
+  border-radius: 30px;
+  background: radial-gradient(closest-side, rgb(212 77 240 / .35), transparent);
+  filter: blur(40px);
+}
+
+/* The gradient breathes slowly when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-mw-ds="framer"] .ds-motif--visual::before { animation: framer-spotlight 12s ease-in-out infinite alternate; }
+  @keyframes framer-spotlight { to { background-position: 100% 100%; } }
+}
+
+/* No checkered backdrop on the artboard. */
+[data-mw-ds="framer"] .ds-visual__backdrop { display: none; }
+
+/* Sections are cut by tone, not drawn: no rule. */
+[data-mw-ds="framer"] .ds-rule { border-top-color: transparent; }

@@ -1,0 +1,46 @@
+/* Mercury: signature motif. The luminous orb: a sphere of periwinkle and indigo
+   light behind the visual column of the hero, its glow bleeding into the night,
+   with two thin light trails around it, as in the brand's 3D illustrations.
+   The cards pass over it; the hero text sits outside it. The light mode drops
+   it, since the day pages carry no glow. */
+
+[data-mw-ds="mercury"] .ds-visual__backdrop { display: none; }
+
+[data-mw-ds="mercury"] .ds-motif--visual::before,
+[data-mw-ds="mercury"] .ds-motif--visual::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+/* The orb: lit from the upper left, indigo in its body, a halo around it. It
+   rises past the top right corner of the main card, so part of it shows. */
+[data-mw-ds="mercury"] .ds-motif--visual::before {
+  top: 30%;
+  left: 82%;
+  width: min(68%, 380px);
+  background: radial-gradient(circle at 34% 30%, #EDECFB 0%, #9CB4E8 16%, #5266EB 46%, #2B2F7E 76%, #1E1E2A 100%);
+  box-shadow: 0 0 60px 10px rgb(82 102 235 / .45), 0 0 160px 40px rgb(156 180 232 / .16);
+}
+
+/* Two light trails: thin tilted ellipses around the orb. */
+[data-mw-ds="mercury"] .ds-motif--visual::after {
+  width: min(118%, 660px);
+  aspect-ratio: 2.4;
+  border: 1px solid rgb(156 180 232 / .38);
+  rotate: -14deg;
+  box-shadow: 0 0 0 26px rgb(156 180 232 / 0), inset 0 0 18px rgb(156 180 232 / .08);
+  outline: 1px solid rgb(156 180 232 / .16);
+  outline-offset: 22px;
+}
+
+@media (max-width: 599px) {
+  [data-mw-ds="mercury"] .ds-motif--visual::after { width: 104%; }
+}
+
+[data-mw-ds="mercury"][data-mw-mode="light"] .ds-motif--visual::before,
+[data-mw-ds="mercury"][data-mw-mode="light"] .ds-motif--visual::after { display: none; }

@@ -1,0 +1,85 @@
+/* Geométrico: signature motif. The primary forms on the 80 px module: an
+   ultramarine square, a red circle overlapping its corner and a yellow
+   triangle, large and cut by the hero's right edge, over the module grid
+   drawn only on the visual half and below the title's lines. Every card
+   carries one small form, in turn circle, square, triangle; the divider
+   opens with the three; the call to action has a yellow sun cut by its edge. */
+
+[data-mw-ds="geometrico"] {
+  --gm-red: var(--ds-data-2);
+  --gm-blue: var(--ds-accent);
+  --gm-yellow: #F2B705;
+  --gm-module: 80px;
+}
+
+/* Hero: the module grid on the right edge, then the three forms in the
+   corner the title and the visual leave free: the red circle cut by the
+   right edge, the triangle overlapping it, the square bleeding off beside
+   the cards. */
+[data-mw-ds="geometrico"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 72%;
+  background:
+    linear-gradient(var(--ds-line) 1px, transparent 1px) 0 0 / var(--gm-module) var(--gm-module),
+    linear-gradient(90deg, var(--ds-line) 1px, transparent 1px) 0 0 / var(--gm-module) var(--gm-module);
+}
+[data-mw-ds="geometrico"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(from 150deg at 50% 0, var(--gm-yellow) 60deg, transparent 0) right 150px top 236px / 184px 160px no-repeat,
+    radial-gradient(circle closest-side, var(--gm-red) 99%, transparent) right -90px top 24px / 330px 330px no-repeat,
+    linear-gradient(var(--gm-blue), var(--gm-blue)) right -150px top 400px / 240px 240px no-repeat;
+}
+@media (max-width: 959px) {
+  [data-mw-ds="geometrico"] .ds-motif--hero::before,
+  [data-mw-ds="geometrico"] .ds-motif--hero::after { inset: 58% 0 0 0; }
+  [data-mw-ds="geometrico"] .ds-motif--hero::after {
+    background:
+      radial-gradient(circle closest-side, var(--gm-red) 99%, transparent) left -30px bottom 40px / 160px 160px no-repeat,
+      linear-gradient(var(--gm-blue), var(--gm-blue)) right -30px bottom 120px / 180px 180px no-repeat,
+      conic-gradient(from 150deg at 50% 0, var(--gm-yellow) 60deg, transparent 0) right 30% bottom -10px / 140px 120px no-repeat;
+  }
+}
+
+/* Cards: one small form in the top-right corner, clear of the content. */
+[data-mw-ds="geometrico"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gm-red);
+  pointer-events: none;
+}
+[data-mw-ds="geometrico"] .ds-card:nth-child(3n + 2)::before { border-radius: 0; background: var(--gm-blue); }
+[data-mw-ds="geometrico"] .ds-card:nth-child(3n)::before {
+  border-radius: 0;
+  background: conic-gradient(from 150deg at 50% 0, var(--gm-yellow) 60deg, transparent 0);
+}
+
+/* Divider: circle, square and triangle, then the 2 px black line. */
+[data-mw-ds="geometrico"] .ds-rule {
+  height: 16px;
+  border: 0;
+  background:
+    radial-gradient(circle closest-side, var(--gm-red) 96%, transparent) 0 0 / 16px 16px no-repeat,
+    linear-gradient(var(--gm-blue), var(--gm-blue)) 24px 0 / 16px 16px no-repeat,
+    conic-gradient(from 150deg at 50% 0, var(--gm-yellow) 60deg, transparent 0) 48px 0 / 18px 16px no-repeat,
+    linear-gradient(var(--ds-text), var(--ds-text)) 80px 7px / 100% 2px no-repeat;
+}
+
+/* Call to action (ultramarine): a yellow sun and a red quarter cut by the
+   right edge, on wide screens, where the text keeps to the left. */
+[data-mw-ds="geometrico"] .ds-motif--band {
+  background:
+    radial-gradient(circle closest-side, var(--gm-yellow) 99%, transparent) right -120px center / 420px 420px no-repeat,
+    radial-gradient(circle 120px at 100% 100%, var(--gm-red) 99%, transparent) right 300px bottom 0 / 120px 120px no-repeat;
+}
+@media (max-width: 1199px) {
+  [data-mw-ds="geometrico"] .ds-motif--band { display: none; }
+}

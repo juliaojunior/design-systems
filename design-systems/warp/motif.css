@@ -1,0 +1,32 @@
+/* Warp: signature motif. The warm charcoal carries the brand; two details mark
+   it: the emphasised word turns to the serif italic of the editorial moments,
+   and the hero title ends on a block cursor in the text colour. */
+
+/* The editorial italic: the sans gives way to the serif, same ink. */
+[data-mw-ds="warp"] .ds-em {
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* The terminal cursor after the hero title: a solid block, no glyph. */
+[data-mw-ds="warp"] .ds-hero .ds-display::after {
+  content: "";
+  display: inline-block;
+  width: .4em;
+  height: .78em;
+  margin-left: .12em;
+  vertical-align: -.04em;
+  background: var(--ds-text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-mw-ds="warp"] .ds-hero .ds-display::after { animation: warp-caret 2s steps(1, end) 3s infinite; }
+}
+@keyframes warp-caret {
+  0%, 75% { opacity: 1; }
+  76%, 100% { opacity: 0; }
+}
+
+/* No checkered backdrop: the charcoal is the stage. */
+[data-mw-ds="warp"] .ds-visual__backdrop { display: none; }

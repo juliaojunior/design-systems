@@ -1,0 +1,79 @@
+/* Vidro: signature motif. The field of light that the glass needs: four soft
+   pastel stains and a 46 px grid, painted only where the sheets float (the
+   right of the hero, under the row of cards), so text never sits on a stain.
+   The stack itself comes from the glass material; the field is what makes it
+   read as glass instead of a grey card. Nothing moves. */
+
+[data-mw-ds="vidro"] {
+  --vd-f1: #C9B6FF;
+  --vd-f2: #9FE3EE;
+  --vd-f3: #FFC9A8;
+  --vd-f4: #FFB8D9;
+  --vd-grid: rgb(23 21 42 / .07);
+}
+[data-mw-ds="vidro"][data-mw-mode="dark"],
+[data-mw-ds="vidro"] [data-mw-mode="dark"] {
+  --vd-f1: #3A2A7A;
+  --vd-f2: #0F4A55;
+  --vd-f3: #5A2C1A;
+  --vd-f4: #5A1F52;
+  --vd-grid: rgb(255 255 255 / .05);
+}
+
+/* Hero: the stains sit behind the visual column; the grid shows only there. */
+[data-mw-ds="vidro"] .ds-motif--hero {
+  background-image:
+    linear-gradient(var(--vd-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--vd-grid) 1px, transparent 1px),
+    radial-gradient(400px 360px at 77% 30%, var(--vd-f1), transparent 70%),
+    radial-gradient(360px 340px at 95% 74%, var(--vd-f2), transparent 70%),
+    radial-gradient(380px 300px at 66% 92%, var(--vd-f3), transparent 70%),
+    radial-gradient(300px 260px at 92% 8%, var(--vd-f4), transparent 70%);
+  background-size: 46px 46px, 46px 46px, auto, auto, auto, auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent 44%, #000 62%);
+  mask-image: linear-gradient(90deg, transparent 44%, #000 62%);
+}
+/* One column below 960 px: the visual comes after the text, so the field moves
+   to the bottom of the hero. */
+@media (max-width: 959px) {
+  [data-mw-ds="vidro"] .ds-motif--hero {
+    background-image:
+      linear-gradient(var(--vd-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--vd-grid) 1px, transparent 1px),
+      radial-gradient(70% 22% at 70% 70%, var(--vd-f1), transparent 70%),
+      radial-gradient(60% 20% at 18% 88%, var(--vd-f2), transparent 70%),
+      radial-gradient(60% 18% at 88% 96%, var(--vd-f3), transparent 70%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 52%, #000 64%);
+    mask-image: linear-gradient(180deg, transparent 52%, #000 64%);
+  }
+}
+
+/* The cards section: the field runs under the row of sheets, below the heading. */
+[data-mw-ds="vidro"] .ds-motif--cards {
+  background-image:
+    linear-gradient(var(--vd-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--vd-grid) 1px, transparent 1px),
+    radial-gradient(34% 40% at 18% 78%, var(--vd-f2), transparent 70%),
+    radial-gradient(30% 42% at 52% 70%, var(--vd-f1), transparent 70%),
+    radial-gradient(32% 40% at 86% 80%, var(--vd-f4), transparent 70%);
+  background-size: 46px 46px, 46px 46px, auto, auto, auto;
+  -webkit-mask-image: linear-gradient(180deg, transparent 34%, #000 52%, #000 88%, transparent);
+  mask-image: linear-gradient(180deg, transparent 34%, #000 52%, #000 88%, transparent);
+}
+/* The final band is filled with the accent: no field there. */
+[data-mw-ds="vidro"] .ds-motif--band { display: none; }
+
+/* A sheet's top edge catches the light: a 1 px specular line that fades at the
+   ends, over the material's own sheen. */
+[data-mw-ds="vidro"] .ds-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 18px auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .95) 30%, rgb(255 255 255 / .95) 70%, transparent);
+  pointer-events: none;
+}
+[data-mw-ds="vidro"][data-mw-mode="dark"] .ds-card::after,
+[data-mw-ds="vidro"] [data-mw-mode="dark"] .ds-card::after {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .32) 30%, rgb(255 255 255 / .32) 70%, transparent);
+}

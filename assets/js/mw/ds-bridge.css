@@ -1,0 +1,281 @@
+/* Design-system bridge. Inside [data-mw-ds] (a page's <html>, or a section root,
+   with the system's lib/design-systems/<id>/tokens.css loaded) every primitive
+   takes its colours, radii, label fonts and easing from the system's --ds-*
+   roles. Without the attribute nothing in this file matches, so the demos keep
+   their own look.
+
+   Contrast rule of the mapping. Text reads only roles the build holds to 4.5:1
+   (text, text-muted, accent-text, on-accent, and the inverse pairs those
+   guarantee: text on background, surface or surface-2; on-accent on accent).
+   Marks (wires, bars, routes, pins, axes, packets) read roles held to 3:1
+   (data-1..5, line-strong, accent, focus, danger). Context that carries no
+   information by itself (land, ocean, graticule, veils, glows) reads
+   background, surface, surface-2 and line.
+
+   Where the values live. Each block is declared on the primitive's own root
+   with two-class specificity: it beats the default each primitive stylesheet
+   declares on that root whatever the load order, and it re-resolves inside a
+   section that switches mode ([data-mw-mode]), because a var() in a custom
+   property is resolved where it is declared and inherited already resolved.
+   To change one value under a system, set it inline, or with a selector of the
+   same weight loaded after this file (prompt and brand win over the system).
+
+   Series colours (donut slices, race rows, line series, iso layers) are
+   defaults by position: an inline --mw-c or a JS `color` option still wins, so
+   a rebuilt demo drops its inline hex colours, or writes var(--ds-data-n) where
+   a series needs a set colour.
+
+   Shadows carry no information, so the rule above does not bind them: a full
+   shadow (a label's drop, a lifted card) takes the system's own elevation,
+   --ds-shadow-raised, and a shadow colour takes the ink the systems build
+   their shadows from, text-rgb at low alpha.
+
+   Order: tokens.css, then this file; lib/design-systems/ds-base.css for the
+   page itself. Material presets (surface.css, relief.css, cell-grid.css) set
+   --mw-surface-*, which the glass and pricing surfaces read below. */
+
+/* ---- Shared tokens, on the root and on every section that switches mode ---- */
+
+:is([data-mw-ds][data-mw-ds], [data-mw-ds] [data-mw-mode]) {
+  --mw-accent: var(--ds-accent);
+  --mw-accent-fg: var(--ds-on-accent);
+  --mw-ease: var(--ds-ease-out);
+  --mw-reveal-dur: var(--ds-dur-reveal);
+  --mw-scramble-font: var(--ds-mono-family, var(--ds-label-family));
+}
+
+/* ---- Entrance (appear.css): the system's entrance duration ---- */
+
+:is([data-mw-ds] .mw-appear, .mw-appear[data-mw-ds]) {
+  --mw-dur: var(--ds-dur-entrance);
+}
+
+/* ---- Surfaces ---- */
+
+/* Without a material, the glass tone is the surface at the system's solved
+   floor (--ds-material-floor), else at .78: the alpha at which any ink with
+   10:1 on its tint keeps 4.6:1 over a black or a white backdrop (surface.css). */
+:is([data-mw-ds] .mw-glass, .mw-glass[data-mw-ds]) {
+  --mw-glass-tone: var(--mw-surface-bg, rgb(var(--ds-surface-rgb) / var(--ds-material-floor, .78)));
+  --mw-glass-fallback: var(--mw-surface-bg-solid, var(--ds-surface));
+  --mw-glass-border: var(--ds-line);
+  --mw-glass-blur: var(--mw-surface-blur, var(--ds-material-blur, 18px));
+  --mw-glass-saturate: var(--mw-surface-saturate, var(--ds-material-saturate, 1.4));
+  --mw-glass-shadow: var(--mw-surface-shadow-in, 0 0 #0000), var(--mw-surface-shadow, var(--ds-shadow-raised));
+  --mw-radius: var(--mw-surface-radius, var(--ds-card-radius));
+}
+
+/* The check mark sits on the accent disc and takes the button label's ink,
+   --mw-accent-fg (on-accent above), so it stays paired with a card that
+   re-colours its accent. The inverted card's secondary text is the surface
+   colour, the inverse of text on surface, which every system holds to 4.5:1. */
+:is([data-mw-ds] .mw-price, .mw-price[data-mw-ds]) {
+  --mw-price-bg: var(--ds-card-bg);
+  --mw-price-fg: var(--ds-card-fg);
+  --mw-price-muted: var(--ds-text-muted);
+  --mw-price-invert-muted: var(--ds-surface);
+  --mw-price-line: var(--ds-line);
+  --mw-price-shadow: var(--ds-shadow-raised);
+  --mw-price-tick: var(--mw-accent-fg);
+  --mw-price-badge-radius: var(--ds-badge-radius);
+  --mw-price-glass: var(--mw-surface-bg, rgb(var(--ds-surface-rgb) / var(--ds-material-floor, .78)));
+  --mw-price-glass-line: var(--mw-surface-edge-color, var(--ds-line));
+  --mw-price-glass-shadow: var(--mw-surface-shadow-in, 0 0 #0000);
+  --mw-price-glass-filter: var(--mw-surface-filter, blur(var(--ds-material-blur, 18px)) saturate(var(--ds-material-saturate, 1.4)));
+  --mw-price-value-weight: var(--ds-display-weight);
+  --mw-price-label-weight: var(--ds-label-weight);
+  --mw-radius: var(--mw-surface-radius, var(--ds-card-radius));
+  --mw-cta-radius: var(--ds-button-primary-radius);
+}
+
+/* ---- Data: bars, race, line, donut ---- */
+
+:is([data-mw-ds] .mw-barchart, .mw-barchart[data-mw-ds]) {
+  --mw-barchart-fill: var(--ds-data-1);
+  --mw-barchart-axis: var(--ds-line-strong);
+  --mw-barchart-radius: var(--ds-radius-sm);
+}
+
+:is([data-mw-ds] .mw-race, .mw-race[data-mw-ds]) {
+  --mw-race-grid: var(--ds-line-strong);
+  --mw-race-bg: var(--ds-background);
+  --mw-race-radius: var(--ds-radius-sm);
+}
+[data-mw-ds] .mw-race__row:nth-child(5n + 1) { --mw-race-c: var(--ds-data-1); }
+[data-mw-ds] .mw-race__row:nth-child(5n + 2) { --mw-race-c: var(--ds-data-2); }
+[data-mw-ds] .mw-race__row:nth-child(5n + 3) { --mw-race-c: var(--ds-data-3); }
+[data-mw-ds] .mw-race__row:nth-child(5n + 4) { --mw-race-c: var(--ds-data-4); }
+[data-mw-ds] .mw-race__row:nth-child(5n + 5) { --mw-race-c: var(--ds-data-5); }
+
+:is([data-mw-ds] .mw-linechart, .mw-linechart[data-mw-ds]) {
+  --mw-linechart-grid: var(--ds-line-strong);
+  --mw-linechart-text: var(--ds-text-muted);
+  --mw-linechart-bg: var(--ds-background);
+  --mw-linechart-series-1: var(--ds-data-1);
+  --mw-linechart-series-2: var(--ds-data-2);
+  --mw-linechart-num-weight: var(--ds-label-weight);
+}
+
+/* Five series colours; a sixth slice and beyond ("outros") is neutral, so the
+   last slice never repeats the colour of the first one it touches. */
+[data-mw-ds] .mw-donut__item { --mw-c: var(--ds-line-strong); }
+[data-mw-ds] .mw-donut__item:nth-child(1) { --mw-c: var(--ds-data-1); }
+[data-mw-ds] .mw-donut__item:nth-child(2) { --mw-c: var(--ds-data-2); }
+[data-mw-ds] .mw-donut__item:nth-child(3) { --mw-c: var(--ds-data-3); }
+[data-mw-ds] .mw-donut__item:nth-child(4) { --mw-c: var(--ds-data-4); }
+[data-mw-ds] .mw-donut__item:nth-child(5) { --mw-c: var(--ds-data-5); }
+:is([data-mw-ds] .mw-donut, .mw-donut[data-mw-ds]) {
+  --mw-donut-radius: var(--ds-radius-md);
+  --mw-donut-swatch-radius: var(--ds-radius-sm);
+}
+
+/* ---- Maps: land is context, routes and pins carry the contrast ---- */
+
+:is([data-mw-ds] .mw-geo, .mw-geo[data-mw-ds]) {
+  --mw-geo-land: var(--ds-surface-2);
+  --mw-geo-border: var(--ds-line);
+  --mw-geo-grid: var(--ds-line);
+  --mw-geo-accent: var(--ds-data-1);
+  --mw-geo-accent-line: var(--ds-background);
+  --mw-geo-route: var(--ds-accent);
+  --mw-geo-head: var(--ds-text);
+  --mw-geo-pin: var(--ds-accent);
+  --mw-geo-pin-ink: var(--ds-on-accent);
+  --mw-geo-hub: var(--ds-text);
+  --mw-geo-label-bg: var(--ds-surface);
+  --mw-geo-label-fg: var(--ds-text);
+  --mw-geo-label-note: var(--ds-text-muted);
+  --mw-geo-label-line: var(--ds-line-strong);
+  --mw-geo-hub-bg: var(--ds-accent);
+  --mw-geo-hub-fg: var(--ds-on-accent);
+  --mw-geo-shadow: rgb(var(--ds-text-rgb) / .3);
+  --mw-geo-label-shadow: var(--ds-shadow-raised);
+  --mw-geo-label-radius: var(--ds-badge-radius);
+  --mw-geo-label-weight: var(--ds-label-weight);
+  --mw-geo-label-strong-weight: var(--ds-label-weight);
+}
+
+/* Read by geo-globe.js on resize: plain colours, no color-mix(), so the canvas
+   accepts every value. The rim shade fades to the page colour in both modes. */
+:is([data-mw-ds] .mw-globe, .mw-globe[data-mw-ds]) {
+  --mw-globe-ocean: var(--ds-surface);
+  --mw-globe-ocean-hi: var(--ds-background);
+  --mw-globe-land: var(--ds-line);
+  --mw-globe-border: var(--ds-line-strong);
+  --mw-globe-grid: rgb(var(--ds-line-strong-rgb) / .3);
+  --mw-globe-accent: var(--ds-data-1);
+  --mw-globe-accent-line: var(--ds-background);
+  --mw-globe-route: var(--ds-accent);
+  --mw-globe-marker: var(--ds-accent);
+  --mw-globe-glow: rgb(var(--ds-line-strong-rgb) / .25);
+  --mw-globe-shade: rgb(var(--ds-background-rgb) / .45);
+  --mw-globe-specular: rgb(var(--ds-background-rgb) / .3);
+  --mw-globe-rim: var(--ds-line-strong);
+  --mw-globe-label-bg: var(--ds-surface);
+  --mw-globe-label-fg: var(--ds-text);
+  --mw-globe-label-active-bg: var(--ds-accent);
+  --mw-globe-label-active-fg: var(--ds-on-accent);
+  --mw-globe-label-shadow: var(--ds-shadow-raised);
+  --mw-globe-label-radius: var(--ds-badge-radius);
+  --mw-globe-label-weight: var(--ds-label-weight);
+}
+
+/* ---- Diagrams ---- */
+
+:is([data-mw-ds] .mw-flow, .mw-flow[data-mw-ds]) {
+  --mw-flow-wire: var(--ds-line-strong);
+  --mw-flow-packet: var(--ds-accent);
+  --mw-flow-alert: var(--ds-danger);
+  --mw-flow-ring: var(--ds-background);
+}
+
+:is([data-mw-ds] .mw-iso, .mw-iso[data-mw-ds]) {
+  --mw-iso-line: var(--ds-line-strong);
+}
+/* Layers are marks: data-1..5 by position (top first); the sides darken from
+   the same colour. */
+[data-mw-ds] .mw-iso__layer:nth-child(5n + 1) { --mw-iso-color: var(--ds-data-1); }
+[data-mw-ds] .mw-iso__layer:nth-child(5n + 2) { --mw-iso-color: var(--ds-data-2); }
+[data-mw-ds] .mw-iso__layer:nth-child(5n + 3) { --mw-iso-color: var(--ds-data-3); }
+[data-mw-ds] .mw-iso__layer:nth-child(5n + 4) { --mw-iso-color: var(--ds-data-4); }
+[data-mw-ds] .mw-iso__layer:nth-child(5n + 5) { --mw-iso-color: var(--ds-data-5); }
+
+/* ---- Narrative and conversion ---- */
+
+/* The divider in ink with a handle in the page colour: text on background is
+   held to 4.5:1 by every system, so the chevrons and the ring always read. */
+:is([data-mw-ds] .mw-split, .mw-split[data-mw-ds]) {
+  --mw-split-line: var(--ds-text);
+  --mw-split-line-edge: rgb(var(--ds-background-rgb) / .55);
+  --mw-split-handle-bg: var(--ds-background);
+  --mw-split-handle-fg: var(--ds-text);
+  --mw-split-handle-shadow: var(--ds-shadow-raised);
+}
+
+/* Dots in the text colour: at the .6 opacity of their bounce they still clear 3:1. */
+:is([data-mw-ds] .mw-chat, .mw-chat[data-mw-ds]) {
+  --mw-chat-typing-bg: var(--ds-surface);
+  --mw-chat-dot: var(--ds-text);
+  --mw-chat-typing-radius: var(--ds-radius-lg) var(--ds-radius-lg) var(--ds-radius-lg) var(--ds-radius-sm);
+}
+
+/* ---- Scroll ---- */
+
+:is([data-mw-ds] .mw-hs, .mw-hs[data-mw-ds]) {
+  --mw-hs-bar: var(--ds-accent);
+}
+
+/* Cards under the top one recede into the page colour, in both modes. */
+:is([data-mw-ds] .mw-stack, .mw-stack[data-mw-ds]) {
+  --mw-stack-veil: var(--ds-background);
+}
+
+:is([data-mw-ds] .mw-zoom, .mw-zoom[data-mw-ds]) {
+  --mw-zoom-radius: var(--ds-radius-lg);
+}
+
+/* ---- Media: the scrim takes the page colour, so the text over it is the
+   system's text colour in either mode. The pause button is a surface chip
+   with a text icon: at .8 over a black or a white frame the icon keeps 3.9:1
+   or more in every system of the library, both modes ---- */
+
+:is([data-mw-ds] .mw-media-stack, .mw-media-stack[data-mw-ds]) {
+  --mw-scrim-rgb: var(--ds-background-rgb);
+  --mw-toggle-bg: rgb(var(--ds-surface-rgb) / .8);
+  --mw-toggle-fg: var(--ds-text);
+  --mw-toggle-line: var(--ds-line-strong);
+}
+
+/* Video in the letters: the ground blends away into the page (screen for the
+   black ground, multiply for the white one) and footage shot on white turns
+   the text colour. Use the default block on a dark system and
+   .mw-text-mask--light on a light one. */
+[data-mw-ds] .mw-text-mask {
+  --mw-mask-blend: screen;
+  --mw-mask-tint: var(--ds-text);
+}
+[data-mw-ds] .mw-text-mask--light { --mw-mask-blend: multiply; }
+
+/* ---- Fonts the primitives set themselves ----
+   Chart and map labels take the label family. The primitives' own weights are
+   properties mapped above (--mw-price-*-weight, --mw-geo-label-*weight,
+   --mw-globe-label-weight, --mw-linechart-num-weight), so every weight is one
+   the system loads and the browser never synthesises a bold. Two-class
+   weight: these override the primitives' own declarations. */
+
+[data-mw-ds] :is(.mw-geo__label, .mw-globe__label, .mw-race__tick-label, .mw-price__badge) {
+  font-family: var(--ds-label-family);
+}
+[data-mw-ds] .mw-race__tick-label { font-weight: var(--ds-label-weight); }
+[data-mw-ds] .mw-price__badge {
+  letter-spacing: var(--ds-label-tracking);
+  text-transform: var(--ds-label-case);
+}
+[data-mw-ds] .mw-linechart__axis text { font-family: var(--ds-label-family); }
+[data-mw-ds] .mw-price__name { font-family: var(--ds-title-family); font-weight: var(--ds-title-weight); }
+[data-mw-ds] .mw-price__value { font-family: var(--ds-display-family); }
+
+/* Label slots the page writes: a default it can refine with any class rule. */
+:where([data-mw-ds]) :is(.mw-barchart__label, .mw-race__label, .mw-donut__label) {
+  font-family: var(--ds-label-family);
+}

@@ -1,0 +1,42 @@
+/* xAI: signature motif. The dusk horizon: at the foot of the hero, the rim of a
+   dark planet lights up in a thin arc from sunset peach to dusk violet, with a low
+   glow above it. The sunset palette stays in this illustration, never in text or
+   buttons. Buttons go back to the sans (the label role is the mono, for eyebrows). */
+
+[data-mw-ds="x-ai"] .ds-btn { font-family: var(--ds-body-family); letter-spacing: 0; }
+[data-mw-ds="x-ai"] .ds-btn--secondary:hover { --_bg: var(--ds-surface-2); }
+
+[data-mw-ds="x-ai"] .ds-visual__backdrop { display: none; }
+
+[data-mw-ds="x-ai"] .ds-motif--hero { overflow: hidden; }
+
+/* The planet: a near-black disc much wider than the page, its top edge low in the
+   hero; the lit rim is a stack of upward shadows. */
+[data-mw-ds="x-ai"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 90%;
+  width: max(1600px, 170%);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #0a0a0a;
+  box-shadow:
+    0 -1px 0 0 rgb(255 194 133 / .95),
+    0 -2px 8px 0 rgb(255 122 23 / .6),
+    0 -16px 48px -4px rgb(255 122 23 / .26),
+    0 -48px 120px -16px rgb(124 58 237 / .3);
+}
+/* A faint violet haze over the rim, centred, fading before it reaches the copy. */
+[data-mw-ds="x-ai"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: radial-gradient(50% 100% at 50% 100%, rgb(196 181 253 / .12), transparent 80%);
+}
+
+@media (max-width: 959px) {
+  [data-mw-ds="x-ai"] .ds-motif--hero::before { top: 96%; }
+}

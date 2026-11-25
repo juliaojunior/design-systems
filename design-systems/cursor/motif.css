@@ -1,0 +1,18 @@
+/* Cursor: signature motif. The agent timeline: five pastel pills (thinking
+   peach, grep mint, read blue, edit lavender, done gold) in a row above the
+   product panel of the hero, the only place the pastels appear. The cream
+   page keeps no grid behind the product. */
+
+[data-mw-ds="cursor"] .ds-motif--visual::after {
+  content: "";
+  position: absolute;
+  top: -1.5%;
+  left: 9%;
+  width: min(300px, 62%);
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 10'%3E%3Crect width='70' height='10' rx='5' fill='%23dfa88f'/%3E%3Crect x='76' width='44' height='10' rx='5' fill='%239fc9a2'/%3E%3Crect x='126' width='62' height='10' rx='5' fill='%239fbbe0'/%3E%3Crect x='194' width='54' height='10' rx='5' fill='%23c0a8dd'/%3E%3Crect x='254' width='46' height='10' rx='5' fill='%23c08532'/%3E%3C/svg%3E") left center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* No checkered backdrop on the cream. */
+[data-mw-ds="cursor"] .ds-visual__backdrop { display: none; }

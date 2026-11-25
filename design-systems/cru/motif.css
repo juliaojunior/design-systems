@@ -1,0 +1,24 @@
+/* Cru: signature motif. Almost nothing, on purpose: the page is the browser's
+   own page. Two details from unstyled HTML: every card is a table cell drawn
+   with border="1" (an outer and an inner hairline, 2 px apart), and the divider
+   is the browser's default <hr>, a 2 px groove (dark over light). No colour, no
+   shape, no texture: the type and the link blue carry the system. */
+
+[data-mw-ds="cru"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid var(--ds-line);
+  pointer-events: none;
+}
+
+[data-mw-ds="cru"] .ds-rule {
+  height: 2px;
+  border: 0;
+  border-top: 1px solid #9A9A9A;
+  border-bottom: 1px solid #EEEEEE;
+}
+[data-mw-ds="cru"][data-mw-mode="dark"] .ds-rule {
+  border-top-color: #6A6A6A;
+  border-bottom-color: #2B2B2B;
+}

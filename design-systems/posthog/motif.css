@@ -1,0 +1,39 @@
+/* PostHog: signature motif. Margin notes in a sketchbook, standing in for
+   the brand's illustrations (which never appear): a hand-drawn underline in
+   the accent under the emphasised word of the hero, and a scribbled arrow in
+   ink pointing at the visual. Both are masks filled with system roles, so
+   they follow the mode. No character, no mascot. */
+
+[data-mw-ds="posthog"] .ds-hero .ds-em { position: relative; }
+[data-mw-ds="posthog"] .ds-hero .ds-em::after {
+  content: "";
+  position: absolute;
+  left: -.04em;
+  right: -.06em;
+  bottom: -.14em;
+  height: .3em;
+  background: var(--ds-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15C38 7 84 5 132 8c22 1 44 3 63 7M10 20c46-7 104-8 176-3' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15C38 7 84 5 132 8c22 1 44 3 63 7M10 20c46-7 104-8 176-3' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* A scribbled arrow in the margin of the visual, curling toward the panel. */
+[data-mw-ds="posthog"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  top: -9%;
+  left: -6%;
+  width: clamp(56px, 7vw, 92px);
+  aspect-ratio: 1;
+  background: var(--ds-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 10c4 18 14 30 34 36M33 47l10 0-4-9' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 10c4 18 14 30 34 36M33 47l10 0-4-9' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  rotate: -6deg;
+}
+@media (max-width: 767px) {
+  [data-mw-ds="posthog"] .ds-motif--visual::before { left: auto; right: 2%; top: -12%; scale: -1 1; }
+}
+
+/* No graph paper behind the visual: the cream sheet is the backdrop. */
+[data-mw-ds="posthog"] .ds-visual__backdrop { display: none; }

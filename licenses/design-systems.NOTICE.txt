@@ -1,0 +1,1159 @@
+Masterpiece Web Studio: créditos e licenças dos design systems da biblioteca
+
+O Masterpiece Web Studio é o squad de doze agentes que cria páginas de vendas, seções
+plugáveis, specs e camadas sobre vídeo. Este site apresenta o squad: a página de anúncio
+(../index.html), o laboratório com as primitivas funcionando (../lab/index.html) e a
+biblioteca de 128 design systems (../lab/design-systems.html), onde se escolhe o estilo em que
+o squad refaz os exemplos.
+
+Quatro capacidades: Páginas de vendas (web.sales_page.build); Seções plugáveis (web.section_block.build); Specs que viram páginas (web.page_spec.write); Camadas sobre vídeo (media.video_layer.compose).
+Doze agentes: Estratégia de oferta; Copy de conversão; Direção de arte; Coreografia da página; Autoria do spec; Construção da página; Engenharia de movimento; Engenharia de mídia; Engenharia gráfica; Geração de mídia; Renderização de vídeo; Verificação de qualidade.
+
+Este arquivo é o aviso legal que acompanha o site. As licenças MIT e Apache 2.0 pedem que o
+crédito e o texto da licença sigam junto com o material, e por isso as fontes são citadas
+aqui e só aqui: nenhuma página do site cita essas fontes. Elas são arquivos de cores,
+tipografia e componentes de design systems; o conhecimento do squad sobre páginas não vem
+delas.
+
+A biblioteca entrega 128 sistemas em duas coleções, tratadas separadamente:
+- coleção de estilos de marca: 68 sistemas, que recriam o visual de marcas conhecidas a partir
+  de arquivos de referência abertos. Os 68 estão creditados na parte 1.
+- coleção de estilos autorais: 60 sistemas, escritos para o squad. 8 usam valores de cor
+  ou ideias de layout de um projeto aberto e estão creditados na parte 2; os outros
+  52 não usam material de terceiros e não aparecem aqui.
+
+Créditos: 76 (68 + 8). Cada entrada traz a coleção, a família, a pasta
+entregue em site/design-systems/, a fonte, a licença, o que foi usado e o número do texto da
+licença. Os 8 textos de licença diferentes, com as linhas de copyright, estão no fim,
+copiados sem alteração. Inventário por entrada, fora de site/: qa/design-systems-inventory.json.
+
+Índice
+  Parte 1, coleção de estilos de marca (68)
+    01. Airbnb (airbnb)
+    02. Airtable (airtable)
+    03. Al Jazeera (al-jazeera)
+    04. Apple (apple)
+    05. Binance (binance)
+    06. BMW M (bmw-m)
+    07. Bugatti (bugatti)
+    08. Cal.com (cal)
+    09. Claude (claude)
+    10. Clay (clay)
+    11. ClickHouse (clickhouse)
+    12. Cohere (cohere)
+    13. Coinbase (coinbase)
+    14. Cursor (cursor)
+    15. DJI (dji)
+    16. ElevenLabs (elevenlabs)
+    17. Expo (expo)
+    18. Ferrari (ferrari)
+    19. Figma (figma)
+    20. Framer (framer)
+    21. HashiCorp (hashicorp)
+    22. IBM (ibm)
+    23. Intercom (intercom)
+    24. Kraken (kraken)
+    25. Lamborghini (lamborghini)
+    26. Linear (linear)
+    27. Lovable (lovable)
+    28. Mercury (mercury)
+    29. Meta (meta)
+    30. Mintlify (mintlify)
+    31. Miro (miro)
+    32. Mistral AI (mistral)
+    33. MongoDB (mongodb)
+    34. Nike (nike)
+    35. Notion (notion)
+    36. NVIDIA (nvidia)
+    37. Ollama (ollama)
+    38. Oura (oura)
+    39. Pinterest (pinterest)
+    40. PlayStation (playstation)
+    41. PostHog (posthog)
+    42. Raycast (raycast)
+    43. Renault (renault)
+    44. Replicate (replicate)
+    45. Resend (resend)
+    46. Revolut (revolut)
+    47. Runway (runway)
+    48. Sanity (sanity)
+    49. Sentry (sentry)
+    50. Shopify (shopify)
+    51. Slack (slack)
+    52. SpaceX (spacex)
+    53. Spotify (spotify)
+    54. Starbucks (starbucks)
+    55. Stripe (stripe)
+    56. Supabase (supabase)
+    57. Superhuman (superhuman)
+    58. Tesla (tesla)
+    59. The Verge (the-verge)
+    60. Together AI (together-ai)
+    61. Uber (uber)
+    62. Vercel (vercel)
+    63. Warp (warp)
+    64. Webflow (webflow)
+    65. WIRED (wired)
+    66. Wise (wise)
+    67. xAI (x-ai)
+    68. Zapier (zapier)
+  Parte 2, coleção de estilos autorais (8)
+    69. Carbono (carbono)
+    70. Console (console)
+    71. Floresta (floresta)
+    72. Mercado (mercado)
+    73. Nórdico (nordico)
+    74. Papel & Tinta (papel-e-tinta)
+    75. Rosé (rose)
+    76. Tóquio Noturno (toquio-noturno)
+  Textos das licenças (8)
+
+==============================================================================
+PARTE 1, COLEÇÃO DE ESTILOS DE MARCA
+
+01. Airbnb (airbnb)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/airbnb/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/airbnb/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (branco, tinta, cinzas de texto, fios, o coral e seus estados, o roxo e o magenta das submarcas, o azul de link jurídico, o vermelho de erro), a hierarquia tipográfica (tamanhos, pesos, entrelinhas e tracking), a escala de raios, o espaçamento, a sombra única em três camadas e a anatomia dos componentes, traduzidos e adaptados para o português.
+Airbnb é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+02. Airtable (airtable)
+Coleção: coleção de estilos de marca. Família: Institucional.
+Pasta entregue: site/design-systems/airtable/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/airtable/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (tinta, azul de link, cartões de assinatura coral, floresta e creme, tons de demonstração), hierarquia tipográfica em peso regular, raios, ritmo de seções e componentes
+Airtable é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+03. Al Jazeera (al-jazeera)
+Coleção: coleção de estilos de marca. Família: Editorial.
+Pasta entregue: site/design-systems/al-jazeera/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/aljazeera/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent. Licença MIT, texto completo abaixo.
+O que foi usado: papéis de cor das duas polaridades (notícia e rede), hierarquia tipográfica em Roboto, escala de raios, componentes, barra laranja de seção e regras de uso
+Al Jazeera é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+04. Apple (apple)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/apple/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/apple/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (branco, pérola, tinta quase preta, azul de ação, azul de foco, azul-céu para o escuro, ladrilhos escuros e preto), a hierarquia tipográfica (tamanhos, pesos, entrelinhas e tracking) e a nota sobre substituição por fonte aberta, a escala de raios, o espaçamento, a sombra única de produto, a navegação fosca, a alternância de ladrilhos claros e escuros e a anatomia dos componentes, traduzidos e adaptados para o português.
+Apple é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+05. Binance (binance)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/binance/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/binance/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent
+O que foi usado: a paleta dos dois modos (quase preto #0B0E11, grafites, amarelo #FCD535 e seus estados, tinta, cinzas, fios, verde e vermelho de cotação, turquesa e o azul de foco), a hierarquia tipográfica (títulos em 600 e 700, corpo de 14 px, números na família tabular), os raios curtos, o espaçamento denso e a descrição dos componentes. Foram ajustados deste sistema: o secundário e o amarelo como texto no modo claro (#6A7484, #9D6900), as séries amarela, turquesa e verde no claro, a ordem das séries, o corpo em 15 px e as famílias Sora e IBM Plex Sans no lugar das fontes proprietárias.
+Binance é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+06. BMW M (bmw-m)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/bmw-m/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/bmw-m/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: paleta (preto #000000, superfícies #1A1A1A, #262626 e #0D0D0D, fio #3C3C3C, textos #FFFFFF, #BBBBBB e #7E7E7E, faixa tricolor #0066B1, #1C69D4 e #E22718, aviso #F4B400, sucesso #0FA336), hierarquia tipográfica (títulos de 80, 56, 40 e 32 px a 700 em caixa alta contra corpo a 300, rótulos com 1,5 px de tracking), raio zero com exceção circular, ritmo de 96 px, botão de contorno branco, divisor tricolor de 4 px e textura de fibra de carbono. Texto traduzido e adaptado para o português; o azul-claro dos gráficos é derivado.
+BMW M é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+07. Bugatti (bugatti)
+Coleção: coleção de estilos de marca. Família: Luxo.
+Pasta entregue: site/design-systems/bugatti/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/bugatti/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: paleta monocromática (#000000, #141414, #1F1F1F, fios #262626 e #3A3A3A, textos #FFFFFF, #CCCCCC e #999999, azul-gelo #C3D9F3, âmbar #D4A017 e verde #5FA657), hierarquia de três famílias (display em caixa alta de 64, 48 e 32 px a 400 com 2 a 4 px de tracking, corpo serifado de 16 px, mono de 11 a 14 px com 2 a 2,5 px) e os substitutos OFL sugeridos pela referência (Saira Condensed, EB Garamond, mono), raio binário, ritmo de 120 px, botão transparente em pílula. Texto traduzido e adaptado para o português.
+Bugatti é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+08. Cal.com (cal)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/cal/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/cal/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (branco, cinzas, quase preto de ação, azul de destaque, pastéis de avatar, verde, vermelho e o escuro do rodapé), a hierarquia tipográfica (Cal Sans nos títulos e Inter no corpo, pesos, tamanhos, entrelinhas e tracking), a escala de raios, o espaçamento, a elevação e a anatomia dos componentes, traduzidos e adaptados para o português.
+Cal.com é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+09. Claude (claude)
+Coleção: coleção de estilos de marca. Família: Editorial.
+Pasta entregue: site/design-systems/claude/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/claude/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (creme, tinta quente, coral, cremes de cartão e as superfícies escuras de produto), a hierarquia tipográfica (serifa de display em peso 400 e sans no corpo, tamanhos, entrelinhas e tracking), a escala de raios, o espaçamento, a elevação e a anatomia dos componentes, traduzidos e adaptados para o português; a janela de código escura do motivo.
+Claude é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+10. Clay (clay)
+Coleção: coleção de estilos de marca. Família: Lúdico.
+Pasta entregue: site/design-systems/clay/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/clay/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent. Licença MIT, texto completo abaixo.
+O que foi usado: papéis de cor (creme, tintas, paleta de seis cartões), hierarquia tipográfica, escala de raios, espaçamento, componentes (botão de 12 px, cartões coloridos, cartão de produto, pílulas) e regras de uso
+Clay é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+11. ClickHouse (clickhouse)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/clickhouse/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/clickhouse/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (preto, carvões, cinzas, amarelo elétrico, esmeralda, azul, âmbar e rosa), a hierarquia tipográfica (Inter e JetBrains Mono, pesos, tamanhos, entrelinhas e tracking), a escala de raios, o espaçamento, a elevação e a anatomia dos componentes, inclusive a faixa amarela e os números de prova, traduzidos e adaptados para o português.
+ClickHouse é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+12. Cohere (cohere)
+Coleção: coleção de estilos de marca. Família: Institucional.
+Pasta entregue: site/design-systems/cohere/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/cohere/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (branco, pedra, quase preto, verde-escuro, azul de ação, coral, violeta e cinzas), a hierarquia tipográfica (display de desenho quase monoespaçado, sans neutra no corpo e mono nos rótulos, tamanhos, entrelinhas e tracking), a escala de raios, o espaçamento e a anatomia dos componentes, traduzidos e adaptados para o português; a faixa verde-escura e o cartão de mídia de 22 px do motivo.
+Cohere é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+13. Coinbase (coinbase)
+Coleção: coleção de estilos de marca. Família: Finanças.
+Pasta entregue: site/design-systems/coinbase/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/coinbase/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent
+O que foi usado: a paleta (azul #0052FF, tinta #0A0B0D, cinzas, superfícies claras e escuras, verde e vermelho de cotação, amarelo de ilustração), a hierarquia tipográfica (display em peso 400 com tracking negativo, números em mono), os raios, o espaçamento, a sombra única e a descrição dos componentes e do hero escuro em camadas. Foram ajustados deste sistema: o verde de alta e o amarelo nos gráficos claros (#00A962, #C88600), o azul como texto no escuro (#2B7AFF), o segundo tom escuro (#22252B) e as famílias DM Sans e DM Mono no lugar das fontes proprietárias.
+Coinbase é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+14. Cursor (cursor)
+Coleção: coleção de estilos de marca. Família: Editorial.
+Pasta entregue: site/design-systems/cursor/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/cursor/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (creme, tintas quentes, laranja, fios, pastéis da linha do tempo, verde e vermelho semânticos), hierarquia tipográfica, raios, espaçamento, componentes e regras de uso, traduzidos e adaptados para o formato da biblioteca.
+Cursor é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+15. DJI (dji)
+Coleção: coleção de estilos de marca. Família: Tecnologia.
+Pasta entregue: site/design-systems/dji/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/dji/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: paleta (azul de ação #0070D5, tintas #262626, #595959, #8C8C8C e #303233, névoa #F5F5F5, painéis #F7F9FA, fio #E8E8E8, laranja de categoria #BE4E04, vermelho #F5222D, carvão de rodapé), Open Sans e sua hierarquia (48, 40, 32 e 24 px a 600, corpo a 400, tracking de -0,02 a -0,03 em), raios (0 em ladrilhos e cartões, 8 px em cartões de opção, pílula em toda ação), ritmo de 64 px, vãos de 16 px, sombra de elemento flutuante. Texto traduzido e adaptado para o português; verde de sucesso e quinta cor de gráfico derivados.
+DJI é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+16. ElevenLabs (elevenlabs)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/elevenlabs/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/elevenlabs/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (branco acinzentado, tinta quente, cinzas de pedra, superfícies escuras e os cinco pastéis das orbes), a hierarquia tipográfica (serifa de display em peso 300 e Inter, tamanhos, entrelinhas e tracking), a escala de raios, o espaçamento, a elevação e a anatomia dos componentes, traduzidos e adaptados para o português; as orbes pastel do motivo.
+ElevenLabs é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+17. Expo (expo)
+Coleção: coleção de estilos de marca. Família: Tecnologia.
+Pasta entregue: site/design-systems/expo/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/expo/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (branco, cinzas frios, tinta, preto de ação, azul de link, roxo, verde, âmbar e rosa de erro), a hierarquia tipográfica (Inter e JetBrains Mono, pesos, tamanhos, entrelinhas e tracking), a escala de raios, o espaçamento, a elevação, a anatomia dos componentes, o céu do hero e a ideia da moldura de aparelho, traduzidos e adaptados para o português.
+Expo é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+18. Ferrari (ferrari)
+Coleção: coleção de estilos de marca. Família: Luxo.
+Pasta entregue: site/design-systems/ferrari/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/ferrari/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: paleta (Rosso Corsa #DA291C e tons de pressão, carvão #181818, cartão #303030, cinzas de corpo e fio, amarelo do anel de foco #F6E500, azul de informação #4C98B9, verde #03904A, alerta #F13A2C, faixas claras #FFFFFF, #F7F7F7, #EBEBEB, #D2D2D2), hierarquia tipográfica (80, 56 e 36 px a 500 com tracking negativo, rótulos de botão em caixa alta com 1,4 px), raios (0 px em botões e cartões, 4 px em campos, pílula em selos), escala de espaçamento de 8 px, gradientes vermelho e cinza. Texto traduzido e adaptado para o português.
+Ferrari é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+19. Figma (figma)
+Coleção: coleção de estilos de marca. Família: Editorial.
+Pasta entregue: site/design-systems/figma/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/figma/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta monocromática e blocos de cor pastel, hierarquia tipográfica (pesos leves, tracking negativo, etiquetas mono em caixa alta), raios, componentes e o ritmo de blocos de cor entre seções brancas
+Figma é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+20. Framer (framer)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/framer/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/framer/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta escura, azul de sinal, família de gradientes dos cartões de vitrine, hierarquia tipográfica (tracking de -5 % no display), raios, sombras de borda clara e componentes
+Framer é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+21. HashiCorp (hashicorp)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/hashicorp/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/hashicorp/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (preto, carvões, tintas branca e cinzas, fios translúcidos, azul de link e a paleta de identidade por produto), a hierarquia tipográfica (tamanhos, pesos, entrelinhas e tracking da face da marca, aplicados à Plus Jakarta Sans), a escala de raios, o espaçamento, a elevação por superfície e a anatomia dos componentes, traduzidos e adaptados para o português.
+HashiCorp é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+22. IBM (ibm)
+Coleção: coleção de estilos de marca. Família: Institucional.
+Pasta entregue: site/design-systems/ibm/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/ibm/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent. Licença MIT, texto completo abaixo.
+O que foi usado: papéis de cor e tons inversos (modo escuro), hierarquia tipográfica em IBM Plex Sans, raio zero, espaçamento de 4 px, componentes do Carbon e regras de uso
+IBM é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+23. Intercom (intercom)
+Coleção: coleção de estilos de marca. Família: Editorial.
+Pasta entregue: site/design-systems/intercom/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/intercom/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (creme, carvão, laranja de IA, paleta de relatórios), hierarquia tipográfica, raios, elevação por troca de superfície e componentes
+Intercom é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+24. Kraken (kraken)
+Coleção: coleção de estilos de marca. Família: Finanças.
+Pasta entregue: site/design-systems/kraken/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/kraken/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent
+O que foi usado: a paleta (roxo #7132F5 e seus tons, tinta #101114, cinzas azulados, fio, verde de sucesso), a hierarquia tipográfica (títulos em 700 com tracking negativo, corpo em 400 e 500), a família de reserva dos títulos (IBM Plex Sans), os raios, as sombras sussurradas e a descrição dos botões e selos. Foram ajustados deste sistema: o fio forte (#8F92A4), os tons translúcidos em valor sólido, a ordem das séries de gráfico e o vermelho de erro.
+Kraken é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+25. Lamborghini (lamborghini)
+Coleção: coleção de estilos de marca. Família: Luxo.
+Pasta entregue: site/design-systems/lamborghini/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/lamborghini/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: paleta (preto absoluto #000000, carvões #202020 e #181818, ouro #FFC000, ouro de texto #FFCE3E, ouro escuro #917300, ciano #29ABE2, cinzas #7D7D7D e #969696), hierarquia tipográfica (120, 80, 54 e 27 px em caixa alta a 400, entrelinha de 0,92 a 1,19, rótulos de 12 px com 0,96 px), raio zero, botão fantasma com contorno a 50 %, selo metálico, motivo hexagonal e barra de progresso do hero. Texto traduzido e adaptado para o português; semânticos derivados.
+Lamborghini é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+26. Linear (linear)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/linear/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/linear.app/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (tela, escada de superfícies, fios, tintas, lavanda e verde), hierarquia tipográfica, raios, espaçamento, componentes e regras de uso, traduzidos e adaptados para o formato da biblioteca.
+Linear é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+27. Lovable (lovable)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/lovable/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/lovable/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (creme, carvão e a escala de cinzas por opacidade, fios mornos e anel de foco), a hierarquia tipográfica (sans humanista em 400 e 600, tamanhos, entrelinhas e tracking), a escala de raios, o espaçamento, a sombra interna do botão e a anatomia dos componentes, traduzidos e adaptados para o português; o amanhecer difuso do hero no motivo.
+Lovable é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+28. Mercury (mercury)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/mercury/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/mercury/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent
+O que foi usado: a paleta dos dois mundos (noite #171721, noite elevada, índigo #5266EB, pervinca, lavanda, tinta-ameixa, névoa e ardósia), a hierarquia tipográfica de pesos leves com tracking positivo, os raios, o espaçamento, os botões translúcidos e a descrição dos componentes e das ilustrações luminosas. Foram ajustados deste sistema: o índigo como texto no modo claro (#4B5DE1), a pílula translúcida em valor sólido (#353644), as séries de gráfico verde e âmbar, os semânticos, os pesos inteiros e a família Albert Sans no lugar das fontes proprietárias.
+Mercury é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+29. Meta (meta)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/meta/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/meta/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent. Licença MIT, texto completo abaixo.
+O que foi usado: papéis de cor (cobalto, tintas, aço, fios, estados), hierarquia tipográfica, escala de raios, espaçamento, componentes (pílula preta, pílula cobalto, contorno de 2 px, cartões, campo, selo) e regras de uso
+Meta é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+30. Mintlify (mintlify)
+Coleção: coleção de estilos de marca. Família: Tecnologia.
+Pasta entregue: site/design-systems/mintlify/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/mintlify/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (fundo, superfícies, tinta, fios, menta e seus tons, azul de etiqueta, coral, âmbar, vermelho), a hierarquia tipográfica (Inter e Geist Mono, pesos, tamanhos, entrelinhas e tracking), a escala de raios, o espaçamento, as sombras, a anatomia dos componentes e o gradiente de céu do hero, traduzidos e adaptados para o português.
+Mintlify é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+31. Miro (miro)
+Coleção: coleção de estilos de marca. Família: Lúdico.
+Pasta entregue: site/design-systems/miro/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/miro/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (amarelo-canário, azul de ação, tons das notas adesivas, neutros azulados), hierarquia tipográfica, raios, sombras e componentes
+Miro é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+32. Mistral AI (mistral)
+Coleção: coleção de estilos de marca. Família: Editorial.
+Pasta entregue: site/design-systems/mistral/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/mistral.ai/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (branco, cremes, laranja, tons de pôr do sol e cinzas), a hierarquia tipográfica (serifa de display e Inter, pesos, tamanhos, entrelinhas e tracking), a escala de raios, o espaçamento, a elevação e a anatomia dos componentes, traduzidos e adaptados para o português; a faixa de pôr do sol e o hero de montanha do motivo.
+Mistral AI é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+33. MongoDB (mongodb)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/mongodb/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/mongodb/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor dos dois modos (petróleo, verdes, cinzas azulados, branco e menta) e as cores de categoria, a hierarquia tipográfica (tamanhos, pesos, entrelinhas e tracking da face da marca, aplicados à Figtree; Source Code Pro no código), a escala de raios, o espaçamento, a elevação e a anatomia dos componentes, traduzidos e adaptados para o português.
+MongoDB é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+34. Nike (nike)
+Coleção: coleção de estilos de marca. Família: Editorial.
+Pasta entregue: site/design-systems/nike/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/nike/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (preto, branco, cinza de estúdio, a escada de cinzas, os fios, o vermelho de promoção, o verde e o azul semânticos, o rosa de coleção), a hierarquia tipográfica (a manchete condensada em caixa alta e a grotesca de interface, com tamanhos, pesos e entrelinhas, e a nota da referência sobre substitutas abertas), a escala de raios, o espaçamento, a regra de nenhuma sombra, a placa de campanha e a anatomia dos componentes, traduzidos e adaptados para o português.
+Nike é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+35. Notion (notion)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/notion/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/notion/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (roxo do botão, azul de link, marinho, tons pastel, neutros quentes), hierarquia tipográfica, raios, sombras, componentes e a decoração de notas e fios do hero
+Notion é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+36. NVIDIA (nvidia)
+Coleção: coleção de estilos de marca. Família: Tecnologia.
+Pasta entregue: site/design-systems/nvidia/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/nvidia/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: paleta (verde #76B900 e o tom pressionado #5A8D00, preto, branco, superfícies #1A1A1A e #F7F7F7, fios #CCCCCC e #5E5E5E, cinzas #757575 e #898989, branco a 70 %, azul de link #0046A4, laranjas #DF6500 e #EF9100, roxo #952FC6, verde profundo #3F8500, vermelho #E52020), hierarquia tipográfica (48, 36, 24 e 20 px a 700 com entrelinha 1,25, corpo a 400, rótulos em caixa alta), raio de 2 px, ritmo de 64 px, botão de contorno verde de 2 px, cartão de fio, quadrado verde de canto, alternância de capítulos pretos e corpo branco. Texto traduzido e adaptado para o português.
+NVIDIA é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+37. Ollama (ollama)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/ollama/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/ollama/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (preto, branco, cinzas, fios, cores das bolinhas de terminal e o foco), hierarquia tipográfica e as substitutas indicadas, raios, espaçamento, componentes e regras de uso, traduzidos e adaptados para o formato da biblioteca.
+Ollama é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+38. Oura (oura)
+Coleção: coleção de estilos de marca. Família: Bem-estar.
+Pasta entregue: site/design-systems/oura/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/oura/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (o creme de papel, branco, os cinzas, a tinta e a pedra, o azul de ação, as rampas de mostarda, argila e oliva, o vermelho de erro), a hierarquia tipográfica (a serifa fina para títulos e a grotesca para leitura, com tamanhos, pesos e entrelinhas, e as substitutas abertas que a referência sugere), a escala de raios, o ritmo de seções, as sombras quentes, os três mundos de superfície e a anatomia dos componentes, traduzidos e adaptados para o português.
+Oura é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+39. Pinterest (pinterest)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/pinterest/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/pinterest/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (branco, os cremes mornos, tintas e cinzas de texto, fios, o vermelho e seu tom pressionado, o azul de foco, roxo e verde editoriais, o vermelho de erro), a hierarquia tipográfica (tamanhos, pesos, entrelinhas e o tracking negativo dos títulos), os três raios, o espaçamento, o mural de colunas com vãos de 8 px, as pílulas sobre foto e a anatomia dos componentes, traduzidos e adaptados para o português.
+Pinterest é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+40. PlayStation (playstation)
+Coleção: coleção de estilos de marca. Família: Cinematográfico.
+Pasta entregue: site/design-systems/playstation/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/playstation/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor dos dois modos (preto, carvões, branco, cinzas de texto, o azul e seus tons pressionados, os azuis de link, o laranja de loja, o dourado do plano, o vermelho de aviso), a hierarquia tipográfica (o display fino em 300, tamanhos, entrelinhas, tracking e o rótulo em 700, com a substituta aberta que a referência aponta), a escala de raios, o espaçamento, o degradê da faixa escura, as faixas em capítulos e a anatomia dos componentes, traduzidos e adaptados para o português.
+PlayStation é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+41. PostHog (posthog)
+Coleção: coleção de estilos de marca. Família: Lúdico.
+Pasta entregue: site/design-systems/posthog/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/posthog/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (creme, branco, oliva, amarelo-laranja e seus tons, azul, vermelho, verde e roxo dos avisos), a hierarquia tipográfica (IBM Plex Sans e Source Code Pro, pesos, tamanhos, entrelinhas e caixa), a escala de raios, o espaçamento, a elevação e a anatomia dos componentes, e a ideia de anotações de margem, sem o mascote, traduzidos e adaptados para o português.
+PostHog é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+42. Raycast (raycast)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/raycast/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/raycast/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (escada de superfícies, fios, tintas, acentos de categoria, gradiente das faixas e das teclas), hierarquia tipográfica com o conjunto ss03, raios, espaçamento, componentes e regras de uso, traduzidos e adaptados para o formato da biblioteca.
+Raycast é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+43. Renault (renault)
+Coleção: coleção de estilos de marca. Família: Institucional.
+Pasta entregue: site/design-systems/renault/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/renault/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: paleta (amarelo-sol #FFED00 e o tom pressionado #E6D200, preto, branco, cinzas #222222, #333333, #666666 e #8A8A8A, superfícies #F7F7F7, #F2F2F2, #111111, fio escuro a 16 %, texto claro a 72 %, semânticos #BE6464, #8DC572, #337AB7), hierarquia tipográfica (56, 40 e 32 px a 700 com entrelinha 0,95, subtítulo a 600, corpo a 400, botão a 700 com 0,144 px), raios (2 px em botões, 0 em blocos, 46 px em filtros), ritmo de 80 px, alternância de faixas brancas e pretas, o gradiente de aurora do hero elétrico. Texto traduzido e adaptado para o português; os tons da aurora e duas cores de gráfico são derivados.
+Renault é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+44. Replicate (replicate)
+Coleção: coleção de estilos de marca. Família: Tecnologia.
+Pasta entregue: site/design-systems/replicate/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/replicate/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (creme, osso, branco, tinta, laranja, verde, azul de foco e cinzas), a hierarquia tipográfica (grotesca pesada de display, sans de interface e mono, tamanhos, entrelinhas e tracking), a escala de raios, o espaçamento, a elevação e a anatomia dos componentes, traduzidos e adaptados para o português; a malha de luz laranja do hero no motivo.
+Replicate é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+45. Resend (resend)
+Coleção: coleção de estilos de marca. Família: Editorial.
+Pasta entregue: site/design-systems/resend/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/resend/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (preto, superfícies, tintas, fios translúcidos, acentos e seus brilhos), hierarquia tipográfica e as substitutas indicadas, raios, espaçamento, níveis de elevação, componentes e regras de uso, traduzidos e adaptados para o formato da biblioteca.
+Resend é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+46. Revolut (revolut)
+Coleção: coleção de estilos de marca. Família: Finanças.
+Pasta entregue: site/design-systems/revolut/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/revolut/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent
+O que foi usado: a paleta (preto #000000, branco, cobalto #494FDF, as superfícies, os cinzas e a paleta de produto), a hierarquia tipográfica (display de 48 a 136 px em peso 500, entrelinha 1,0, tracking negativo; corpo em Inter com tracking positivo), os raios, o espaçamento, a ausência de sombras e a descrição dos componentes. Foram ajustados deste sistema: o cobalto como texto no escuro (#6371FF), o fio forte, o verde-azulado e o laranja no modo claro, o branco a 72 % em valor sólido e a família Manrope no lugar da fonte proprietária dos títulos.
+Revolut é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+47. Runway (runway)
+Coleção: coleção de estilos de marca. Família: Cinematográfico.
+Pasta entregue: site/design-systems/runway/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/runwayml/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (pretos, cinzas frios, branco e os cinzas claros das seções brancas), a hierarquia tipográfica de uma família só (tamanhos, pesos, entrelinhas, caixa e tracking), a escala de raios, o espaçamento, a ausência de sombra e a anatomia dos componentes, traduzidos e adaptados para o português; o fotograma com tarjas e o grão de filme do motivo.
+Runway é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+48. Sanity (sanity)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/sanity/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/sanity/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (preto, escala acromática de cinzas, coral de ação, azul elétrico, azul-claro, verde neon, magenta e vermelho), a hierarquia tipográfica (tamanhos, pesos, entrelinhas e tracking da face da marca, aplicados à Space Grotesk; IBM Plex Mono nos rótulos), a escala de raios, o espaçamento, a elevação por cor e a anatomia dos componentes, traduzidos e adaptados para o português.
+Sanity é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+49. Sentry (sentry)
+Coleção: coleção de estilos de marca. Família: Tecnologia.
+Pasta entregue: site/design-systems/sentry/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/sentry/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (meia-noite, violetas, limão, rosa, fios, foco), hierarquia tipográfica com Rubik e as substitutas indicadas para o display, raios, espaçamento, elevação, componentes, o realce em limão, o céu estrelado, o rabisco do rodapé e regras de uso, traduzidos e adaptados para o formato da biblioteca.
+Sentry é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+50. Shopify (shopify)
+Coleção: coleção de estilos de marca. Família: Cinematográfico.
+Pasta entregue: site/design-systems/shopify/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/shopify/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent. Licença MIT, texto completo abaixo.
+O que foi usado: papéis de cor das duas trilhas (cinema e preços), escala de cinzas, aloé e pistache, hierarquia tipográfica, escala de raios, espaçamento, componentes (pílulas, cartões, selo, campo, navegação), elevação e regras de uso
+Shopify é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+51. Slack (slack)
+Coleção: coleção de estilos de marca. Família: Institucional.
+Pasta entregue: site/design-systems/slack/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/slack/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (berinjela, creme, lavanda, azul de link, cores semânticas), hierarquia tipográfica, raios, botões acolchoados, a névoa pastel do hero e componentes
+Slack é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+52. SpaceX (spacex)
+Coleção: coleção de estilos de marca. Família: Cinematográfico.
+Pasta entregue: site/design-systems/spacex/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/spacex/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: paleta preto e branco (#000000, #0A0A0A, #3A3A3F, #FFFFFF, #F0F0FA; na loja #FFFFFF, #F0F0FA, #E0E0E8, #5A5A5F), hierarquia tipográfica (títulos de 80, 60 e 48 px em caixa alta, entrelinha 0,95, tracking de 1,6 px, rótulos de 13 px com 1,17 px), escala de raios (4, 8, 16 e 32 px), botão fantasma em pílula, regras de uma ação por faixa. Texto traduzido e adaptado para o português; cores de gráfico, sucesso e erro derivadas.
+SpaceX é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+53. Spotify (spotify)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/spotify/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/spotify/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (os carvões de fundo e superfície, branco e pratas de texto, fios, o verde e seu tom de borda, vermelho, laranja e azul semânticos), a hierarquia tipográfica (pesos binários, tamanhos, entrelinhas compactas e o rótulo em caixa alta espaçada), a escala de raios em pílula e círculo, as sombras pesadas e a borda interna do campo, a ideia da cor vinda da capa e a anatomia dos componentes, traduzidos e adaptados para o português.
+Spotify é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+54. Starbucks (starbucks)
+Coleção: coleção de estilos de marca. Família: Orgânico.
+Pasta entregue: site/design-systems/starbucks/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/starbucks/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (o creme quente e a cerâmica, branco, os quatro verdes e o verde-claro, o dourado, as tintas a 87 % e 58 %, o vermelho de erro), a hierarquia tipográfica (tamanhos, pesos, entrelinhas e o tracking apertado, com a substituta aberta indicada pela referência), a escala de raios, o espaçamento, as sombras em camadas, o ritmo creme, branco e verde-escuro e a anatomia dos componentes, traduzidos e adaptados para o português.
+Starbucks é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+55. Stripe (stripe)
+Coleção: coleção de estilos de marca. Família: Finanças.
+Pasta entregue: site/design-systems/stripe/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/stripe/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent
+O que foi usado: a paleta (índigo #533AFD, marinho #0D253D, creme, rubi, magenta, ocre e os fios), a hierarquia tipográfica (peso 300, tracking negativo, entrelinhas e tamanhos), os raios, o espaçamento, as duas sombras azuladas e a descrição dos componentes e da malha de gradiente. Foram ajustados deste sistema: o fio de campo (#7D97B1), o magenta dos gráficos (#E356D9), o texto do selo (#412ECF), o verde de sucesso e a família Mona Sans no lugar da fonte proprietária.
+Stripe é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+56. Supabase (supabase)
+Coleção: coleção de estilos de marca. Família: Tecnologia.
+Pasta entregue: site/design-systems/supabase/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/supabase/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (esmeralda, escala de cinzas, superfícies noturnas e claras, acentos de gráfico), hierarquia tipográfica, raios, espaçamento, elevação, componentes e regras de uso, traduzidos e adaptados para o formato da biblioteca.
+Supabase é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+57. Superhuman (superhuman)
+Coleção: coleção de estilos de marca. Família: Cinematográfico.
+Pasta entregue: site/design-systems/superhuman/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/superhuman/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor dos dois polos (índigo, lilás, petróleo, brancos e cinzas quentes), a hierarquia tipográfica (tamanhos, pesos, entrelinhas e tracking da face da marca, aplicados à Instrument Sans), a escala de raios, o espaçamento, a elevação, a anatomia dos componentes e o céu violeta do hero, traduzidos e adaptados para o português.
+Superhuman é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+58. Tesla (tesla)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/tesla/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/tesla/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: paleta (azul elétrico #3E6AE1, carbono #171A20, grafite #393C41, estanho #5C5E62, cinzas #F4F4F4, #EEEEEE e #8E8E8E), hierarquia tipográfica (título de 40 px, pesos 400 e 500, tracking normal, sem caixa alta), raios de 4 e 12 px, tempo de 0,33 s e a curva de transição dos links, regras de subtração (sem sombra, sem borda, sem gradiente). Texto traduzido e adaptado para o português; valores de gráfico, sucesso e erro derivados.
+Tesla é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+59. The Verge (the-verge)
+Coleção: coleção de estilos de marca. Família: Neon.
+Pasta entregue: site/design-systems/the-verge/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/theverge/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent. Licença MIT, texto completo abaixo.
+O que foi usado: papéis de cor (canvas, ardósia, menta, ultravioleta, cinzas, foco), hierarquia tipográfica, escala de raios, componentes, linha do tempo de cartões e regras de uso
+The Verge é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+60. Together AI (together-ai)
+Coleção: coleção de estilos de marca. Família: Tecnologia.
+Pasta entregue: site/design-systems/together-ai/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/together.ai/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (marinho quase preto, branco, cinzas, preto de ação, menta e as três cores do gradiente), a hierarquia tipográfica (sans geométrica de peso 500 e mono em caixa alta, tamanhos, entrelinhas e tracking), a escala de raios, o espaçamento e a anatomia dos componentes, traduzidos e adaptados para o português; a fita de gradiente do motivo.
+Together AI é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+61. Uber (uber)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/uber/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/uber/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (preto, branco, os cinzas de chip, de campo e de toque, os cinzas de texto, o azul de link), a hierarquia tipográfica (tamanhos, pesos e entrelinhas das duas faces, sentença comum, sem tracking), a pílula como forma única, a escala de raios, o espaçamento, os três níveis de sombra, as faixas pretas, o cartão de pedido do hero e a anatomia dos componentes, traduzidos e adaptados para o português.
+Uber é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+62. Vercel (vercel)
+Coleção: coleção de estilos de marca. Família: Minimalista.
+Pasta entregue: site/design-systems/vercel/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/vercel/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (tintas, escala de cinzas, azul de link, pares do gradiente de malha), hierarquia tipográfica, raios, espaçamento, sombras empilhadas, componentes e regras de uso, traduzidos e adaptados para o formato da biblioteca.
+Vercel é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+63. Warp (warp)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/warp/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/warp/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (carvão quente, superfície, fio, off-white e as três tintas de texto), hierarquia tipográfica com Inter, DM Mono e Instrument Serif, raios, espaçamento, componentes e regras de uso, traduzidos e adaptados para o formato da biblioteca.
+Warp é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+64. Webflow (webflow)
+Coleção: coleção de estilos de marca. Família: Institucional.
+Pasta entregue: site/design-systems/webflow/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/webflow/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (quase preto, azuis de informação e de link, as cinco cores de categoria), hierarquia tipográfica, raios, sombra em camadas e componentes
+Webflow é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+65. WIRED (wired)
+Coleção: coleção de estilos de marca. Família: Editorial.
+Pasta entregue: site/design-systems/wired/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/wired/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent. Licença MIT, texto completo abaixo.
+O que foi usado: papéis de cor, hierarquia tipográfica (tamanhos, pesos, entrelinhas, tracking), raio zero, componentes, faixa de cabeçalho e regras de uso
+WIRED é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+66. Wise (wise)
+Coleção: coleção de estilos de marca. Família: Finanças.
+Pasta entregue: site/design-systems/wise/ (preview.webp, preview-alt.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/wise/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2026 VoltAgent
+O que foi usado: a paleta (verde-lima #9FE870, verde-floresta #163300, tinta #0E0F0C, sálvia #E8EBE6, verde-pálido, semânticas e acentos de ilustração), a hierarquia tipográfica (display 900 com entrelinha 0,85, Inter 600 nos subtítulos e 400 no corpo), o raio de 24 px, o espaçamento e a descrição dos componentes. Foram ajustados deste sistema: o verde e o ciano dos gráficos claros (#089A38, #008EC3), o cinza secundário do modo escuro (#939392), as superfícies do modo escuro e a família Inter Tight no lugar da fonte proprietária dos títulos.
+Wise é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+67. xAI (x-ai)
+Coleção: coleção de estilos de marca. Família: Produto escuro.
+Pasta entregue: site/design-systems/x-ai/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/x.ai/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+Aviso da fonte: https://github.com/VoltAgent/awesome-design-md
+O que foi usado: papéis de cor (tela quase preta, cartão carvão, fios, branco e a paleta de pôr do sol e crepúsculo das ilustrações), a hierarquia tipográfica (display em peso 400 com tracking negativo e mono em caixa alta nos rótulos), a escala de raios, o espaçamento e a anatomia dos componentes, traduzidos e adaptados para o português; o horizonte ao entardecer do motivo.
+xAI é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+68. Zapier (zapier)
+Coleção: coleção de estilos de marca. Família: Institucional.
+Pasta entregue: site/design-systems/zapier/ (preview.webp)
+Fonte: VoltAgent/awesome-design-md, design-md/zapier/DESIGN.md
+Licença: MIT, texto 1 no fim deste arquivo.
+O que foi usado: paleta (laranja, creme, escala de neutros café), hierarquia tipográfica de duas famílias, raio de 12 px, componentes e a linguagem de fluxos de etapas
+Zapier é marca de seu titular. Este sistema recria o estilo visual como referência; nenhuma página feita com ele leva o nome, o logotipo, os slogans ou as imagens da marca.
+
+==============================================================================
+PARTE 2, COLEÇÃO DE ESTILOS AUTORAIS
+
+69. Carbono (carbono)
+Coleção: coleção de estilos autorais. Família: Produto escuro.
+Pasta entregue: site/design-systems/carbono/ (preview.webp, preview-alt.webp)
+Fonte: Oxocarbon (github.com/nyoom-engineering/oxocarbon.nvim)
+Licença: MIT, texto 2 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2022 Riccardo Mazzarini
+O que foi usado: a base #161616 e os matizes #08BDBA, #3DDBD9, #78A9FF, #FF7EB6, #BE95FF e #42BE65. As camadas de cinza, o texto secundário, o vermelho de erro e todo o modo claro (séries escurecidas para passar 3:1 no claro) são deste sistema.
+
+70. Console (console)
+Coleção: coleção de estilos autorais. Família: Tecnologia.
+Pasta entregue: site/design-systems/console/ (preview.webp, preview-alt.webp)
+Fonte: Vesper, de Rauno Freiberg (github.com/raunofreiberg/vesper)
+Licença: MIT, texto 3 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2023 Rauno Freiberg
+O que foi usado: matizes da paleta escura (#101010, #161616, #1C1C1C, #282828, #A0A0A0, #FFC799, #FFCFA8, #99FFE4, #FF8080). Os fundos foram ajustados em um degrau, e o modo claro, o azul e o cinza das séries de gráfico são deste sistema.
+
+71. Floresta (floresta)
+Coleção: coleção de estilos autorais. Família: Orgânico.
+Pasta entregue: site/design-systems/floresta/ (preview.webp, preview-alt.webp)
+Fonte: Everforest, de sainnhe (github.com/sainnhe/everforest)
+Licença: MIT, texto 4 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2019 sainnhe
+O que foi usado: modo escuro com a paleta escura medium (#232A2E, #2D353B, #343F44, #3D484D, #D3C6AA, #9DA9A0, #7A8478, #A7C080, #E69875, #7FBBB3, #D699B6, #DBBC7F, #83C092, #E67E80), sem alteração. Modo claro com os fundos da paleta clara medium (#FDF6E3, #F4F0D9, #EFEBD4, #E6E2CC); o texto e os acentos claros foram escurecidos neste sistema para passar de 4,5:1 e 3:1. Tipografia, componentes e prosa são deste sistema.
+
+72. Mercado (mercado)
+Coleção: coleção de estilos autorais. Família: Finanças.
+Pasta entregue: site/design-systems/mercado/ (preview.webp)
+Fonte: Open Design, sistema trading-terminal (github.com/nexu-io/open-design)
+Licença: Apache-2.0, texto 5 no fim deste arquivo.
+Aviso da fonte: Copyright 2026 Open Design contributors
+Aviso da fonte: Licensed under the Apache License, Version 2.0
+Aviso da fonte: https://github.com/nexu-io/open-design
+Aviso da fonte: https://www.apache.org/licenses/LICENSE-2.0
+O que foi usado: ideias de layout: painéis que dividem a mesma borda, cantos retos, nenhuma sombra, sinal de compra e venda sempre com ícone, transições de 100 a 150 ms
+
+73. Nórdico (nordico)
+Coleção: coleção de estilos autorais. Família: Minimalista.
+Pasta entregue: site/design-systems/nordico/ (preview.webp, preview-alt.webp)
+Fonte: Nord, de Sven Greb (github.com/nordtheme/nord)
+Licença: MIT, texto 6 no fim deste arquivo.
+Aviso da fonte: Copyright (c) 2016-present Sven Greb <development@svengreb.de> (https://www.svengreb.de)
+O que foi usado: os valores hexadecimais de Polar Night (nord0 #2E3440, nord1 #3B4252, nord2 #434C5E, nord3 #4C566A), Snow Storm (nord4 #D8DEE9, nord5 #E5E9F0, nord6 #ECEFF4), Frost (nord8 #88C0D0, nord10 #5E81AC) e Aurora (nord12 #D08770, nord13 #EBCB8B, nord14 #A3BE8C, nord15 #B48EAD). As séries de gráfico do modo claro, accent-text, line-strong, text-muted do modo escuro e o vermelho de erro do modo escuro são derivados desses valores para passar nos contrastes do squad.
+
+74. Papel & Tinta (papel-e-tinta)
+Coleção: coleção de estilos autorais. Família: Editorial.
+Pasta entregue: site/design-systems/papel-e-tinta/ (preview.webp, preview-alt.webp)
+Fonte: Flexoki, de Steph Ango (github.com/kepano/flexoki)
+Licença: MIT, texto 7 no fim deste arquivo.
+O que foi usado: matizes da paleta
+
+75. Rosé (rose)
+Coleção: coleção de estilos autorais. Família: Luxo.
+Pasta entregue: site/design-systems/rose/ (preview.webp, preview-alt.webp)
+Fonte: Rosé Pine, de mvllow (github.com/rose-pine/rose-pine-palette)
+Licença: MIT, texto 8 no fim deste arquivo.
+Aviso da fonte: Copyright (c) mvllow
+O que foi usado: modo escuro com a variante Moon (#232136, #2A273F, #393552, #44415A, #E0DEF4, #EA9A97, #F6C177, #9CCFD8, #C4A7E7, #3E8FB0, #EB6F92); o texto secundário e a borda forte foram clareados neste sistema (#A9A5C4, #7A7694) para passar de 4,5:1 e 3:1. Modo claro com a variante Dawn (#FAF4ED, #FFFAF3, #F2E9E1, #DFDAD9, #575279, #286983); o botão, o texto secundário e as séries de gráfico foram escurecidos neste sistema para passar de 4,5:1 e 3:1. Tipografia, componentes e prosa são deste sistema.
+
+76. Tóquio Noturno (toquio-noturno)
+Coleção: coleção de estilos autorais. Família: Tecnologia.
+Pasta entregue: site/design-systems/toquio-noturno/ (preview.webp, preview-alt.webp)
+Fonte: Tokyo Night, de Folke Lemaitre (github.com/folke/tokyonight.nvim)
+Licença: Apache-2.0, texto 5 no fim deste arquivo.
+Aviso da fonte: Autor: Folke Lemaitre (o arquivo LICENSE do projeto não traz linha de copyright própria)
+O que foi usado: matizes das paletas night e day (#1A1B26, #1F2335, #292E42, #16161E, #3B4261, #737AA2, #C0CAF5, #7AA2F7, #8DB0FF, #BB9AF7, #FF9E64, #9ECE6A, #F7768E, #B15C00, #7847BD).
+Alterações feitas por este sistema: texto secundário e todo o modo claro foram reajustados para passar 4,5:1 (o comentário original #565F89 mede 2,7:1 e não é usado em texto); o accent, o texto e as séries do modo claro foram escurecidos ou recalculados; tipografia, espaçamento, componentes, movimento e prosa são deste sistema.
+
+==============================================================================
+TEXTOS DAS LICENÇAS
+
+------------------------------------------------------------------------------
+Texto 1, usado por 68 entradas: airbnb, airtable, al-jazeera, apple, binance, bmw-m, bugatti, cal, claude, clay, clickhouse, cohere, coinbase, cursor, dji, elevenlabs, expo, ferrari, figma, framer, hashicorp, ibm, intercom, kraken, lamborghini, linear, lovable, mercury, meta, mintlify, miro, mistral, mongodb, nike, notion, nvidia, ollama, oura, pinterest, playstation, posthog, raycast, renault, replicate, resend, revolut, runway, sanity, sentry, shopify, slack, spacex, spotify, starbucks, stripe, supabase, superhuman, tesla, the-verge, together-ai, uber, vercel, warp, webflow, wired, wise, x-ai, zapier
+
+MIT License
+
+Copyright (c) 2026 VoltAgent
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Texto 2, usado por 1 entrada: carbono
+
+MIT License
+
+Copyright (c) 2022 Riccardo Mazzarini
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Texto 3, usado por 1 entrada: console
+
+MIT License
+
+Copyright (c) 2023 Rauno Freiberg
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Texto 4, usado por 1 entrada: floresta
+
+MIT License
+
+Copyright (c) 2019 sainnhe
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Texto 5, usado por 2 entradas: mercado, toquio-noturno
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+------------------------------------------------------------------------------
+Texto 6, usado por 1 entrada: nordico
+
+MIT License (MIT)
+
+Copyright (c) 2016-present Sven Greb <development@svengreb.de> (https://www.svengreb.de)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Texto 7, usado por 1 entrada: papel-e-tinta
+
+MIT License
+
+Copyright (c) 2023 Steph Ango
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Texto 8, usado por 1 entrada: rose
+
+MIT License
+
+Copyright (c) mvllow
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

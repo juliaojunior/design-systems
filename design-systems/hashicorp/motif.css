@@ -1,0 +1,21 @@
+/* HashiCorp: signature motif. The product colour as light: a soft glow in
+   the accent behind the hero visual, where the reference puts its product
+   illustration, and a hairline in the same colour along the top of the
+   final band. A patch of light, never a cube or a symbol. Follows the
+   accent, so swapping the product colour swaps the glow. */
+
+[data-mw-ds="hashicorp"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: -34% -30% -30% -18%;
+  background:
+    radial-gradient(42% 40% at 64% 40%, rgb(var(--ds-accent-rgb) / .9), rgb(var(--ds-accent-rgb) / 0) 72%),
+    radial-gradient(26% 26% at 30% 78%, rgb(var(--ds-accent-rgb) / .5), rgb(var(--ds-accent-rgb) / 0) 72%);
+  filter: blur(12px);
+}
+
+[data-mw-ds="hashicorp"] .ds-visual__backdrop { opacity: .7; }
+
+[data-mw-ds="hashicorp"] .ds-motif--band {
+  border-top: 1px solid rgb(255 255 255 / .35);
+}

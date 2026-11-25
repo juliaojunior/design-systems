@@ -1,0 +1,19 @@
+/* Resend: signature motif. The hero stays pure black around the big serif;
+   the section after it opens with one low-opacity atmospheric glow anchored at
+   its top edge, fading into the black within about 600 px. Never two glows in
+   one section, never a glow inside the hero. */
+
+[data-mw-ds="resend"] .ds-motif--cards::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(640px, 100%);
+  background: radial-gradient(58% 100% at 50% 0%, rgb(255 89 0 / .22), rgb(255 89 0 / .06) 55%, transparent 80%);
+  pointer-events: none;
+}
+
+/* No checkered backdrop: type and black do the work. */
+[data-mw-ds="resend"] .ds-visual__backdrop { display: none; }
+
+/* Dividers: the faintest translucent hairline, 6 % white. */
+[data-mw-ds="resend"] .ds-rule { border-top-color: rgb(255 255 255 / .06); }

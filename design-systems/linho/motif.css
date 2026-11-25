@@ -1,0 +1,62 @@
+/* Linho: signature motif. A calm desk: linen weave across the whole page; in
+   the hero, two white sheets lie askew behind the picture, the back one with a
+   short checklist (two items ticked in violet); the highlighted word gets a
+   lavender marker. */
+
+/* Linen: a fine plain weave, warp and weft. */
+[data-mw-ds="linho"] .ds-page::before {
+  background:
+    repeating-linear-gradient(0deg, rgb(var(--ds-text-rgb) / .03) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(var(--ds-text-rgb) / .025) 0 1px, transparent 1px 4px);
+}
+
+/* At night the weave is lighter than the desk: halve it. */
+[data-mw-ds="linho"][data-mw-mode="dark"] .ds-page::before { opacity: .5; }
+
+/* Hero: two sheets behind the picture (desktop). */
+@media (min-width: 960px) {
+  [data-mw-ds="linho"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+    inset: 0 max(var(--ds-space-gutter), calc((100% - var(--ds-space-container)) / 2));
+  }
+  [data-mw-ds="linho"] :has(> .ds-motif):has(.ds-display) > .ds-motif::before,
+  [data-mw-ds="linho"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after {
+    content: "";
+    position: absolute;
+    border: 1px solid var(--ds-line);
+    border-radius: 16px;
+    background-color: var(--ds-surface);
+    box-shadow: 0 1px 2px rgb(28 26 22 / .06), 0 18px 40px -16px rgb(28 26 22 / .16);
+  }
+  /* The back sheet, with the checklist: three rows of box and line. */
+  [data-mw-ds="linho"] :has(> .ds-motif):has(.ds-display) > .ds-motif::before {
+    top: 9%;
+    right: 2%;
+    width: 40%;
+    height: 74%;
+    rotate: 3.5deg;
+    background-image:
+      linear-gradient(var(--ds-accent), var(--ds-accent)), linear-gradient(var(--ds-line), var(--ds-line)),
+      linear-gradient(var(--ds-accent), var(--ds-accent)), linear-gradient(var(--ds-line), var(--ds-line)),
+      linear-gradient(var(--ds-line-strong), var(--ds-line-strong)), linear-gradient(var(--ds-surface), var(--ds-surface)), linear-gradient(var(--ds-line), var(--ds-line));
+    background-size: 16px 16px, 46% 8px, 16px 16px, 38% 8px, 16px 16px, 14px 14px, 52% 8px;
+    background-position: 28px 30px, 58px 34px, 28px 62px, 58px 66px, 28px 94px, 29px 95px, 58px 98px;
+    background-repeat: no-repeat;
+  }
+  /* The middle sheet, plain, turned the other way. */
+  [data-mw-ds="linho"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after {
+    top: 19%;
+    right: 7%;
+    width: 38%;
+    height: 66%;
+    rotate: -2.5deg;
+  }
+}
+
+/* Closing band (violet): the linen weave in the paper colour. */
+[data-mw-ds="linho"] :has(> .ds-motif):not(:has(.ds-display, .ds-card)) > .ds-motif {
+  background:
+    repeating-linear-gradient(0deg, rgb(var(--ds-on-accent-rgb) / .045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(var(--ds-on-accent-rgb) / .035) 0 1px, transparent 1px 4px);
+}
+/* In the dark mode the violet is darker and white type has less margin: plain band. */
+[data-mw-ds="linho"][data-mw-mode="dark"] :has(> .ds-motif):not(:has(.ds-display, .ds-card)) > .ds-motif { background: none; }

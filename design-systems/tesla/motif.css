@@ -1,0 +1,50 @@
+/* Tesla: signature motif. The brand's emotion lives in full-bleed studio
+   photography; with no photo, the visual column of the hero becomes a studio
+   horizon (hazy sky, a bright horizon line, a polished concrete floor with a
+   soft reflection) and the cards float over it like the interface floats over
+   the car. Three carousel dots sit under it. Everything else stays bare: no
+   divider, no grid, no shadow, colour-only hovers. */
+
+/* The studio horizon behind the hero cards, 12 px corners like the category cards. */
+[data-mw-ds="tesla"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: -4% -2% -12% 3%;
+  border-radius: var(--ds-radius-md);
+  background:
+    radial-gradient(ellipse 52% 7% at 58% 79%, rgb(255 255 255 / .6), transparent 72%),
+    linear-gradient(180deg,
+      #C9D1DB 0%,
+      #DCE1E7 34%,
+      #EBEAE8 66%,
+      #F4EFEA 75.4%,
+      #FBFAF8 76%,
+      #B4B9C0 76.4%,
+      #C6CAD0 86%,
+      #D9DCE0 100%);
+}
+
+/* Carousel indicator: one carbon dot, two grey ones, centred under the panel. */
+[data-mw-ds="tesla"] .ds-motif--visual::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 1.5%);
+  bottom: calc(-12% - 26px);
+  width: 48px;
+  height: 8px;
+  translate: -50% 0;
+  background:
+    radial-gradient(circle at 4px 4px, var(--ds-text) 3.2px, transparent 3.8px),
+    radial-gradient(circle at 24px 4px, var(--ds-line-strong) 3.2px, transparent 3.8px),
+    radial-gradient(circle at 44px 4px, var(--ds-line-strong) 3.2px, transparent 3.8px);
+}
+
+/* No pattern behind the product. */
+[data-mw-ds="tesla"] .ds-visual__backdrop { display: none; }
+
+/* Separation by space, never by a line. */
+[data-mw-ds="tesla"] .ds-rule { border-top-color: transparent; }
+
+/* Interactions change colour only: no lift, no shadow. */
+[data-mw-ds="tesla"] .ds-btn:hover { translate: none; box-shadow: none; }
+[data-mw-ds="tesla"] .ds-btn:hover .ds-btn__arrow { translate: none; }

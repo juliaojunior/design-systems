@@ -1,0 +1,24 @@
+/* Renault: signature motif. Behind the hero visual, a square-cornered panel
+   glows with the atmospheric mesh the brand puts behind its electric car:
+   violet top left, pink in the middle, a yellow sun low on the right, over a
+   near-black base. The light cards rest on it. Everywhere else the page stays
+   in flat colour blocks. */
+
+[data-mw-ds="renault"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: -5% -3% -4% 4%;
+  background:
+    radial-gradient(ellipse 44% 38% at 94% 98%, rgb(255 237 0 / .95), rgb(255 237 0 / .35) 45%, transparent 74%),
+    radial-gradient(ellipse 50% 40% at 44% 100%, rgb(240 78 152 / .9), rgb(240 78 152 / .3) 50%, transparent 78%),
+    radial-gradient(ellipse 40% 30% at 96% 2%, rgb(240 78 152 / .7), transparent 72%),
+    radial-gradient(ellipse 62% 58% at 8% 6%, rgb(91 43 196 / .95), rgb(91 43 196 / .3) 50%, transparent 78%),
+    #0D0B14;
+}
+@media (max-width: 599px) {
+  [data-mw-ds="renault"] .ds-motif--visual::before { inset: -4% 0 -4% 0; }
+}
+[data-mw-ds="renault"] .ds-visual__backdrop { display: none; }
+
+/* Interactions change colour only. */
+[data-mw-ds="renault"] .ds-btn:hover { translate: none; box-shadow: none; }

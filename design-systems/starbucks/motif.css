@@ -1,0 +1,20 @@
+/* Starbucks: signature motif. The page rhythm of the store: cream, white
+   cards, and a closing band in the deep house green, as the feature strips and
+   the footer of the brand. Behind the visual of the hero, a pale mint plate
+   with the card radius stands for the coloured backdrop of a product shot. */
+
+/* The closing band in house green: white text on it is 12.5:1; the button
+   keeps the cream fill and ink label. */
+[data-mw-ds="starbucks"] .ds-motif--band { background: #1E3932; }
+
+/* Product backdrop: pale mint, 12 px corners, no graph paper. */
+[data-mw-ds="starbucks"] .ds-visual__backdrop {
+  inset: -2% -2% -4% 4%;
+  border-radius: 12px;
+  background: #D4E9E2;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* No hairline between sections: the cream is the divider. */
+[data-mw-ds="starbucks"] .ds-rule { border-top-color: transparent; }

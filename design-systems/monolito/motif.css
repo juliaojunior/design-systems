@@ -1,0 +1,49 @@
+/* Monolito: signature motif. A slab of polished black stone under light from
+   above: the hero gets a soft zenithal light and a tall slab standing behind
+   the picture, its top edge lit; every surface catches the same line of light
+   along its top edge, brightest in the middle; the divider is a hairline lit
+   at its centre. */
+
+/* Hero: the light from above and the slab. */
+[data-mw-ds="monolito"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+  background: radial-gradient(ellipse 50% 62% at 78% -10%, rgb(var(--ds-text-rgb) / .11), transparent 72%);
+}
+@media (min-width: 960px) {
+  /* The slab: a tall block of polished stone behind the picture, its top edge
+     catching the light, a faint sheen across its face. */
+  [data-mw-ds="monolito"] :has(> .ds-motif):has(.ds-display) > .ds-motif::before {
+    content: "";
+    position: absolute;
+    top: 5%;
+    bottom: 0;
+    right: calc(max(var(--ds-space-gutter), (100% - var(--ds-space-container)) / 2) + 2%);
+    width: min(24%, 330px);
+    border: 1px solid var(--ds-line);
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    background:
+      linear-gradient(90deg, transparent 4%, rgb(var(--ds-text-rgb) / .9) 50%, transparent 96%) 0 0 / 100% 1px no-repeat,
+      linear-gradient(104deg, transparent 0 28%, rgb(var(--ds-text-rgb) / .07) 36%, transparent 48%),
+      linear-gradient(180deg, rgb(var(--ds-text-rgb) / .09), transparent 60%),
+      linear-gradient(180deg, var(--ds-surface-2), var(--ds-background) 95%);
+    box-shadow: 0 -24px 70px -12px rgb(var(--ds-text-rgb) / .12);
+  }
+}
+
+/* The lit edge of every surface. */
+[data-mw-ds="monolito"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px 8% auto 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--ds-text-rgb) / .85) 50%, transparent);
+  box-shadow: 0 0 10px 0 rgb(var(--ds-text-rgb) / .22);
+  pointer-events: none;
+}
+
+/* Divider: a hairline whose centre is lit. */
+[data-mw-ds="monolito"] .ds-rule {
+  border-top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ds-line), rgb(var(--ds-text-rgb) / .45) 50%, var(--ds-line));
+}

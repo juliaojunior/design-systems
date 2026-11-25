@@ -1,0 +1,89 @@
+/* Bar chart from markup (bar-chart.js). Rows by default, columns with
+   .mw-barchart--column. The script creates one .mw-barchart__bar per item,
+   writes its clip-path (the growth) and the value's transform (riding the
+   bar end), and sets --mw-barchart-len, the bar's final length, which sizes
+   the fill so a gradient spans each bar. Below 560 px of chart width the
+   labels move above the bars. */
+
+.mw-barchart {
+  --mw-barchart-thick: 28px;
+  --mw-barchart-gap: 16px;
+  --mw-barchart-label-w: minmax(6rem, 24%);
+  --mw-barchart-radius: 6px;
+  --mw-barchart-fill: currentColor;
+  --mw-barchart-h: 320px;
+  --mw-barchart-axis: currentColor;
+  margin: 0;
+}
+.mw-barchart:not(.mw-barchart--column) { container: mw-barchart / inline-size; }
+
+.mw-barchart__list {
+  display: grid;
+  gap: var(--mw-barchart-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mw-barchart__item {
+  display: grid;
+  grid-template-columns: var(--mw-barchart-label-w) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 20px;
+}
+.mw-barchart__label { grid-area: 1 / 1; min-width: 0; }
+.mw-barchart__bar,
+.mw-barchart__value { grid-area: 1 / 2; }
+
+/* The bar spans the whole track; clip-path shows its first len * progress px. */
+.mw-barchart__bar {
+  display: block;
+  justify-self: stretch;
+  height: var(--mw-barchart-thick);
+  background: var(--mw-barchart-fill);
+  background-repeat: no-repeat;
+  background-size: var(--mw-barchart-len, 100%) 100%;
+}
+.mw-barchart__value {
+  justify-self: start;
+  padding-left: .45em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@container mw-barchart (max-width: 559px) {
+  .mw-barchart__item { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .mw-barchart__bar,
+  .mw-barchart__value { grid-area: 2 / 1; }
+}
+
+/* Columns: the value rides the top of the bar, the label sits under the baseline. */
+.mw-barchart--column .mw-barchart__list {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: end;
+}
+.mw-barchart--column .mw-barchart__item {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--mw-barchart-h) auto;
+}
+.mw-barchart--column .mw-barchart__label {
+  grid-area: 2 / 1;
+  padding-top: 12px;
+  border-top: 2px solid var(--mw-barchart-axis);
+  text-align: center;
+}
+.mw-barchart--column .mw-barchart__bar,
+.mw-barchart--column .mw-barchart__value { grid-area: 1 / 1; }
+.mw-barchart--column .mw-barchart__bar {
+  justify-self: center;
+  align-self: stretch;
+  width: var(--mw-barchart-thick);
+  height: auto;
+  background-position: bottom;
+  background-size: 100% var(--mw-barchart-len, 100%);
+}
+.mw-barchart--column .mw-barchart__value {
+  align-self: end;
+  justify-self: center;
+  padding: 0 0 .3em;
+}

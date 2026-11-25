@@ -1,0 +1,58 @@
+/* Washi: signature motif. Handmade paper: long kozo fibres across the whole
+   page; in the hero, the square red seal, the only warm mark on the page; every sheet is mounted with an
+   inner hairline (passe-partout); a single brush stroke divides sections. */
+
+/* Fibres: a tile of thin, curling kozo strands over a fine grain. */
+[data-mw-ds="washi"] .ds-page::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='none' stroke='%23A39A87' stroke-linecap='round'%3E%3Cpath d='M163 202Q184 214 199 225Q202 225 228 256' stroke-width='0.7'/%3E%3Cpath d='M51 194Q74 209 97 203Q114 225 139 225' stroke-width='0.5'/%3E%3Cpath d='M21 68Q41 62 60 54Q80 58 100 49' stroke-width='0.9'/%3E%3Cpath d='M236 146Q234 158 245 168Q255 163 267 176' stroke-width='0.5'/%3E%3Cpath d='M305 139Q298 149 306 159Q300 169 292 173' stroke-width='0.6'/%3E%3Cpath d='M280 97Q304 83 344 100Q344 98 393 61' stroke-width='0.6'/%3E%3Cpath d='M246 68Q255 94 253 122Q260 125 216 162' stroke-width='0.7'/%3E%3Cpath d='M359 7Q380 22 367 53Q390 77 380 99' stroke-width='0.7'/%3E%3Cpath d='M139 27Q149 17 157 16Q167 7 176 9' stroke-width='0.9'/%3E%3Cpath d='M66 55Q61 67 70 86Q67 102 91 110' stroke-width='0.5'/%3E%3Cpath d='M152 37Q160 50 155 68Q160 81 152 99' stroke-width='0.5'/%3E%3Cpath d='M46 173Q56 174 67 164Q70 153 77 143' stroke-width='0.5'/%3E%3Cpath d='M63 133Q60 149 89 158Q94 165 105 191' stroke-width='0.5'/%3E%3Cpath d='M332 171Q340 163 354 172Q360 162 375 165' stroke-width='0.9'/%3E%3Cpath d='M197 265Q171 286 155 296Q132 285 106 312' stroke-width='0.9'/%3E%3Cpath d='M340 11Q349 -11 389 0Q385 -25 417 -40' stroke-width='0.9'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='none' stroke='%23A39A87' stroke-linecap='round'%3E%3Cpath d='M163 202Q184 214 199 225Q202 225 228 256' stroke-width='0.7'/%3E%3Cpath d='M51 194Q74 209 97 203Q114 225 139 225' stroke-width='0.5'/%3E%3Cpath d='M21 68Q41 62 60 54Q80 58 100 49' stroke-width='0.9'/%3E%3Cpath d='M236 146Q234 158 245 168Q255 163 267 176' stroke-width='0.5'/%3E%3Cpath d='M305 139Q298 149 306 159Q300 169 292 173' stroke-width='0.6'/%3E%3Cpath d='M280 97Q304 83 344 100Q344 98 393 61' stroke-width='0.6'/%3E%3Cpath d='M246 68Q255 94 253 122Q260 125 216 162' stroke-width='0.7'/%3E%3Cpath d='M359 7Q380 22 367 53Q390 77 380 99' stroke-width='0.7'/%3E%3Cpath d='M139 27Q149 17 157 16Q167 7 176 9' stroke-width='0.9'/%3E%3Cpath d='M66 55Q61 67 70 86Q67 102 91 110' stroke-width='0.5'/%3E%3Cpath d='M152 37Q160 50 155 68Q160 81 152 99' stroke-width='0.5'/%3E%3Cpath d='M46 173Q56 174 67 164Q70 153 77 143' stroke-width='0.5'/%3E%3Cpath d='M63 133Q60 149 89 158Q94 165 105 191' stroke-width='0.5'/%3E%3Cpath d='M332 171Q340 163 354 172Q360 162 375 165' stroke-width='0.9'/%3E%3Cpath d='M197 265Q171 286 155 296Q132 285 106 312' stroke-width='0.9'/%3E%3Cpath d='M340 11Q349 -11 389 0Q385 -25 417 -40' stroke-width='0.9'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 360px 360px, 250px 250px, 200px 200px;
+  background-position: 0 0, 130px 90px, 0 0;
+  opacity: .4;
+}
+
+/* Hero: the seal, aligned to the container. */
+[data-mw-ds="washi"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+  inset: 0 max(var(--ds-space-gutter), calc((100% - var(--ds-space-container)) / 2));
+}
+[data-mw-ds="washi"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after {
+  content: "";
+  position: absolute;
+  top: 13%;
+  right: 0;
+  width: 58px;
+  height: 58px;
+  rotate: 3deg;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58'%3E%3Crect width='58' height='58' rx='3' fill='%23B23A30'/%3E%3Crect x='5' y='5' width='48' height='48' rx='1.5' fill='none' stroke='%23F5F1E6' stroke-width='2'/%3E%3Ccircle cx='29' cy='29' r='13' fill='none' stroke='%23F5F1E6' stroke-width='3.4'/%3E%3Ccircle cx='29' cy='29' r='3.6' fill='%23F5F1E6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (max-width: 759px) {
+  /* On a phone the title runs the full width: the seal moves up, above the kicker. */
+  [data-mw-ds="washi"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after { top: 0; width: 34px; height: 34px; }
+}
+
+/* Passe-partout: an inner hairline 7 px inside every sheet. */
+[data-mw-ds="washi"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--ds-line);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* One brush stroke between sections, tapered at both ends. */
+[data-mw-ds="washi"] .ds-rule {
+  height: 16px;
+  border-top: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 16'%3E%3Cpath d='M2 10C30 6 62 5 96 6s62 2 82 5c-22 1-58 0-90 0S28 11 2 10z' fill='%231F1E1C' fill-opacity='.72'/%3E%3C/svg%3E") center / 180px 16px no-repeat;
+}
+
+/* Closing band (indigo): the seal again, at its right edge. */
+@media (min-width: 900px) {
+  [data-mw-ds="washi"] :has(> .ds-motif):not(:has(.ds-display, .ds-card)) > .ds-motif {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58'%3E%3Crect width='58' height='58' rx='3' fill='%23B23A30'/%3E%3Crect x='5' y='5' width='48' height='48' rx='1.5' fill='none' stroke='%23F5F1E6' stroke-width='2'/%3E%3Ccircle cx='29' cy='29' r='13' fill='none' stroke='%23F5F1E6' stroke-width='3.4'/%3E%3Ccircle cx='29' cy='29' r='3.6' fill='%23F5F1E6'/%3E%3C/svg%3E") right max(var(--ds-space-gutter), calc((100% - var(--ds-space-container)) / 2)) center / 72px 72px no-repeat;
+  }
+}

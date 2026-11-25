@@ -1,0 +1,34 @@
+/* Sanity: signature motif. Signal lights on a control panel: three lit dots
+   (green, blue, magenta) and a coral hairline at the corner of the hero
+   visual, and a divider whose left end carries a short coral tick. Nothing
+   moves; the grays stay achromatic. */
+
+[data-mw-ds="sanity"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  top: -1%;
+  left: 2%;
+  width: 64px;
+  height: 10px;
+  background:
+    radial-gradient(circle at 5px 5px, #19D600 0 4px, transparent 4.5px),
+    radial-gradient(circle at 23px 5px, #55BEFF 0 4px, transparent 4.5px),
+    radial-gradient(circle at 41px 5px, #F500FF 0 4px, transparent 4.5px);
+  filter: drop-shadow(0 0 6px rgb(25 214 0 / .35));
+}
+[data-mw-ds="sanity"] .ds-motif--visual::after {
+  content: "";
+  position: absolute;
+  top: calc(-1% + 4px);
+  left: calc(2% + 64px);
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #F36458, rgb(243 100 88 / 0));
+}
+
+/* The divider: a 1 px rule in the line colour with a 48 px coral tick. */
+[data-mw-ds="sanity"] .ds-rule {
+  border-top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #F36458 0 48px, var(--ds-line) 48px);
+}

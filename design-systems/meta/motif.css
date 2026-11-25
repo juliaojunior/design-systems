@@ -1,0 +1,16 @@
+/* Meta: signature motif. The product showcase tile: behind the hero image, a
+   panel with 40 px corners in a soft pastel wash (ice blue, lilac, blush), the
+   backdrop the brand sets behind product cut-outs. The white 32 px cards sit
+   on it like products on a shelf. A gradient panel only. */
+
+[data-mw-ds="meta"] .ds-visual__backdrop {
+  inset: -7% -3% -9% 3%;
+  border-radius: 40px;
+  background-image:
+    radial-gradient(70% 60% at 85% 12%, rgb(255 233 239 / .95), rgb(255 233 239 / 0) 70%),
+    linear-gradient(145deg, #dcefff 0%, #ece6ff 52%, #fbe9f1 100%);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+}

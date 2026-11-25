@@ -1,0 +1,66 @@
+/* Grand Hotel: signature motif. The rising sun of a 1930 lobby: brass rays
+   fanning from the centre of the hero's base, a half disc of lacquer with two
+   brass arcs, and a triple brass line as the floor. Cards carry an inner brass
+   frame with stepped corners; the divider is a triple line. No text, no network. */
+
+[data-mw-ds="grand-hotel"] {
+  --gh-brass: var(--ds-line-strong);
+  --gh-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M.5 12V8.5h4v-4h4V.5h19v4h4v4h4v19h-4v4h-4v4h-19v-4h-4v-4h-4z' fill='none' stroke='%238F7D52'/%3E%3C/svg%3E");
+}
+
+/* Every section with a motif: a small fan at the base, in the section's own
+   ink (ivory on lacquer, lacquer on the brass band). */
+[data-mw-ds="grand-hotel"] .ds-motif {
+  --gh-ray: color-mix(in srgb, currentColor 13%, transparent);
+  background:
+    repeating-conic-gradient(from -90deg at 50% 100%, var(--gh-ray) 0deg .6deg, transparent .6deg 10deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 100%, transparent 0 90px, #000 92px, #000 260px, transparent 420px);
+  mask-image: radial-gradient(circle at 50% 100%, transparent 0 90px, #000 92px, #000 260px, transparent 420px);
+}
+
+/* Hero: the full sunrise. Layers, top first: two arcs, the half disc, the
+   rays, the triple floor line. The mask fades the rays before the copy. */
+[data-mw-ds="grand-hotel"] .ds-motif.ds-motif--hero {
+  --gh-ray: rgb(var(--ds-line-strong-rgb) / .42);
+  background:
+    radial-gradient(circle at 50% 100%, transparent 0 158px, var(--gh-brass) 158px 159px, transparent 160px 172px, var(--gh-brass) 172px 173px, transparent 174px),
+    radial-gradient(circle at 50% 100%, var(--ds-surface-2) 0 140px, var(--gh-brass) 140px 141px, transparent 142px),
+    repeating-conic-gradient(from -90deg at 50% 100%, var(--gh-ray) 0deg .5deg, transparent .5deg 9deg),
+    linear-gradient(var(--gh-brass), var(--gh-brass)) left bottom 0 / 100% 1px no-repeat,
+    linear-gradient(var(--gh-brass), var(--gh-brass)) left bottom 4px / 100% 1px no-repeat,
+    linear-gradient(var(--gh-brass), var(--gh-brass)) left bottom 8px / 100% 1px no-repeat;
+  -webkit-mask: radial-gradient(circle at 50% 100%, #000 0 300px, transparent 560px), linear-gradient(#000, #000) left bottom / 100% 12px no-repeat;
+  mask: radial-gradient(circle at 50% 100%, #000 0 300px, transparent 560px), linear-gradient(#000, #000) left bottom / 100% 12px no-repeat;
+}
+[data-mw-ds="grand-hotel"][data-mw-mode="light"] .ds-motif.ds-motif--hero { --gh-ray: rgb(var(--ds-line-strong-rgb) / .2); }
+
+/* Nav: two brass hairlines above its own bottom rule, the triple line again.
+   An image, not a gradient: it sits only in the last 6 px, under no text. */
+[data-mw-ds="grand-hotel"] .ds-nav {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Cpath d='M0 .5h8M0 3.5h8' stroke='%238F7D52'/%3E%3C/svg%3E");
+  background-size: 8px 4px;
+  background-position: left bottom 3px;
+  background-repeat: repeat-x;
+}
+
+/* Cards: an inner brass frame with stepped corners, 8 px in. */
+[data-mw-ds="grand-hotel"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 12px solid transparent;
+  border-image: var(--gh-frame) 12 / 12px stretch;
+}
+
+/* Rule: three brass hairlines 3 px apart. */
+[data-mw-ds="grand-hotel"] .ds-rule {
+  height: 7px;
+  border: 0;
+  background:
+    linear-gradient(var(--gh-brass), var(--gh-brass)) top / 100% 1px no-repeat,
+    linear-gradient(var(--gh-brass), var(--gh-brass)) center / 100% 1px no-repeat,
+    linear-gradient(var(--gh-brass), var(--gh-brass)) bottom / 100% 1px no-repeat;
+}

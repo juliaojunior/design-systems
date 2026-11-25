@@ -1,0 +1,65 @@
+/* Maison: signature motif. The pesponto: a 1 px stitch (4 px thread, 4 px
+   gap) running inside the hero, inside every card and between sections, like
+   the visible seam of a tailored piece. In the hero, a tailor's tape runs down
+   the left margin. Fine cotton grain on the page. No text, no network. */
+
+[data-mw-ds="maison"] {
+  --ms-thread: var(--ds-line-strong);
+}
+
+/* A stitched frame, 18 px inside the section. */
+[data-mw-ds="maison"] .ds-motif {
+  --ms-in: 18px;
+  background:
+    repeating-linear-gradient(90deg, var(--ms-thread) 0 4px, transparent 4px 8px) left var(--ms-in) top var(--ms-in) / calc(100% - 2 * var(--ms-in)) 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--ms-thread) 0 4px, transparent 4px 8px) left var(--ms-in) bottom var(--ms-in) / calc(100% - 2 * var(--ms-in)) 1px no-repeat,
+    repeating-linear-gradient(180deg, var(--ms-thread) 0 4px, transparent 4px 8px) left var(--ms-in) top var(--ms-in) / 1px calc(100% - 2 * var(--ms-in)) no-repeat,
+    repeating-linear-gradient(180deg, var(--ms-thread) 0 4px, transparent 4px 8px) right var(--ms-in) top var(--ms-in) / 1px calc(100% - 2 * var(--ms-in)) no-repeat;
+}
+
+/* Hero: the frame plus a tailor's tape inside the left seam, ink ticks every
+   8 px and a long tick every 40 px. Only where the margin is wide enough. */
+@media (min-width: 1100px) {
+  [data-mw-ds="maison"] .ds-motif.ds-motif--hero {
+    background:
+      repeating-linear-gradient(180deg, var(--ds-text) 0 1px, transparent 1px 40px) left 34px top 64px / 22px calc(100% - 128px) no-repeat,
+      repeating-linear-gradient(180deg, rgb(var(--ds-text-rgb) / .7) 0 1px, transparent 1px 8px) left 34px top 64px / 10px calc(100% - 128px) no-repeat,
+      linear-gradient(var(--ds-surface-2), var(--ds-surface-2)) left 30px top 56px / 32px calc(100% - 112px) no-repeat,
+      repeating-linear-gradient(90deg, var(--ms-thread) 0 4px, transparent 4px 8px) left 18px top 18px / calc(100% - 36px) 1px no-repeat,
+      repeating-linear-gradient(90deg, var(--ms-thread) 0 4px, transparent 4px 8px) left 18px bottom 18px / calc(100% - 36px) 1px no-repeat,
+      repeating-linear-gradient(180deg, var(--ms-thread) 0 4px, transparent 4px 8px) left 18px top 18px / 1px calc(100% - 36px) no-repeat,
+      repeating-linear-gradient(180deg, var(--ms-thread) 0 4px, transparent 4px 8px) right 18px top 18px / 1px calc(100% - 36px) no-repeat;
+  }
+}
+@media (max-width: 599px) {
+  [data-mw-ds="maison"] .ds-motif { --ms-in: 8px; }
+}
+
+/* Cards: the stitch 8 px inside the edge. */
+[data-mw-ds="maison"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--ms-thread) 0 4px, transparent 4px 8px) left top / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--ms-thread) 0 4px, transparent 4px 8px) left bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(180deg, var(--ms-thread) 0 4px, transparent 4px 8px) left top / 1px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--ms-thread) 0 4px, transparent 4px 8px) right top / 1px 100% no-repeat;
+}
+
+/* Page: cotton paper, a grain of about 3 %. */
+[data-mw-ds="maison"] .ds-page::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .08 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: .05;
+}
+[data-mw-ds="maison"][data-mw-mode="dark"] .ds-page::before { filter: invert(1); opacity: .035; }
+
+/* Rule: the seam between sections. */
+[data-mw-ds="maison"] .ds-rule {
+  height: 1px;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--ms-thread) 0 4px, transparent 4px 8px);
+}

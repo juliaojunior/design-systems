@@ -1,0 +1,17 @@
+/* Binance: signature motif. The yellow stays where the brand puts it. On the
+   light transaction pages yellow cannot be text (1.4:1 on white), so the
+   emphasised word keeps the ink and gets a yellow marker behind its lower part
+   instead (ink on yellow, 12:1); on the dark pages it stays yellow ink. */
+
+[data-mw-ds="binance"][data-mw-mode="light"] .ds-em,
+[data-mw-ds="binance"] [data-mw-mode="light"] .ds-em {
+  color: var(--ds-text);
+  padding-inline: .1em;
+  margin-inline: -.04em;
+  background-image: linear-gradient(var(--ds-accent), var(--ds-accent));
+  background-repeat: no-repeat;
+  background-size: 100% .5em;
+  background-position: 0 88%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

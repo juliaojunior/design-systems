@@ -1,0 +1,626 @@
+<!doctype html>
+<!-- Página de referência dos design systems do Masterpiece Web Studio, aberta por "Ver ao vivo" na biblioteca do laboratório (../../lab/design-systems.html), que é uma demonstração vinculada à página de anúncio em ../../index.html. O conteúdo é do squad (lib/design-systems/_specimen/index.html); tools/design_systems.py montou esta versão para abrir também do disco, com os dados do index.json dentro da página e o gráfico em um script clássico. Não edite. Esta página faz parte de site/, entregue inteiro. Fora de site/, na mesma entrega: spec/spec.md, qa/gate-report.md, qa/gate.json (cada critério com a sua evidência), qa/primitives-inventory.json (cada primitiva, as demos que a usam e o relatório do verificador de cada demo) e media/source/sources.json (procedência das imagens geradas no runtime codex). -->
+<html lang="pt-BR" data-mw-ds="papel-e-tinta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Masterpiece · página de referência</title>
+<script>
+  // Synchronous part: the system's tokens before the first paint.
+  // Loaded as index.html?ds=<id>[&mode=light|dark]; the rest runs in the module below.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var id = (q.get('ds') || 'papel-e-tinta').replace(/[^a-z0-9-]/g, '');
+    document.documentElement.setAttribute('data-mw-ds', id);
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.id = 'ds-tokens';
+    link.href = '../' + id + '/tokens.css';
+    document.head.appendChild(link);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Material presets (data-mw-material). A missing file only leaves the card's own fallbacks. -->
+<link rel="stylesheet" href="../../assets/js/mw/surface.css">
+<link rel="stylesheet" href="../../assets/js/mw/relief.css">
+<link rel="stylesheet" href="../../assets/js/mw/cell-grid.css">
+<link rel="stylesheet" href="../../assets/js/mw/bar-chart.css">
+<link rel="stylesheet" href="../../assets/js/mw/ds-bridge.css">
+<link rel="stylesheet" href="../ds-base.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p, figure, blockquote, ol, ul { margin: 0; }
+  ol[role="list"], ul[role="list"] { padding: 0; list-style: none; }
+  svg { display: block; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .eyebrow { color: var(--ds-accent-text); }
+  .section-head { display: grid; gap: 18px; max-width: 46rem; margin-bottom: clamp(36px, 5vw, 64px); }
+
+  /* ---- Nav ---- */
+  .nav__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; }
+  .brand svg { width: 16px; height: 16px; fill: var(--ds-accent); }
+  .brand__name { font-family: var(--ds-title-family); font-weight: var(--ds-title-weight); font-size: 1.375rem; letter-spacing: var(--ds-title-tracking); line-height: 1; }
+  .brand__dot { color: var(--ds-accent-text); }
+  .nav__menu { order: 3; width: 100%; }
+  .nav__links { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2.4vw, 32px); font-size: var(--ds-body-sm-size); }
+  .nav__actions { display: flex; align-items: center; gap: 8px; }
+  .nav__login { display: none; }
+  @media (min-width: 520px) { .nav__login { display: inline-flex; } }
+  .nav--tight .nav__login, .nav--tighter .nav__actions { display: none; }
+  @media (max-width: 519px) { .nav__row { column-gap: 12px; } .ds-nav .brand__name { font-size: 1.125rem; } }
+  @media (min-width: 960px) {
+    .nav__menu { order: 0; width: auto; }
+  }
+
+  /* ---- Hero ---- */
+  .hero { overflow-x: clip; padding-block: clamp(40px, 5.5vw, 76px) clamp(72px, 9vw, 120px); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(48px, 7vw, 64px); }
+  @media (min-width: 960px) {
+    .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 5vw, 80px); }
+  }
+  /* Display type that runs past three lines in half the container (the script
+     measures it) takes the full width; lead, actions and the visual share the
+     row below, so the fold still shows the title, the accent and the cards. */
+  @media (min-width: 960px) {
+    .hero--wide .hero__copy { display: contents; }
+    .hero--wide .hero__grid { grid-template-rows: repeat(5, auto) 1fr; row-gap: 0; align-items: start; }
+    .hero--wide .hero__kicker, .hero--wide .hero__title { grid-column: 1 / -1; }
+    .hero--wide :is(.hero__lead, .hero__actions, .hero__note) { grid-column: 1; }
+    .hero--wide .visual { grid-column: 2; grid-row: 3 / -1; margin-top: 26px; }
+  }
+  /* Desktop: the hero fills the first fold (the picker thumbnail), centred. */
+  @media (min-width: 960px) and (min-height: 700px) {
+    .hero { display: grid; align-items: center; min-height: calc(100svh - 88px); padding-block: 40px 56px; }
+  }
+  .hero__kicker { justify-self: start; }
+  .hero__title { margin-top: 26px; overflow-wrap: break-word; }
+  .hero__lead { margin-top: 26px; max-width: 34em; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: 34px; }
+  /* A wide tracked label wraps in two even lines instead of pushing the column past a phone screen. */
+  .hero__actions .ds-btn { max-width: 100%; white-space: normal; text-align: center; text-wrap: balance; }
+  .hero__note { margin-top: 16px; color: var(--ds-text-muted); }
+
+  .visual { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 18px; padding-block: 4% 2%; }
+  .visual__backdrop {
+    position: absolute;
+    inset: -4% -3% -6% -8%;
+    background-image:
+      linear-gradient(var(--ds-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--ds-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: -1px -1px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 62% at 58% 46%, #000 32%, transparent 76%);
+    mask-image: radial-gradient(ellipse 70% 62% at 58% 46%, #000 32%, transparent 76%);
+    pointer-events: none;
+  }
+  /* Glass needs something behind it to read as glass: two discs in the system's
+     colours, only for the translucent materials. */
+  .visual__shape { position: absolute; display: none; border-radius: 50%; pointer-events: none; }
+  :is([data-mw-material="glass"], [data-mw-material="liquid-glass"]) .visual__shape { display: block; }
+  .visual__shape--a { top: -2%; right: -3%; width: 44%; aspect-ratio: 1; background: var(--ds-accent); }
+  .visual__shape--b { bottom: 4%; left: 6%; width: 30%; aspect-ratio: 1; background: var(--ds-data-1); }
+
+  .panel { z-index: 1; padding: clamp(16px, var(--ds-space-gap), 28px); }
+  .panel--main { flex: none; width: 91%; margin-left: 9%; }
+  /* The two small cards take the width of their text, so a line never breaks
+     inside them: side by side when both fit, the note steps down under the
+     goal when they do not. */
+  .panel--goal { flex: none; width: max-content; max-width: 100%; margin-top: -56px; z-index: 2; display: flex; align-items: center; gap: 16px; }
+  .panel--note { flex: none; width: max-content; max-width: 100%; margin: 22px 0 0 auto; z-index: 2; display: flex; align-items: center; gap: 14px; }
+  @media (max-width: 599px) {
+    .panel--main { width: 100%; margin-left: 0; }
+    .panel--goal { margin-top: -28px; }
+    .panel--note { margin-top: 12px; }
+  }
+  /* Wide title: the visual starts below it, so the two small cards share one
+     line on the bottom edge of the main card instead of stepping down. When
+     they do not fit the column, the goal card overflows to the left (unsafe
+     end), into the free space under the actions. From 1200 px: below it the
+     copy column runs too long for that space. Elsewhere the wrapper is
+     transparent. */
+  .visual__cards { display: contents; }
+  @media (min-width: 1200px) {
+    .hero--wide .visual__cards { display: grid; flex: 0 0 100%; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 18px; margin-top: -56px; z-index: 2; }
+    .hero--wide .panel--goal { justify-self: unsafe end; max-width: none; margin: 0; }
+    .hero--wide .panel--note { max-width: none; margin: 0; }
+  }
+  .panel__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .panel__kpi {
+    margin-top: 18px;
+    font-family: var(--ds-display-family);
+    font-weight: var(--ds-display-weight);
+    font-style: var(--ds-display-style);
+    letter-spacing: var(--ds-display-tracking);
+    font-size: clamp(2.25rem, 1.5rem + 2.2vw, 3.25rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .panel__kpi small { font-size: .5em; letter-spacing: 0; margin-right: .2em; }
+  .panel__delta { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+  .panel__delta svg { width: 16px; height: 16px; fill: none; stroke: var(--ds-success); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .spark { width: 100%; height: auto; margin-top: 18px; overflow: visible; }
+  .spark__grid line { stroke: var(--ds-line); stroke-width: 1; }
+  .spark__area { fill: rgb(var(--ds-data-1-rgb) / .14); }
+  .spark__line { fill: none; stroke: var(--ds-data-1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .spark__proj { fill: none; stroke: var(--ds-data-1); stroke-width: 2.5; stroke-dasharray: 1 7; stroke-linecap: round; }
+  .spark__dot { fill: var(--ds-accent); stroke: var(--ds-surface); stroke-width: 3; }
+  .goal__ring { flex: none; width: 64px; height: 64px; rotate: -90deg; }
+  .goal__ring circle { fill: none; stroke-width: 7; }
+  .goal__track { stroke: var(--ds-line); }
+  .goal__arc { stroke: var(--ds-data-3); stroke-dasharray: 72 100; stroke-linecap: round; }
+  .goal__value { font-family: var(--ds-title-family); font-weight: var(--ds-title-weight); font-size: 1.625rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .note__icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(var(--ds-success-rgb) / .14); }
+  .note__icon svg { width: 22px; height: 22px; fill: none; stroke: var(--ds-success); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .note__title { font-weight: var(--ds-label-weight); line-height: 1.3; }
+
+  /* ---- Features ---- */
+  .features { display: grid; gap: var(--ds-space-gap); }
+  @media (min-width: 900px) { .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .feature { display: grid; align-content: start; gap: 14px; }
+  .feature__icon { width: 30px; height: 30px; margin-bottom: 14px; fill: none; stroke: var(--ds-accent-text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- Results: the BarChart primitive, coloured by the bridge ---- */
+  .results { display: grid; gap: clamp(40px, 6vw, 72px); }
+  @media (min-width: 960px) { .results { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: end; } }
+  .results__copy { display: grid; gap: 18px; }
+  .kpi { display: grid; gap: 6px; margin-top: 18px; }
+  .kpi__value {
+    font-family: var(--ds-display-family);
+    font-weight: var(--ds-display-weight);
+    font-style: var(--ds-display-style);
+    letter-spacing: var(--ds-display-tracking);
+    font-size: clamp(3rem, 2rem + 3.6vw, 5rem);
+    line-height: 1;
+    color: var(--ds-accent-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .chart {
+    --mw-barchart-h: clamp(200px, 22vw, 300px);
+    --mw-barchart-thick: min(56px, 64%);
+    --mw-barchart-gap: clamp(6px, 1.6vw, 18px);
+  }
+  .chart figcaption { margin-bottom: 20px; color: var(--ds-text-muted); }
+  .chart .mw-barchart__label {
+    font-size: var(--ds-label-size);
+    font-weight: var(--ds-label-weight);
+    letter-spacing: var(--ds-label-tracking);
+    text-transform: var(--ds-label-case);
+    color: var(--ds-text-muted);
+  }
+  .chart .mw-barchart__value {
+    font-family: var(--ds-mono-family, var(--ds-label-family));
+    font-weight: var(--ds-mono-weight, var(--ds-label-weight));
+    font-size: .9375rem;
+  }
+  .chart .mw-barchart__item--now { --mw-barchart-fill: var(--ds-accent); }
+
+  /* ---- Pricing ---- */
+  .plans { display: grid; gap: var(--ds-space-gap); max-width: 920px; }
+  @media (min-width: 760px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .plan { display: flex; flex-direction: column; gap: 22px; }
+  .plan--featured { outline: 2px solid var(--ds-accent); outline-offset: 0; }
+  .plan__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .plan__price { display: flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; }
+  .plan__value {
+    font-family: var(--ds-display-family);
+    font-weight: var(--ds-display-weight);
+    font-style: var(--ds-display-style);
+    letter-spacing: var(--ds-display-tracking);
+    font-size: clamp(2.75rem, 2rem + 2.4vw, 3.75rem);
+    line-height: 1;
+  }
+  .plan__currency { align-self: flex-start; margin: .35em .3em 0 0; font-weight: var(--ds-label-weight); }
+  .plan__list { display: grid; gap: 12px; }
+  .plan__list li { display: flex; gap: 12px; align-items: flex-start; }
+  .plan__list svg { flex: none; width: 20px; height: 20px; margin-top: .15em; fill: none; stroke: var(--ds-accent-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .plan .ds-btn { margin-top: auto; width: 100%; }
+  .plans__note { margin-top: 24px; color: var(--ds-text-muted); }
+
+  /* ---- Testimonial ---- */
+  .quote { max-width: 54rem; }
+  .quote__mark { display: block; height: .62em; margin-bottom: 8px; font-family: var(--ds-display-family); font-weight: var(--ds-display-weight); font-size: clamp(5rem, 4rem + 4vw, 8rem); line-height: 1; color: var(--ds-accent-text); }
+  .quote blockquote p {
+    font-family: var(--ds-headline-family);
+    font-weight: var(--ds-headline-weight);
+    font-style: var(--ds-headline-style);
+    letter-spacing: var(--ds-headline-tracking);
+    text-transform: var(--ds-headline-case);
+    font-size: clamp(1.5rem, 1.05rem + 1.7vw, 2.375rem);
+    line-height: 1.22;
+    text-wrap: pretty;
+  }
+  [data-mw-em="italic"] .quote__mark { font-style: italic; }
+  .quote figcaption { display: grid; gap: 4px; margin-top: 28px; }
+
+  /* ---- FAQ ---- */
+  .faq { max-width: 54rem; border-top: var(--ds-border-width) solid var(--ds-line); }
+  .faq details { border-bottom: var(--ds-border-width) solid var(--ds-line); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding-block: 18px; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq__icon { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transition: rotate var(--ds-dur-hover) var(--ds-ease-out); }
+  .faq details[open] .faq__icon { rotate: 45deg; }
+  .faq details p { max-width: 42rem; padding-bottom: 26px; color: var(--ds-text-muted); }
+
+  /* ---- Final call: one band in the accent ---- */
+  .band { background: var(--ds-accent); color: var(--ds-on-accent); --ds-focus: var(--ds-on-accent); }
+  .band__inner { display: grid; gap: 26px; justify-items: start; max-width: 46rem; }
+  .band .ds-btn { --_bg: var(--ds-background); --_fg: var(--ds-text); --_border: 0; }
+
+  /* ---- Footer ---- */
+  .rule-before-footer { margin-top: clamp(56px, 7vw, 88px); }
+  .footer { padding-block: clamp(48px, 6vw, 72px) 40px; }
+  .footer__grid { display: grid; gap: 40px; }
+  @media (min-width: 760px) { .footer__grid { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); } }
+  .footer__about { display: grid; gap: 12px; align-content: start; }
+  .footer h2 { margin-bottom: 8px; }
+  .footer__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ds-text-muted); text-decoration: none; }
+  .footer__links a:hover { color: var(--ds-text); text-decoration: underline; text-underline-offset: .25em; }
+  .footer__legal { margin-top: 48px; padding-top: 24px; border-top: var(--ds-border-width) solid var(--ds-line); color: var(--ds-text-muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq__icon { transition: none; }
+  }
+</style>
+</head>
+<body class="ds-page">
+<header class="ds-nav">
+  <div class="ds-container nav__row">
+    <a class="brand" href="#topo" aria-label="Masterpiece Web Studio, início">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><g transform="rotate(-12 8 8)"><rect x="1.25" y="1.25" width="5.5" height="5.5" rx="1"/><rect x="9.25" y="1.25" width="5.5" height="5.5" rx="1"/><rect x="1.25" y="9.25" width="5.5" height="5.5" rx="1"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1"/></g></svg>
+      <span class="brand__name">masterpiece<span class="brand__dot">.</span></span>
+    </a>
+    <nav class="nav__menu" aria-label="Principal">
+      <ul class="nav__links" role="list">
+        <li><a class="ds-nav__link" href="#produto">Produto</a></li>
+        <li><a class="ds-nav__link" href="#resultados">Resultados</a></li>
+        <li><a class="ds-nav__link" href="#precos">Preços</a></li>
+        <li><a class="ds-nav__link" href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <a class="ds-btn ds-btn--ghost nav__login" href="#entrar">Entrar</a>
+      <a class="ds-btn" href="#precos">Começar grátis</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero ds-hero" id="topo">
+    <div class="ds-motif ds-motif--hero" aria-hidden="true"></div>
+    <div class="ds-container hero__grid">
+      <div class="hero__copy">
+        <p class="ds-badge hero__kicker">Novo: previsão de caixa para 90 dias</p>
+        <h1 class="ds-display hero__title">Seu negócio, visto com <em class="ds-em">clareza</em>.</h1>
+        <p class="ds-lead hero__lead">O Masterpiece junta caixa, metas e vendas num painel só, que se atualiza sozinho. Você decide a semana em dez minutos, com os números na mão.</p>
+        <div class="hero__actions">
+          <a class="ds-btn" href="#precos">Começar grátis por 14 dias <span class="ds-btn__arrow" aria-hidden="true">→</span></a>
+          <a class="ds-btn ds-btn--secondary" href="#produto">Ver como funciona</a>
+        </div>
+        <p class="ds-small hero__note">Sem cartão de crédito. Cancele quando quiser.</p>
+      </div>
+
+      <div class="visual ds-visual" role="img" aria-label="Painel do Masterpiece: caixa projetado de R$ 84.210 em junho, 18% acima de maio, 72% da meta do trimestre e um pagamento de R$ 3.400 recebido há 2 minutos">
+        <div class="ds-motif ds-motif--visual" aria-hidden="true"></div>
+        <div class="visual__backdrop ds-visual__backdrop"></div>
+        <span class="visual__shape visual__shape--a ds-visual__shape ds-visual__shape--a"></span>
+        <span class="visual__shape visual__shape--b ds-visual__shape ds-visual__shape--b"></span>
+        <div class="ds-card panel panel--main">
+          <div class="panel__head"><span class="ds-label ds-muted">Caixa projetado</span><span class="ds-badge">Junho</span></div>
+          <p class="panel__kpi"><small>R$</small>84.210</p>
+          <p class="ds-small panel__delta"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>18% acima de maio</p>
+          <svg class="spark" viewBox="0 0 400 128">
+            <g class="spark__grid"><line x1="0" y1="24" x2="400" y2="24"/><line x1="0" y1="72" x2="400" y2="72"/><line x1="0" y1="120" x2="400" y2="120"/></g>
+            <path class="spark__area" d="M0 98C20 96 32 90 52 90S84 94 104 92 136 76 156 72 188 62 208 60 240 46 260 42V120H0Z"/>
+            <path class="spark__line" d="M0 98C20 96 32 90 52 90S84 94 104 92 136 76 156 72 188 62 208 60 240 46 260 42"/>
+            <path class="spark__proj" d="M260 42C292 36 334 28 398 16"/>
+            <circle class="spark__dot" cx="260" cy="42" r="7"/>
+          </svg>
+        </div>
+        <div class="visual__cards">
+        <div class="ds-card panel panel--goal">
+          <svg class="goal__ring" viewBox="0 0 64 64"><circle class="goal__track" cx="32" cy="32" r="27"/><circle class="goal__arc" cx="32" cy="32" r="27" pathLength="100"/></svg>
+          <div><p class="goal__value">72%</p><p class="ds-small ds-muted">da meta do trimestre</p></div>
+        </div>
+        <div class="ds-card panel panel--note">
+          <span class="note__icon"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg></span>
+          <div><p class="note__title">Pagamento recebido</p><p class="ds-small ds-muted">R$ 3.400 · há 2 min</p></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="ds-rule" aria-hidden="true">
+
+  <section class="ds-section" id="produto" aria-labelledby="produto-titulo">
+    <div class="ds-motif ds-motif--cards" aria-hidden="true"></div>
+    <div class="ds-container">
+      <header class="section-head">
+        <p class="ds-label eyebrow">Por que o Masterpiece</p>
+        <h2 class="ds-headline" id="produto-titulo">Três hábitos que o painel cria por você</h2>
+      </header>
+      <ul class="features" role="list">
+        <li class="ds-card feature">
+          <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M16 13.5h5M6.5 7l9-3.5 1.4 3.5"/></svg>
+          <p class="ds-label ds-muted">01</p>
+          <h3 class="ds-title">Caixa que se explica</h3>
+          <p class="ds-muted">Cada entrada e saída ganha uma categoria sozinha. Você vê para onde vai o dinheiro antes de o mês acabar.</p>
+        </li>
+        <li class="ds-card feature">
+          <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>
+          <p class="ds-label ds-muted">02</p>
+          <h3 class="ds-title">Metas que viram rotina</h3>
+          <p class="ds-muted">Defina a meta do trimestre e acompanhe o avanço semana a semana, com um aviso quando o ritmo cair.</p>
+        </li>
+        <li class="ds-card feature">
+          <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c0-3.4 2.8-6.2 6.2-6.2s6.2 2.8 6.2 6.2M15.8 4.7a3.4 3.4 0 0 1 0 6.6M18 14.4c2 .9 3.2 2.9 3.2 5.6"/></svg>
+          <p class="ds-label ds-muted">03</p>
+          <h3 class="ds-title">Equipe na mesma página</h3>
+          <p class="ds-muted">Vendas, financeiro e operação olham os mesmos números. Acabou a planilha que só uma pessoa entende.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ds-section" id="resultados" aria-labelledby="resultados-titulo">
+    <div class="ds-container results">
+      <div class="results__copy">
+        <p class="ds-label eyebrow">Resultados</p>
+        <h2 class="ds-headline" id="resultados-titulo">Quem usa o Masterpiece termina o mês com mais caixa</h2>
+        <p class="ds-lead">Saldo médio no último dia de cada mês dos negócios que começaram a usar o painel em janeiro.</p>
+        <div class="kpi">
+          <p class="kpi__value">+156%</p>
+          <p class="ds-small ds-muted">de saldo entre janeiro e junho</p>
+        </div>
+      </div>
+      <figure class="mw-barchart mw-barchart--column chart">
+        <figcaption class="ds-small">Saldo médio no fim do mês, em milhares de reais</figcaption>
+        <ol class="mw-barchart__list">
+          <li class="mw-barchart__item" data-mw-value="18"><span class="mw-barchart__label">jan</span><span class="mw-barchart__value">18</span></li>
+          <li class="mw-barchart__item" data-mw-value="24"><span class="mw-barchart__label">fev</span><span class="mw-barchart__value">24</span></li>
+          <li class="mw-barchart__item" data-mw-value="22"><span class="mw-barchart__label">mar</span><span class="mw-barchart__value">22</span></li>
+          <li class="mw-barchart__item" data-mw-value="31"><span class="mw-barchart__label">abr</span><span class="mw-barchart__value">31</span></li>
+          <li class="mw-barchart__item" data-mw-value="38"><span class="mw-barchart__label">mai</span><span class="mw-barchart__value">38</span></li>
+          <li class="mw-barchart__item mw-barchart__item--now" data-mw-value="46"><span class="mw-barchart__label">jun</span><span class="mw-barchart__value">46</span></li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ds-section" id="precos" aria-labelledby="precos-titulo">
+    <div class="ds-container">
+      <header class="section-head">
+        <p class="ds-label eyebrow">Preços</p>
+        <h2 class="ds-headline" id="precos-titulo">Dois planos, sem letra miúda</h2>
+      </header>
+      <div class="plans">
+        <article class="ds-card plan" aria-labelledby="plano-essencial">
+          <div class="plan__head"><h3 class="ds-title" id="plano-essencial">Essencial</h3></div>
+          <p class="plan__desc ds-muted">Para quem está organizando o caixa agora.</p>
+          <p class="plan__price"><span class="sr-only">R$ 49,90 por mês</span><span class="plan__currency" aria-hidden="true">R$</span><span class="plan__value" aria-hidden="true">49</span><span class="plan__period ds-muted" aria-hidden="true">,90/mês</span></p>
+          <ul class="plan__list" role="list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Painel de caixa e metas</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Até duas pessoas</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Importação de extratos</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Suporte por e-mail</li>
+          </ul>
+          <a class="ds-btn ds-btn--secondary" href="#comecar">Assinar o Essencial</a>
+        </article>
+        <article class="ds-card plan plan--featured" aria-labelledby="plano-completo">
+          <div class="plan__head"><h3 class="ds-title" id="plano-completo">Completo</h3><span class="ds-badge">Mais escolhido</span></div>
+          <p class="plan__desc ds-muted">Para equipes que decidem juntas toda semana.</p>
+          <p class="plan__price"><span class="sr-only">R$ 129,90 por mês</span><span class="plan__currency" aria-hidden="true">R$</span><span class="plan__value" aria-hidden="true">129</span><span class="plan__period ds-muted" aria-hidden="true">,90/mês</span></p>
+          <ul class="plan__list" role="list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Tudo do Essencial</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Pessoas ilimitadas</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Previsão de caixa para 90 dias</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7.2"/></svg>Suporte por chat em horário comercial</li>
+          </ul>
+          <a class="ds-btn" href="#comecar">Assinar o Completo <span class="ds-btn__arrow" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="ds-small plans__note">Preços em reais. Catorze dias grátis em qualquer plano.</p>
+    </div>
+  </section>
+
+  <section class="ds-section" aria-label="Depoimento">
+    <div class="ds-container">
+      <figure class="quote">
+        <span class="quote__mark" aria-hidden="true">“</span>
+        <blockquote><p>Eu fechava o mês no susto. Hoje sei na segunda-feira se a semana vai fechar no azul, e a equipe inteira sabe também.</p></blockquote>
+        <figcaption><span class="ds-label">Marina Albuquerque</span><span class="ds-small ds-muted">Sócia de três confeitarias em Recife</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ds-section" id="duvidas" aria-labelledby="duvidas-titulo">
+    <div class="ds-container">
+      <header class="section-head">
+        <p class="ds-label eyebrow">Dúvidas</p>
+        <h2 class="ds-headline" id="duvidas-titulo">Perguntas que todo mundo faz</h2>
+      </header>
+      <div class="faq">
+        <details open>
+          <summary><span class="ds-title">Preciso trocar de banco ou de sistema?</span><svg class="faq__icon" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16"/></svg></summary>
+          <p>Não. O Masterpiece lê os extratos do seu banco e as vendas do sistema que você já usa. Nada muda na rotina, só a clareza.</p>
+        </details>
+        <details>
+          <summary><span class="ds-title">Meus dados ficam seguros?</span><svg class="faq__icon" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16"/></svg></summary>
+          <p>Os dados ficam criptografados e só quem você convida acessa o painel. Você pode exportar tudo e apagar a conta quando quiser.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section band ds-band" id="comecar" aria-labelledby="comecar-titulo">
+    <div class="ds-motif ds-motif--band" aria-hidden="true"></div>
+    <div class="ds-container">
+      <div class="band__inner">
+        <h2 class="ds-headline" id="comecar-titulo">Comece a semana com os números na mão</h2>
+        <p>Catorze dias grátis, sem cartão. Ligar o primeiro extrato leva cinco minutos.</p>
+        <a class="ds-btn" href="#topo">Criar minha conta <span class="ds-btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<hr class="ds-rule rule-before-footer" aria-hidden="true">
+
+<footer class="footer">
+  <div class="ds-container">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="brand" href="#topo" aria-label="Masterpiece Web Studio, início">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><g transform="rotate(-12 8 8)"><rect x="1.25" y="1.25" width="5.5" height="5.5" rx="1"/><rect x="9.25" y="1.25" width="5.5" height="5.5" rx="1"/><rect x="1.25" y="9.25" width="5.5" height="5.5" rx="1"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1"/></g></svg>
+          <span class="brand__name">masterpiece<span class="brand__dot">.</span></span>
+        </a>
+        <p class="ds-small ds-muted">Clareza para pequenos e médios negócios.</p>
+      </div>
+      <nav class="footer__links" aria-label="Produto">
+        <h2 class="ds-label">Produto</h2>
+        <ul role="list"><li><a href="#produto">Recursos</a></li><li><a href="#precos">Preços</a></li><li><a href="#resultados">Resultados</a></li></ul>
+      </nav>
+      <nav class="footer__links" aria-label="Empresa">
+        <h2 class="ds-label">Empresa</h2>
+        <ul role="list"><li><a href="#sobre">Sobre nós</a></li><li><a href="#carreiras">Carreiras</a></li><li><a href="#contato">Contato</a></li></ul>
+      </nav>
+      <nav class="footer__links" aria-label="Ajuda">
+        <h2 class="ds-label">Ajuda</h2>
+        <ul role="list"><li><a href="#duvidas">Dúvidas</a></li><li><a href="#status">Status</a></li><li><a href="#privacidade">Privacidade</a></li></ul>
+      </nav>
+    </div>
+    <p class="ds-small footer__legal">© 2026 Masterpiece Web Studio. Página de referência <span data-ds-name>do sistema Papel &amp; Tinta</span>, com um produto de exemplo.</p>
+  </div>
+</footer>
+
+<script>window.MasterpieceSpecimenIndex={"systems":[{"id":"airbnb","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap","motif":"airbnb/motif.css","name":{"pt-BR":"Airbnb"},"fonts":[{"family":"Figtree","weights":[400,600,700],"italic":[]}]},{"id":"airtable","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&display=swap","motif":"airtable/motif.css","name":{"pt-BR":"Airtable"},"fonts":[{"family":"Archivo","weights":[400,500],"italic":[]}]},{"id":"al-jazeera","collection":"brand","material":"flat","mode":"light","altMode":"dark","emphasis":"underline","fontsHref":"https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap","motif":"al-jazeera/motif.css","name":{"pt-BR":"Al Jazeera"},"fonts":[{"family":"Roboto","weights":[400,700],"italic":[]}]},{"id":"anos-70","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Shrikhand:wght@400&family=Rubik:wght@400;500;700&display=swap","motif":"anos-70/motif.css","name":{"pt-BR":"Anos 70"},"fonts":[{"family":"Shrikhand","weights":[400],"italic":[]},{"family":"Rubik","weights":[400,500,700],"italic":[]}]},{"id":"apple","collection":"brand","material":"flat","mode":"light","altMode":"dark","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap","motif":"apple/motif.css","name":{"pt-BR":"Apple"},"fonts":[{"family":"Inter Tight","weights":[600],"italic":[]},{"family":"Inter","weights":[400,600],"italic":[]}]},{"id":"arena","collection":"style","material":"flat","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Barlow:wght@400;600&display=swap","motif":"arena/motif.css","name":{"pt-BR":"Arena"},"fonts":[{"family":"Barlow Condensed","weights":[800],"italic":[800]},{"family":"Barlow","weights":[400,600],"italic":[]}]},{"id":"atelier","collection":"style","material":"paper","mode":"light","altMode":null,"emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=DM+Sans:wght@400;600&family=DM+Mono:wght@500&display=swap","motif":"atelier/motif.css","name":{"pt-BR":"Atelier"},"fonts":[{"family":"Playfair Display","weights":[400],"italic":[400]},{"family":"DM Sans","weights":[400,600],"italic":[]},{"family":"DM Mono","weights":[500],"italic":[]}]},{"id":"aurora","collection":"style","material":"liquid-glass","mode":"dark","altMode":null,"emphasis":"gradient","fontsHref":"https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600&display=swap","motif":"aurora/motif.css","name":{"pt-BR":"Aurora"},"fonts":[{"family":"Urbanist","weights":[400,600],"italic":[]}]},{"id":"azulejo","collection":"style","material":"paper","mode":"light","altMode":"dark","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Gilda+Display:wght@400&family=Mulish:wght@400;700&display=swap","motif":"azulejo/motif.css","name":{"pt-BR":"Azulejo"},"fonts":[{"family":"Gilda Display","weights":[400],"italic":[]},{"family":"Mulish","weights":[400,700],"italic":[]}]},{"id":"bento","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap","motif":"bento/motif.css","name":{"pt-BR":"Bento"},"fonts":[{"family":"Figtree","weights":[400,600,700],"italic":[]}]},{"id":"binance","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Sans:wght@500&display=swap","motif":"binance/motif.css","name":{"pt-BR":"Binance"},"fonts":[{"family":"Sora","weights":[400,600,700],"italic":[]},{"family":"IBM Plex Sans","weights":[500],"italic":[]}]},{"id":"blueprint","collection":"style","material":"flat","mode":"dark","altMode":"light","emphasis":"underline","fontsHref":"https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&family=Chivo+Mono:wght@400;500&display=swap","motif":"blueprint/motif.css","name":{"pt-BR":"Blueprint"},"fonts":[{"family":"Chivo","weights":[400,700],"italic":[]},{"family":"Chivo Mono","weights":[400,500],"italic":[]}]},{"id":"bmw-m","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;700&display=swap","motif":"bmw-m/motif.css","name":{"pt-BR":"BMW M"},"fonts":[{"family":"Manrope","weights":[300,400,700],"italic":[]}]},{"id":"bossa","collection":"style","material":"paper","mode":"light","altMode":"dark","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap","motif":"bossa/motif.css","name":{"pt-BR":"Bossa"},"fonts":[{"family":"Jost","weights":[400,500,600],"italic":[]}]},{"id":"bugatti","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400&family=EB+Garamond:wght@400&family=IBM+Plex+Mono:wght@400&display=swap","motif":"bugatti/motif.css","name":{"pt-BR":"Bugatti"},"fonts":[{"family":"Saira Condensed","weights":[400],"italic":[]},{"family":"EB Garamond","weights":[400],"italic":[]},{"family":"IBM Plex Mono","weights":[400],"italic":[]}]},{"id":"caderno","collection":"style","material":"paper","mode":"light","altMode":null,"emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;600;700&display=swap","motif":"caderno/motif.css","name":{"pt-BR":"Caderno"},"fonts":[{"family":"Caveat","weights":[500,700],"italic":[]},{"family":"Figtree","weights":[400,600,700],"italic":[]}]},{"id":"cafe","collection":"style","material":"paper","mode":"light","altMode":"dark","emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital,wght@0,400;1,400&family=DM+Sans:wght@400;600&family=DM+Mono:wght@400&display=swap","motif":"cafe/motif.css","name":{"pt-BR":"Café"},"fonts":[{"family":"DM Serif Display","weights":[400],"italic":[400]},{"family":"DM Sans","weights":[400,600],"italic":[]},{"family":"DM Mono","weights":[400],"italic":[]}]},{"id":"cal","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Cal+Sans:wght@400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap","motif":"cal/motif.css","name":{"pt-BR":"Cal.com"},"fonts":[{"family":"Cal Sans","weights":[400],"italic":[]},{"family":"Inter","weights":[400,500,600],"italic":[]},{"family":"JetBrains Mono","weights":[400],"italic":[]}]},{"id":"carbono","collection":"style","material":"flat","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@300;400;600&family=Overpass+Mono:wght@400&display=swap","motif":"carbono/motif.css","name":{"pt-BR":"Carbono"},"fonts":[{"family":"Sofia Sans","weights":[300,400,600],"italic":[]},{"family":"Overpass Mono","weights":[400],"italic":[]}]},{"id":"champagne","collection":"style","material":"glass","mode":"light","altMode":null,"emphasis":"gradient","fontsHref":"https://fonts.googleapis.com/css2?family=Italiana:wght@400&family=Lato:wght@400;700&display=swap","motif":"champagne/motif.css","name":{"pt-BR":"Champagne"},"fonts":[{"family":"Italiana","weights":[400],"italic":[]},{"family":"Lato","weights":[400,700],"italic":[]}]},{"id":"cinema","collection":"style","material":"flat","mode":"dark","altMode":null,"emphasis":"outline","fontsHref":"https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&family=Inter:wght@400;600&display=swap","motif":"cinema/motif.css","name":{"pt-BR":"Cinema"},"fonts":[{"family":"Bebas Neue","weights":[400],"italic":[]},{"family":"Inter","weights":[400,600],"italic":[]}]},{"id":"claude","collection":"brand","material":"flat","mode":"light","altMode":"dark","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap","motif":"claude/motif.css","name":{"pt-BR":"Claude"},"fonts":[{"family":"Source Serif 4","weights":[400],"italic":[]},{"family":"DM Sans","weights":[400,500],"italic":[]},{"family":"JetBrains Mono","weights":[400],"italic":[]}]},{"id":"clay","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Rubik:wght@500&family=Inter:wght@400;600&display=swap","motif":"clay/motif.css","name":{"pt-BR":"Clay"},"fonts":[{"family":"Rubik","weights":[500],"italic":[]},{"family":"Inter","weights":[400,600],"italic":[]}]},{"id":"clickhouse","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap","motif":null,"name":{"pt-BR":"ClickHouse"},"fonts":[{"family":"Inter","weights":[400,600,700],"italic":[]},{"family":"JetBrains Mono","weights":[400],"italic":[]}]},{"id":"clinica","collection":"style","material":"flat","mode":"light","altMode":null,"emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap","motif":"clinica/motif.css","name":{"pt-BR":"Clínica"},"fonts":[{"family":"Lexend","weights":[500,600],"italic":[]},{"family":"Atkinson Hyperlegible Next","weights":[400,700],"italic":[]}]},{"id":"cofre","collection":"style","material":"flat","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Geologica:wght@400;600&family=Martian+Mono:wght@400;500&display=swap","motif":"cofre/motif.css","name":{"pt-BR":"Cofre"},"fonts":[{"family":"Geologica","weights":[400,600],"italic":[]},{"family":"Martian Mono","weights":[400,500],"italic":[]}]},{"id":"cohere","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400&family=Inter+Tight:wght@400;500&family=Space+Mono:wght@400&display=swap","motif":"cohere/motif.css","name":{"pt-BR":"Cohere"},"fonts":[{"family":"Space Grotesk","weights":[400],"italic":[]},{"family":"Inter Tight","weights":[400,500],"italic":[]},{"family":"Space Mono","weights":[400],"italic":[]}]},{"id":"coinbase","collection":"brand","material":"flat","mode":"light","altMode":"dark","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=DM+Mono:wght@500&display=swap","motif":"coinbase/motif.css","name":{"pt-BR":"Coinbase"},"fonts":[{"family":"DM Sans","weights":[400,600],"italic":[]},{"family":"DM Mono","weights":[500],"italic":[]}]},{"id":"concreto","collection":"style","material":"brutal","mode":"light","altMode":"dark","emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&family=Work+Sans:wght@400;600&family=Martian+Mono:wght@400&display=swap","motif":"concreto/motif.css","name":{"pt-BR":"Concreto"},"fonts":[{"family":"Big Shoulders Stencil Display","weights":[800],"italic":[]},{"family":"Work Sans","weights":[400,600],"italic":[]},{"family":"Martian Mono","weights":[400],"italic":[]}]},{"id":"confete","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"underline","fontsHref":"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap","motif":"confete/motif.css","name":{"pt-BR":"Confete"},"fonts":[{"family":"Bricolage Grotesque","weights":[400,600,800],"italic":[]}]},{"id":"console","collection":"style","material":"cell","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Geist:wght@400;500&display=swap","motif":"console/motif.css","name":{"pt-BR":"Console"},"fonts":[{"family":"Azeret Mono","weights":[400,600],"italic":[]},{"family":"Geist","weights":[400,500],"italic":[]}]},{"id":"conta-clara","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap","motif":"conta-clara/motif.css","name":{"pt-BR":"Conta Clara"},"fonts":[{"family":"Onest","weights":[400,600,700],"italic":[]}]},{"id":"cordel","collection":"style","material":"paper","mode":"light","altMode":null,"emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Alfa+Slab+One:wght@400&family=Zilla+Slab:ital,wght@0,400;0,600;1,400&display=swap","motif":"cordel/motif.css","name":{"pt-BR":"Cordel"},"fonts":[{"family":"Alfa Slab One","weights":[400],"italic":[]},{"family":"Zilla Slab","weights":[400,600],"italic":[400]}]},{"id":"cru","collection":"style","material":"brutal","mode":"light","altMode":"dark","emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=Courier+Prime:wght@400&display=swap","motif":"cru/motif.css","name":{"pt-BR":"Cru"},"fonts":[{"family":"Libre Baskerville","weights":[400,700],"italic":[400,700]},{"family":"Courier Prime","weights":[400],"italic":[]}]},{"id":"cursor","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500&family=JetBrains+Mono:wght@400&display=swap","motif":"cursor/motif.css","name":{"pt-BR":"Cursor"},"fonts":[{"family":"Libre Franklin","weights":[400,500],"italic":[]},{"family":"JetBrains Mono","weights":[400],"italic":[]}]},{"id":"dji","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap","motif":"dji/motif.css","name":{"pt-BR":"DJI"},"fonts":[{"family":"Open Sans","weights":[400,600],"italic":[]}]},{"id":"eclipse","collection":"style","material":"glass","mode":"dark","altMode":null,"emphasis":"glow","fontsHref":"https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Albert+Sans:wght@400;500&display=swap","motif":"eclipse/motif.css","name":{"pt-BR":"Eclipse"},"fonts":[{"family":"Syne","weights":[700,800],"italic":[]},{"family":"Albert Sans","weights":[400,500],"italic":[]}]},{"id":"elevenlabs","collection":"brand","material":"flat","mode":"light","altMode":"dark","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Newsreader:wght@300&family=Inter:wght@400;500;600&display=swap","motif":"elevenlabs/motif.css","name":{"pt-BR":"ElevenLabs"},"fonts":[{"family":"Newsreader","weights":[300],"italic":[]},{"family":"Inter","weights":[400,500,600],"italic":[]}]},{"id":"ensaio","collection":"style","material":"paper","mode":"light","altMode":"dark","emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap","motif":"ensaio/motif.css","name":{"pt-BR":"Ensaio"},"fonts":[{"family":"Newsreader","weights":[400,500,600],"italic":[400,500]}]},{"id":"expo","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap","motif":"expo/motif.css","name":{"pt-BR":"Expo"},"fonts":[{"family":"Inter","weights":[400,500,600],"italic":[]},{"family":"JetBrains Mono","weights":[400],"italic":[]}]},{"id":"ferrari","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap","motif":"ferrari/motif.css","name":{"pt-BR":"Ferrari"},"fonts":[{"family":"Instrument Sans","weights":[400,500,700],"italic":[]}]},{"id":"figma","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;700&family=Geist+Mono:wght@400&display=swap","motif":"figma/motif.css","name":{"pt-BR":"Figma"},"fonts":[{"family":"Albert Sans","weights":[300,400,500,700],"italic":[]},{"family":"Geist Mono","weights":[400],"italic":[]}]},{"id":"floresta","collection":"style","material":"flat","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Young+Serif:wght@400&family=Work+Sans:wght@400;600&display=swap","motif":"floresta/motif.css","name":{"pt-BR":"Floresta"},"fonts":[{"family":"Young Serif","weights":[400],"italic":[]},{"family":"Work Sans","weights":[400,600],"italic":[]}]},{"id":"fosforo","collection":"style","material":"cell","mode":"dark","altMode":null,"emphasis":"glow","fontsHref":"https://fonts.googleapis.com/css2?family=VT323:wght@400&family=Fira+Mono:wght@400;500&display=swap","motif":"fosforo/motif.css","name":{"pt-BR":"Fósforo"},"fonts":[{"family":"VT323","weights":[400],"italic":[]},{"family":"Fira Mono","weights":[400,500],"italic":[]}]},{"id":"framer","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Figtree:wght@500&family=Inter:wght@400;500&display=swap","motif":"framer/motif.css","name":{"pt-BR":"Framer"},"fonts":[{"family":"Figtree","weights":[500],"italic":[]},{"family":"Inter","weights":[400,500],"italic":[]}]},{"id":"galeria","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400;500&display=swap","motif":"galeria/motif.css","name":{"pt-BR":"Galeria"},"fonts":[{"family":"Instrument Serif","weights":[400],"italic":[400]},{"family":"Instrument Sans","weights":[400,500],"italic":[]}]},{"id":"geometrico","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"underline","fontsHref":"https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap","motif":"geometrico/motif.css","name":{"pt-BR":"Geométrico"},"fonts":[{"family":"Outfit","weights":[400,600,800],"italic":[]}]},{"id":"giz-de-cera","collection":"style","material":"paper","mode":"light","altMode":"dark","emphasis":"underline","fontsHref":"https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Andika:wght@400;700&display=swap","motif":"giz-de-cera/motif.css","name":{"pt-BR":"Giz de Cera"},"fonts":[{"family":"Sniglet","weights":[400,800],"italic":[]},{"family":"Andika","weights":[400,700],"italic":[]}]},{"id":"grade-suica","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap","motif":"grade-suica/motif.css","name":{"pt-BR":"Grade Suíça"},"fonts":[{"family":"Archivo","weights":[400,600,700],"italic":[]}]},{"id":"grand-hotel","collection":"style","material":"flat","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Poiret+One:wght@400&family=Josefin+Sans:wght@400;600&display=swap","motif":"grand-hotel/motif.css","name":{"pt-BR":"Grand Hotel"},"fonts":[{"family":"Poiret One","weights":[400],"italic":[]},{"family":"Josefin Sans","weights":[400,600],"italic":[]}]},{"id":"hashicorp","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap","motif":"hashicorp/motif.css","name":{"pt-BR":"HashiCorp"},"fonts":[{"family":"Plus Jakarta Sans","weights":[500,600,700],"italic":[]}]},{"id":"ibm","collection":"brand","material":"flat","mode":"light","altMode":"dark","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400&display=swap","motif":"ibm/motif.css","name":{"pt-BR":"IBM"},"fonts":[{"family":"IBM Plex Sans","weights":[300,400,600],"italic":[]},{"family":"IBM Plex Mono","weights":[400],"italic":[]}]},{"id":"institucional","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;1,600&family=Source+Sans+3:wght@400;600&display=swap","motif":"institucional/motif.css","name":{"pt-BR":"Institucional"},"fonts":[{"family":"Source Serif 4","weights":[600],"italic":[600]},{"family":"Source Sans 3","weights":[400,600],"italic":[]}]},{"id":"intercom","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap","motif":"intercom/motif.css","name":{"pt-BR":"Intercom"},"fonts":[{"family":"Rethink Sans","weights":[400,500],"italic":[]},{"family":"JetBrains Mono","weights":[400],"italic":[]}]},{"id":"ipe","collection":"style","material":"paper","mode":"light","altMode":"dark","emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:wght@400&family=Rethink+Sans:wght@400;600&display=swap","motif":"ipe/motif.css","name":{"pt-BR":"Ipê"},"fonts":[{"family":"Hedvig Letters Serif","weights":[400],"italic":[]},{"family":"Rethink Sans","weights":[400,600],"italic":[]}]},{"id":"jornal","collection":"style","material":"paper","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Libre+Caslon+Display:wght@400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;700&display=swap","motif":"jornal/motif.css","name":{"pt-BR":"Jornal"},"fonts":[{"family":"Libre Caslon Display","weights":[400],"italic":[]},{"family":"Libre Caslon Text","weights":[400,700],"italic":[400]},{"family":"Libre Franklin","weights":[400,700],"italic":[]}]},{"id":"juridico","collection":"style","material":"paper","mode":"light","altMode":"dark","emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Public+Sans:wght@400;600&display=swap","motif":"juridico/motif.css","name":{"pt-BR":"Jurídico"},"fonts":[{"family":"EB Garamond","weights":[500],"italic":[500]},{"family":"Public Sans","weights":[400,600],"italic":[]}]},{"id":"kraken","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap","motif":null,"name":{"pt-BR":"Kraken"},"fonts":[{"family":"IBM Plex Sans","weights":[400,600,700],"italic":[]}]},{"id":"lamborghini","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500&display=swap","motif":"lamborghini/motif.css","name":{"pt-BR":"Lamborghini"},"fonts":[{"family":"Chakra Petch","weights":[400,500],"italic":[]}]},{"id":"linear","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap","motif":"linear/motif.css","name":{"pt-BR":"Linear"},"fonts":[{"family":"Inter","weights":[400,500,600],"italic":[]},{"family":"JetBrains Mono","weights":[400],"italic":[]}]},{"id":"linho","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Fragment+Mono:wght@400&display=swap","motif":"linho/motif.css","name":{"pt-BR":"Linho"},"fonts":[{"family":"Albert Sans","weights":[400,500,600],"italic":[]},{"family":"Fragment Mono","weights":[400],"italic":[]}]},{"id":"lovable","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap","motif":"lovable/motif.css","name":{"pt-BR":"Lovable"},"fonts":[{"family":"Figtree","weights":[400,600],"italic":[]}]},{"id":"maison","collection":"style","material":"paper","mode":"light","altMode":"dark","emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Tenor+Sans:wght@400&display=swap","motif":"maison/motif.css","name":{"pt-BR":"Maison"},"fonts":[{"family":"Cormorant Garamond","weights":[300,500],"italic":[300]},{"family":"Tenor Sans","weights":[400],"italic":[]}]},{"id":"malha","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap","motif":"malha/motif.css","name":{"pt-BR":"Malha"},"fonts":[{"family":"Inter Tight","weights":[300,500],"italic":[]},{"family":"Inter","weights":[400,600],"italic":[]}]},{"id":"massinha","collection":"style","material":"clay","mode":"light","altMode":null,"emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap","motif":"massinha/motif.css","name":{"pt-BR":"Massinha"},"fonts":[{"family":"Fredoka","weights":[500,600],"italic":[]},{"family":"Nunito","weights":[400,700],"italic":[]}]},{"id":"mercado","collection":"style","material":"flat","mode":"dark","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap","motif":"mercado/motif.css","name":{"pt-BR":"Mercado"},"fonts":[{"family":"Fira Sans Condensed","weights":[400,500,700],"italic":[]},{"family":"Fira Code","weights":[400,500],"italic":[]}]},{"id":"mercury","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&display=swap","motif":"mercury/motif.css","name":{"pt-BR":"Mercury"},"fonts":[{"family":"Albert Sans","weights":[400,500],"italic":[]}]},{"id":"meta","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap","motif":"meta/motif.css","name":{"pt-BR":"Meta"},"fonts":[{"family":"Plus Jakarta Sans","weights":[400,500,700],"italic":[]}]},{"id":"mintlify","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400&display=swap","motif":"mintlify/motif.css","name":{"pt-BR":"Mintlify"},"fonts":[{"family":"Inter","weights":[400,500,600],"italic":[]},{"family":"Geist Mono","weights":[400],"italic":[]}]},{"id":"miro","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap","motif":"miro/motif.css","name":{"pt-BR":"Miro"},"fonts":[{"family":"Onest","weights":[400,500],"italic":[]}]},{"id":"mistral","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap","motif":"mistral/motif.css","name":{"pt-BR":"Mistral AI"},"fonts":[{"family":"Instrument Serif","weights":[400],"italic":[]},{"family":"Inter","weights":[400,500,600],"italic":[]},{"family":"JetBrains Mono","weights":[400],"italic":[]}]},{"id":"mongodb","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Source+Code+Pro:wght@400&display=swap","motif":"mongodb/motif.css","name":{"pt-BR":"MongoDB"},"fonts":[{"family":"Figtree","weights":[400,500,600],"italic":[]},{"family":"Source Code Pro","weights":[400],"italic":[]}]},{"id":"monolito","collection":"style","material":"flat","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=Martian+Mono:wght@400&display=swap","motif":"monolito/motif.css","name":{"pt-BR":"Monolito"},"fonts":[{"family":"Host Grotesk","weights":[400,500,600],"italic":[]},{"family":"Martian Mono","weights":[400],"italic":[]}]},{"id":"neo-brutal","collection":"style","material":"brutal","mode":"light","altMode":"dark","emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&display=swap","motif":"neo-brutal/motif.css","name":{"pt-BR":"Neo-Brutal"},"fonts":[{"family":"Space Grotesk","weights":[400,700],"italic":[]},{"family":"Space Mono","weights":[400,700],"italic":[]}]},{"id":"neon-noir","collection":"style","material":"brutal","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Share+Tech+Mono:wght@400&display=swap","motif":"neon-noir/motif.css","name":{"pt-BR":"Neon Noir"},"fonts":[{"family":"Chakra Petch","weights":[400,600,700],"italic":[]},{"family":"Share Tech Mono","weights":[400],"italic":[]}]},{"id":"nike","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Anton:wght@400&family=Instrument+Sans:wght@400;500&display=swap","motif":"nike/motif.css","name":{"pt-BR":"Nike"},"fonts":[{"family":"Anton","weights":[400],"italic":[]},{"family":"Instrument Sans","weights":[400,500],"italic":[]}]},{"id":"noir-dourado","collection":"style","material":"flat","mode":"dark","altMode":"light","emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Montserrat:wght@400;500&display=swap","motif":"noir-dourado/motif.css","name":{"pt-BR":"Noir Dourado"},"fonts":[{"family":"Bodoni Moda","weights":[500],"italic":[500]},{"family":"Montserrat","weights":[400,500],"italic":[]}]},{"id":"nordico","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"underline","fontsHref":"https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap","motif":"nordico/motif.css","name":{"pt-BR":"Nórdico"},"fonts":[{"family":"Manrope","weights":[400,600],"italic":[]},{"family":"IBM Plex Mono","weights":[400],"italic":[]}]},{"id":"notion","collection":"brand","material":"flat","mode":"light","altMode":"dark","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap","motif":"notion/motif.css","name":{"pt-BR":"Notion"},"fonts":[{"family":"Inter","weights":[400,500,600],"italic":[]}]},{"id":"nvidia","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap","motif":"nvidia/motif.css","name":{"pt-BR":"NVIDIA"},"fonts":[{"family":"Archivo","weights":[400,700],"italic":[]}]},{"id":"ollama","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Nunito:wght@500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap","motif":"ollama/motif.css","name":{"pt-BR":"Ollama"},"fonts":[{"family":"Nunito","weights":[500],"italic":[]},{"family":"Inter","weights":[400,500],"italic":[]},{"family":"JetBrains Mono","weights":[400],"italic":[]}]},{"id":"oura","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;1,300&family=Hanken+Grotesk:wght@400;600&display=swap","motif":"oura/motif.css","name":{"pt-BR":"Oura"},"fonts":[{"family":"Newsreader","weights":[300],"italic":[300]},{"family":"Hanken Grotesk","weights":[400,600],"italic":[]}]},{"id":"papel-e-tinta","collection":"style","material":"paper","mode":"light","altMode":"dark","emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,600&family=Hanken+Grotesk:wght@400;600&family=JetBrains+Mono:wght@500&display=swap","motif":"papel-e-tinta/motif.css","name":{"pt-BR":"Papel & Tinta"},"fonts":[{"family":"Fraunces","weights":[600],"italic":[600]},{"family":"Hanken Grotesk","weights":[400,600],"italic":[]},{"family":"JetBrains Mono","weights":[500],"italic":[]}]},{"id":"pinterest","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap","motif":"pinterest/motif.css","name":{"pt-BR":"Pinterest"},"fonts":[{"family":"Plus Jakarta Sans","weights":[400,600,700],"italic":[]}]},{"id":"pixel","collection":"style","material":"brutal","mode":"dark","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Sometype+Mono:wght@400;700&display=swap","motif":"pixel/motif.css","name":{"pt-BR":"Pixel"},"fonts":[{"family":"Pixelify Sans","weights":[400,700],"italic":[]},{"family":"Sometype Mono","weights":[400,700],"italic":[]}]},{"id":"playstation","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;700&display=swap","motif":"playstation/motif.css","name":{"pt-BR":"PlayStation"},"fonts":[{"family":"Source Sans 3","weights":[300,400,700],"italic":[]}]},{"id":"posthog","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Code+Pro:wght@500&display=swap","motif":"posthog/motif.css","name":{"pt-BR":"PostHog"},"fonts":[{"family":"IBM Plex Sans","weights":[400,600,700],"italic":[]},{"family":"Source Code Pro","weights":[500],"italic":[]}]},{"id":"precisao","collection":"style","material":"flat","mode":"dark","altMode":"light","emphasis":"underline","fontsHref":"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap","motif":"precisao/motif.css","name":{"pt-BR":"Precisão"},"fonts":[{"family":"Inter","weights":[400,500,600],"italic":[]},{"family":"JetBrains Mono","weights":[400],"italic":[]}]},{"id":"raycast","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap","motif":"raycast/motif.css","name":{"pt-BR":"Raycast"},"fonts":[{"family":"Inter","weights":[400,500,600],"italic":[]}]},{"id":"recreio","collection":"style","material":"flat","mode":"light","altMode":null,"emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Quicksand:wght@500;700&display=swap","motif":"recreio/motif.css","name":{"pt-BR":"Recreio"},"fonts":[{"family":"Baloo 2","weights":[700,800],"italic":[]},{"family":"Quicksand","weights":[500,700],"italic":[]}]},{"id":"relevo","collection":"style","material":"relief","mode":"light","altMode":"dark","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&display=swap","motif":"relevo/motif.css","name":{"pt-BR":"Relevo"},"fonts":[{"family":"Nunito Sans","weights":[400,600,800],"italic":[]}]},{"id":"renault","collection":"brand","material":"flat","mode":"light","altMode":"dark","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@400;600;700&display=swap","motif":"renault/motif.css","name":{"pt-BR":"Renault"},"fonts":[{"family":"Sofia Sans Semi Condensed","weights":[400,600,700],"italic":[]}]},{"id":"replicate","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Geist:wght@400;600&family=JetBrains+Mono:wght@400&display=swap","motif":"replicate/motif.css","name":{"pt-BR":"Replicate"},"fonts":[{"family":"Bricolage Grotesque","weights":[700],"italic":[]},{"family":"Geist","weights":[400,600],"italic":[]},{"family":"JetBrains Mono","weights":[400],"italic":[]}]},{"id":"resend","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Inter:wght@400;500&family=Geist+Mono:wght@400&display=swap","motif":"resend/motif.css","name":{"pt-BR":"Resend"},"fonts":[{"family":"Playfair Display","weights":[400],"italic":[]},{"family":"Inter","weights":[400,500],"italic":[]},{"family":"Geist Mono","weights":[400],"italic":[]}]},{"id":"revista-pop","collection":"style","material":"flat","mode":"light","altMode":"dark","emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Anton:wght@400&family=Epilogue:wght@400;600;800&display=swap","motif":"revista-pop/motif.css","name":{"pt-BR":"Revista Pop"},"fonts":[{"family":"Anton","weights":[400],"italic":[]},{"family":"Epilogue","weights":[400,600,800],"italic":[]}]},{"id":"revolut","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Manrope:wght@500&family=Inter:wght@400;600&display=swap","motif":"revolut/motif.css","name":{"pt-BR":"Revolut"},"fonts":[{"family":"Manrope","weights":[500],"italic":[]},{"family":"Inter","weights":[400,600],"italic":[]}]},{"id":"riso","collection":"style","material":"paper","mode":"light","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,700;1,400&family=Spline+Sans+Mono:wght@500&display=swap","motif":"riso/motif.css","name":{"pt-BR":"Riso"},"fonts":[{"family":"Familjen Grotesk","weights":[400,700],"italic":[400]},{"family":"Spline Sans Mono","weights":[500],"italic":[]}]},{"id":"rose","collection":"style","material":"flat","mode":"dark","altMode":"light","emphasis":"glow","fontsHref":"https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;600&display=swap","motif":"rose/motif.css","name":{"pt-BR":"Rosé"},"fonts":[{"family":"Spectral","weights":[300,400],"italic":[300]},{"family":"Inter","weights":[400,600],"italic":[]}]},{"id":"runway","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap","motif":"runway/motif.css","name":{"pt-BR":"Runway"},"fonts":[{"family":"DM Sans","weights":[400,600],"italic":[]}]},{"id":"salvia","collection":"style","material":"paper","mode":"light","altMode":"dark","emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Figtree:wght@400;600&display=swap","motif":"salvia/motif.css","name":{"pt-BR":"Sálvia"},"fonts":[{"family":"Lora","weights":[500],"italic":[500]},{"family":"Figtree","weights":[400,600],"italic":[]}]},{"id":"sanity","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap","motif":"sanity/motif.css","name":{"pt-BR":"Sanity"},"fonts":[{"family":"Space Grotesk","weights":[400,500],"italic":[]},{"family":"IBM Plex Mono","weights":[400,500],"italic":[]}]},{"id":"sentry","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Rubik:wght@400;500;700&display=swap","motif":"sentry/motif.css","name":{"pt-BR":"Sentry"},"fonts":[{"family":"Bricolage Grotesque","weights":[600,700],"italic":[]},{"family":"Rubik","weights":[400,500,700],"italic":[]}]},{"id":"shopify","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,500;1,300&family=Inter:wght@400;500&display=swap","motif":"shopify/motif.css","name":{"pt-BR":"Shopify"},"fonts":[{"family":"Archivo","weights":[300,500],"italic":[300]},{"family":"Inter","weights":[400,500],"italic":[]}]},{"id":"slack","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Lato:wght@400;700&display=swap","motif":"slack/motif.css","name":{"pt-BR":"Slack"},"fonts":[{"family":"Poppins","weights":[700],"italic":[]},{"family":"Lato","weights":[400,700],"italic":[]}]},{"id":"spacex","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Barlow:wght@400;700&display=swap","motif":"spacex/motif.css","name":{"pt-BR":"SpaceX"},"fonts":[{"family":"Barlow Semi Condensed","weights":[700],"italic":[]},{"family":"Barlow","weights":[400,700],"italic":[]}]},{"id":"spotify","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap","motif":"spotify/motif.css","name":{"pt-BR":"Spotify"},"fonts":[{"family":"DM Sans","weights":[400,700],"italic":[]}]},{"id":"starbucks","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600&display=swap","motif":"starbucks/motif.css","name":{"pt-BR":"Starbucks"},"fonts":[{"family":"Nunito Sans","weights":[400,600],"italic":[]}]},{"id":"stripe","collection":"brand","material":"flat","mode":"light","altMode":"dark","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Mona+Sans:wght@300;400&display=swap","motif":"stripe/motif.css","name":{"pt-BR":"Stripe"},"fonts":[{"family":"Mona Sans","weights":[300,400],"italic":[]}]},{"id":"supabase","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap","motif":"supabase/motif.css","name":{"pt-BR":"Supabase"},"fonts":[{"family":"Figtree","weights":[400,500],"italic":[]}]},{"id":"superhuman","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap","motif":"superhuman/motif.css","name":{"pt-BR":"Superhuman"},"fonts":[{"family":"Instrument Sans","weights":[400,500,600],"italic":[]}]},{"id":"synthwave","collection":"style","material":"flat","mode":"dark","altMode":null,"emphasis":"gradient","fontsHref":"https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Exo+2:ital,wght@0,400;0,600;1,600&display=swap","motif":"synthwave/motif.css","name":{"pt-BR":"Synthwave"},"fonts":[{"family":"Orbitron","weights":[800],"italic":[]},{"family":"Exo 2","weights":[400,600],"italic":[600]}]},{"id":"terracota","collection":"style","material":"paper","mode":"light","altMode":null,"emphasis":"underline","fontsHref":"https://fonts.googleapis.com/css2?family=Gloock:wght@400&family=Karla:ital,wght@0,400;0,700;1,400&display=swap","motif":"terracota/motif.css","name":{"pt-BR":"Terracota"},"fonts":[{"family":"Gloock","weights":[400],"italic":[]},{"family":"Karla","weights":[400,700],"italic":[400]}]},{"id":"tesla","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap","motif":"tesla/motif.css","name":{"pt-BR":"Tesla"},"fonts":[{"family":"Figtree","weights":[400,500],"italic":[]}]},{"id":"the-verge","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Anton:wght@400&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@700&display=swap","motif":"the-verge/motif.css","name":{"pt-BR":"The Verge"},"fonts":[{"family":"Anton","weights":[400],"italic":[]},{"family":"Space Grotesk","weights":[500,700],"italic":[]},{"family":"Space Mono","weights":[700],"italic":[]}]},{"id":"together-ai","collection":"brand","material":"flat","mode":"dark","altMode":"light","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=DM+Mono:wght@400;500&display=swap","motif":"together-ai/motif.css","name":{"pt-BR":"Together AI"},"fonts":[{"family":"Jost","weights":[400,500],"italic":[]},{"family":"DM Mono","weights":[400,500],"italic":[]}]},{"id":"toquio-noturno","collection":"style","material":"flat","mode":"dark","altMode":"light","emphasis":"glow","fontsHref":"https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;800&family=M+PLUS+1+Code:wght@400&display=swap","motif":"toquio-noturno/motif.css","name":{"pt-BR":"Tóquio Noturno"},"fonts":[{"family":"M PLUS 1","weights":[400,500,800],"italic":[]},{"family":"M PLUS 1 Code","weights":[400],"italic":[]}]},{"id":"tropicalia","collection":"style","material":"flat","mode":"light","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Bagel+Fat+One:wght@400&family=Be+Vietnam+Pro:wght@400;600&display=swap","motif":"tropicalia/motif.css","name":{"pt-BR":"Tropicália"},"fonts":[{"family":"Bagel Fat One","weights":[400],"italic":[]},{"family":"Be Vietnam Pro","weights":[400,600],"italic":[]}]},{"id":"uber","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap","motif":"uber/motif.css","name":{"pt-BR":"Uber"},"fonts":[{"family":"Manrope","weights":[400,500,700],"italic":[]}]},{"id":"vercel","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap","motif":"vercel/motif.css","name":{"pt-BR":"Vercel"},"fonts":[{"family":"Geist","weights":[400,500,600],"italic":[]},{"family":"Geist Mono","weights":[400],"italic":[]}]},{"id":"vidro","collection":"style","material":"glass","mode":"light","altMode":"dark","emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap","motif":"vidro/motif.css","name":{"pt-BR":"Vidro"},"fonts":[{"family":"Plus Jakarta Sans","weights":[400,600,800],"italic":[]}]},{"id":"warp","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=DM+Mono:wght@400&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap","motif":"warp/motif.css","name":{"pt-BR":"Warp"},"fonts":[{"family":"Inter Tight","weights":[400,500],"italic":[]},{"family":"DM Mono","weights":[400],"italic":[]},{"family":"Instrument Serif","weights":[400],"italic":[400]}]},{"id":"washi","collection":"style","material":"paper","mode":"light","altMode":null,"emphasis":"accent","fontsHref":"https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap","motif":"washi/motif.css","name":{"pt-BR":"Washi"},"fonts":[{"family":"Shippori Mincho","weights":[500,600],"italic":[]},{"family":"Zen Kaku Gothic New","weights":[400,500],"italic":[]}]},{"id":"webflow","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=Inconsolata:wght@400&display=swap","motif":"webflow/motif.css","name":{"pt-BR":"Webflow"},"fonts":[{"family":"Host Grotesk","weights":[400,500,600],"italic":[]},{"family":"Inconsolata","weights":[400],"italic":[]}]},{"id":"wired","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"italic","fontsHref":"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Source+Serif+4:wght@400&family=DM+Sans:wght@400;700&display=swap","motif":"wired/motif.css","name":{"pt-BR":"WIRED"},"fonts":[{"family":"Instrument Serif","weights":[400],"italic":[400]},{"family":"Source Serif 4","weights":[400],"italic":[]},{"family":"DM Sans","weights":[400,700],"italic":[]}]},{"id":"wise","collection":"brand","material":"flat","mode":"light","altMode":"dark","emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Inter+Tight:wght@900&family=Inter:wght@400;600&display=swap","motif":"wise/motif.css","name":{"pt-BR":"Wise"},"fonts":[{"family":"Inter Tight","weights":[900],"italic":[]},{"family":"Inter","weights":[400,600],"italic":[]}]},{"id":"x-ai","collection":"brand","material":"flat","mode":"dark","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Geist:wght@400&family=Geist+Mono:wght@400&display=swap","motif":"x-ai/motif.css","name":{"pt-BR":"xAI"},"fonts":[{"family":"Geist","weights":[400],"italic":[]},{"family":"Geist Mono","weights":[400],"italic":[]}]},{"id":"y2k-cromado","collection":"style","material":"liquid-glass","mode":"light","altMode":"dark","emphasis":"highlight","fontsHref":"https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600&display=swap","motif":"y2k-cromado/motif.css","name":{"pt-BR":"Y2K Cromado"},"fonts":[{"family":"Unbounded","weights":[500,800],"italic":[]},{"family":"Manrope","weights":[400,600],"italic":[]}]},{"id":"zapier","collection":"brand","material":"flat","mode":"light","altMode":null,"emphasis":"none","fontsHref":"https://fonts.googleapis.com/css2?family=Gabarito:wght@500&family=Inter:wght@400;600&display=swap","motif":"zapier/motif.css","name":{"pt-BR":"Zapier"},"fonts":[{"family":"Gabarito","weights":[500],"italic":[]},{"family":"Inter","weights":[400,600],"italic":[]}]}]};</script>
+<script src="bar-chart.bundle.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { BarChart } = window.MasterpieceSpecimenChart;
+
+  const html = document.documentElement;
+  const id = html.dataset.mwDs;
+  const query = new URLSearchParams(location.search);
+  const requested = query.get('mode');
+  // ?em=<style> previews another emphasis style on this system (development).
+  const EMPHASIS = ['italic', 'accent', 'highlight', 'underline', 'outline', 'glow', 'gradient', 'none'];
+  const forcedEm = EMPHASIS.includes(query.get('em')) ? query.get('em') : '';
+  // Ink and marks for a style the system did not choose, from roles that meet the
+  // build's bars (ink on page and marker, stroke and every stop at 4.5:1). Only
+  // injected under ?em=, and only when it differs from the system's own style.
+  const DEV_MARKS = {
+    accent: '--ds-em-color: var(--ds-accent-text);',
+    highlight: '--ds-em-color: var(--ds-text); --ds-em-mark: rgb(var(--ds-data-4-rgb) / .45);',
+    underline: '--ds-em-color: var(--ds-text); --ds-em-mark: var(--ds-accent);',
+    outline: '--ds-em-mark: var(--ds-text);',
+    glow: '--ds-em-color: var(--ds-accent-text); --ds-em-mark: rgb(var(--ds-accent-rgb) / .5);',
+    gradient: '--ds-em-color: var(--ds-accent-text); --ds-em-gradient: linear-gradient(90deg, var(--ds-accent-text), var(--ds-text));',
+    italic: '--ds-em-color: var(--ds-text);',
+    none: '',
+  };
+
+  const loaded = (link) => link.sheet ? Promise.resolve() : new Promise((done) => {
+    link.addEventListener('load', done, { once: true });
+    link.addEventListener('error', done, { once: true });
+  });
+
+  // Fonts, material and mode from index.json; resolves once every face is in.
+  // render.ts waits on window.specimenReady (or html[data-specimen]).
+  window.specimenReady = (async () => {
+    const index = window.MasterpieceSpecimenIndex;
+    const system = index.systems.find((s) => s.id === id);
+    if (!system) throw new Error(`"${id}" is not in index.json (run tools/build.ts)`);
+
+    html.dataset.mwMaterial = system.material;
+    const mode = requested && requested === system.altMode ? requested : system.mode;
+    html.dataset.mwMode = mode;
+    const em = forcedEm || system.emphasis || 'italic';
+    html.dataset.mwEm = em;
+    if (forcedEm && forcedEm !== system.emphasis) {
+      const dev = document.createElement('style');
+      dev.textContent = `[data-mw-ds][data-mw-em="${em}"], [data-mw-ds][data-mw-em="${em}"] [data-mw-mode] { ${DEV_MARKS[em]} }`;
+      document.head.appendChild(dev);
+    }
+    document.querySelector('meta[name="color-scheme"]').content = mode;
+    // A brand system borrows the look only: the page does not name the brand (verify-page.ts, brand_reference_clean).
+    const brand = system.collection === 'brand';
+    for (const el of document.querySelectorAll('[data-ds-name]')) el.textContent = brand ? 'de um estilo de marca' : `do sistema ${system.name['pt-BR']}`;
+    document.title = brand ? 'Masterpiece · página de referência' : `${system.name['pt-BR']} · Masterpiece`;
+
+    const sheets = [document.getElementById('ds-tokens')];
+    const add = (href) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+      sheets.push(link);
+    };
+    add(system.fontsHref);
+    // The system's signature motif, after ds-base.css so it can restyle the hooks.
+    if (system.motif) add(`../${system.motif}`);
+    await Promise.all(sheets.map(loaded));
+
+    await Promise.all(system.fonts.flatMap((f) => [
+      ...f.weights.map((w) => `${w} 1em "${f.family}"`),
+      ...f.italic.map((w) => `italic ${w} 1em "${f.family}"`),
+    ]).map((spec) => document.fonts.load(spec).catch(() => null)));
+    await document.fonts.ready;
+    return system;
+  })();
+
+  // Wide title when the display type runs past three lines beside the visual.
+  const hero = document.querySelector('.hero');
+  const title = hero.querySelector('.hero__title');
+  const visual = hero.querySelector('.visual');
+  // Brand and header buttons share one row. When a wide brand type does not fit,
+  // "Entrar" leaves first, then the header CTA (the hero repeats it right below).
+  const navRow = document.querySelector('.nav__row');
+  const navBrand = navRow.querySelector('.brand');
+  const navWraps = () => {
+    const bottom = navBrand.getBoundingClientRect().bottom - 4;
+    const rows = [navRow.querySelector('.nav__actions')];
+    if (innerWidth >= 960) rows.push(navRow.querySelector('.nav__menu'));
+    return rows.some((el) => el.offsetParent && el.getBoundingClientRect().top >= bottom);
+  };
+  const fitNav = () => {
+    navRow.classList.remove('nav--tight', 'nav--tighter');
+    if (navWraps()) navRow.classList.add('nav--tight');
+    if (navWraps()) navRow.classList.add('nav--tighter');
+  };
+  const fit = () => {
+    fitNav();
+    hero.classList.remove('hero--wide');
+    visual.style.zoom = '';
+    if (innerWidth < 960) return;
+    const line = parseFloat(getComputedStyle(title).lineHeight) || parseFloat(getComputedStyle(title).fontSize);
+    if (title.offsetHeight / line > 3.4) hero.classList.add('hero--wide');
+    // A very large wide title can still push the cards below the first fold:
+    // the visual is an illustration (role="img"), so it shrinks to fit, never below 80%.
+    if (!hero.classList.contains('hero--wide') || innerHeight < 700) return;
+    const over = visual.getBoundingClientRect().bottom + scrollY - (innerHeight - 16);
+    if (over > 0) visual.style.zoom = Math.max(0.8, 1 - over / visual.offsetHeight).toFixed(3);
+  };
+  let pending = 0;
+  addEventListener('resize', () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(fit); });
+
+  window.specimenReady
+    .then(() => { fit(); html.dataset.specimen = 'ready'; })
+    .catch((err) => { html.dataset.specimen = 'error'; console.error(err); })
+    .finally(() => { window.specimenChart = BarChart(document.querySelector('.chart')); });
+})();
+</script>
+<script>
+  // Inside the "Ver ao vivo" dialog of the library: Esc pressed here closes the dialog of the parent page.
+  if (window.parent !== window) addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') window.parent.postMessage({ type: 'mw-specimen-escape' }, '*');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* MongoDB: signature motif. The hero's atmospheric depth on the deep petrol
+   ground: a deep green-teal glow rising from the top right and a mid petrol
+   pool at the bottom left. In the light (documentation) mode the same places
+   take a faint mint wash. No leaf, nothing that resembles the symbol. */
+
+[data-mw-ds="mongodb"] .ds-motif--hero {
+  background:
+    radial-gradient(58% 72% at 88% 6%, rgb(0 104 74 / .62), rgb(0 104 74 / 0) 70%),
+    radial-gradient(44% 58% at 2% 100%, rgb(0 61 79 / .8), rgb(0 61 79 / 0) 72%);
+}
+[data-mw-ds="mongodb"][data-mw-mode="light"] .ds-motif--hero,
+[data-mw-ds="mongodb"] [data-mw-mode="light"] .ds-motif--hero {
+  background:
+    radial-gradient(58% 72% at 88% 6%, rgb(0 237 100 / .12), rgb(0 237 100 / 0) 70%),
+    radial-gradient(44% 58% at 2% 100%, rgb(227 252 239 / .9), rgb(227 252 239 / 0) 72%);
+}
+
+/* The final band: a thin petrol keyline at its top edge, as the green CTA
+   banners sit on the dark page. */
+[data-mw-ds="mongodb"] .ds-motif--band {
+  box-shadow: inset 0 1px 0 rgb(0 30 43 / .35);
+}

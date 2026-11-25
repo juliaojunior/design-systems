@@ -1,0 +1,64 @@
+/* BMW M: signature motif. The 4 px tricolour stripe (blue, blue, red, three
+   equal segments with hard stops) runs under the navigation, opens every
+   section divider and underlines the emphasised word of the hero. A carbon
+   fibre weave sits behind the hero visual. Buttons and navigation keep the
+   machined tracking. The stripe is a colour band, never drawn as a letter. */
+
+[data-mw-ds="bmw-m"] {
+  --m-stripe: linear-gradient(90deg, #0066B1 0 33.33%, #1C69D4 33.33% 66.66%, #E22718 66.66% 100%);
+}
+
+/* Under the navigation, edge to edge. */
+[data-mw-ds="bmw-m"] .ds-nav { position: relative; }
+[data-mw-ds="bmw-m"] .ds-nav::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px 0;
+  height: 4px;
+  background: var(--m-stripe);
+  pointer-events: none;
+}
+
+/* Section divider: a hairline, opened by 96 px of stripe. */
+[data-mw-ds="bmw-m"] .ds-rule {
+  height: 4px;
+  border: 0;
+  background:
+    var(--m-stripe) left center / 96px 4px no-repeat,
+    linear-gradient(var(--ds-line), var(--ds-line)) left center / 100% 1px no-repeat;
+}
+
+/* The emphasised word of the hero: underlined by the stripe. */
+[data-mw-ds="bmw-m"] .ds-hero .ds-em {
+  background-image: var(--m-stripe);
+  background-repeat: no-repeat;
+  background-size: 100% .07em;
+  background-position: 0 100%;
+  padding-bottom: .06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Carbon fibre weave behind the visual, fading at the edges. */
+[data-mw-ds="bmw-m"] .ds-visual__backdrop {
+  background-image: repeating-conic-gradient(#1F1F1F 0 25%, #121212 0 50%);
+  background-size: 10px 10px;
+  background-position: 0 0;
+  -webkit-mask-image: radial-gradient(ellipse 66% 60% at 58% 48%, #000 30%, transparent 78%);
+          mask-image: radial-gradient(ellipse 66% 60% at 58% 48%, #000 30%, transparent 78%);
+}
+
+/* Machined capitals on buttons; the outline fills white on hover. */
+[data-mw-ds="bmw-m"] .ds-btn {
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+[data-mw-ds="bmw-m"] .ds-nav .ds-nav__link { font-weight: 400; }
+@media (hover: hover) {
+  [data-mw-ds="bmw-m"] .ds-btn:not(.ds-btn--ghost):not(.ds-btn--secondary):hover {
+    --_bg: var(--ds-text);
+    --_fg: var(--ds-background);
+    translate: none;
+    box-shadow: none;
+  }
+}

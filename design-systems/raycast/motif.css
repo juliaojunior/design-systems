@@ -1,0 +1,31 @@
+/* Raycast: signature motif. Three diagonal red stripes, from #FF5757 to the
+   deep #A1131A, softened like a motion blur, at the top of the hero behind the
+   product. Used once per page. The whole page runs Inter with ss03 (the
+   single-storey g) and keeps no grid behind the product. */
+
+[data-mw-ds="raycast"] .ds-page { font-feature-settings: "calt", "kern", "liga", "ss03"; }
+
+/* The stripes ride with the visual column, so they never sit under the copy:
+   three long soft bands crossing behind the product, fading out at both ends. */
+[data-mw-ds="raycast"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  top: -34%;
+  right: -30%;
+  width: 128%;
+  height: 112%;
+  background: linear-gradient(122deg,
+    transparent 22%, #ff5757 27%, transparent 32%,
+    transparent 37%, #e0403f 42%, transparent 47%,
+    transparent 52%, #a1131a 57%, transparent 62%);
+  filter: blur(10px);
+  opacity: .9;
+  -webkit-mask-image: radial-gradient(70% 62% at 74% 30%, #000 40%, transparent 100%);
+          mask-image: radial-gradient(70% 62% at 74% 30%, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+
+[data-mw-ds="raycast"] .ds-visual__backdrop { display: none; }
+
+/* Hero product panels take the 16 px corner of the command palette. */
+[data-mw-ds="raycast"] .ds-visual .ds-card { border-radius: var(--ds-radius-xl); }

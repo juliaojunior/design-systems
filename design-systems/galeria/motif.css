@@ -1,0 +1,68 @@
+/* Galeria: signature motif. The white cube: a picture light hangs over the
+   work in the hero and throws a warm pool on the wall; the floor shows at the
+   bottom of the room under a 1 px skirting line; the item that carries a badge
+   gets the cobalt dot beside it, as a sold work does in a gallery. Sections are
+   separated by air and a short hairline, never by a full rule. */
+
+[data-mw-ds="galeria"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+  background:
+    linear-gradient(var(--ds-line), var(--ds-line)) 0 94% / 100% 1px no-repeat,
+    linear-gradient(180deg, rgb(var(--ds-surface-rgb) / .0), var(--ds-surface) 60%) 0 100% / 100% 6% no-repeat;
+}
+@media (min-width: 960px) {
+  /* The warm pool of light on the wall behind the work. */
+  [data-mw-ds="galeria"] :has(> .ds-motif):has(.ds-display) > .ds-motif::before {
+    content: "";
+    position: absolute;
+    top: 9%;
+    bottom: 8%;
+    left: calc(50% + 2%);
+    right: max(var(--ds-space-gutter), calc((100% - var(--ds-space-container)) / 2));
+    background: radial-gradient(ellipse 58% 78% at 50% 0%, rgb(255 222 168 / .5), rgb(255 232 196 / .24) 42%, transparent 76%);
+  }
+  /* The lamp: a short dark bar on a thin arm, centred over the work. */
+  [data-mw-ds="galeria"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(50% + 2% + (100% - 2 * max(var(--ds-space-gutter), (100% - var(--ds-space-container)) / 2)) / 4 - 100px);
+    width: 200px;
+    height: calc(9% + 8px);
+    background:
+      linear-gradient(var(--ds-line-strong), var(--ds-line-strong)) 50% 0 / 1px calc(100% - 8px) no-repeat,
+      linear-gradient(var(--ds-text), var(--ds-text)) 50% 100% / 200px 8px no-repeat;
+    border-radius: 0 0 4px 4px;
+  }
+  [data-mw-ds="galeria"][data-mw-mode="dark"] :has(> .ds-motif):has(.ds-display) > .ds-motif::before {
+    background: radial-gradient(ellipse 62% 70% at 50% 0%, rgb(255 240 214 / .13), rgb(255 240 214 / .05) 42%, transparent 76%);
+  }
+  [data-mw-ds="galeria"][data-mw-mode="dark"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after {
+    background:
+      linear-gradient(var(--ds-line-strong), var(--ds-line-strong)) 50% 0 / 1px calc(100% - 8px) no-repeat,
+      linear-gradient(var(--ds-line-strong), var(--ds-line-strong)) 50% 100% / 200px 8px no-repeat;
+  }
+}
+
+/* The cobalt dot: beside the card that carries a badge (the chosen item). */
+[data-mw-ds="galeria"] .ds-card:has(.ds-badge)::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 2px;
+  right: -26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ds-accent);
+  pointer-events: none;
+}
+@media (max-width: 599px) {
+  [data-mw-ds="galeria"] .ds-card:has(.ds-badge)::after { top: -22px; right: 0; }
+}
+
+/* A short hairline at the left of the container: air between rooms. */
+[data-mw-ds="galeria"] .ds-rule {
+  border-top: 0;
+  height: 1px;
+  background: linear-gradient(var(--ds-text), var(--ds-text)) 0 0 / 48px 1px no-repeat;
+}

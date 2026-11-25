@@ -1,0 +1,5 @@
+/* Ollama: signature motif. Almost nothing, on purpose: the page is one white
+   sheet, so the checkered backdrop behind the product goes away and the
+   divider stays a plain 1 px hairline. The pill geometry lives in the tokens. */
+
+[data-mw-ds="ollama"] .ds-visual__backdrop { display: none; }

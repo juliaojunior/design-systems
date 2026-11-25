@@ -1,0 +1,72 @@
+/* Arena: signature motif. The stadium at night: a floodlight from the top
+   right, court lines and one wide volt band slanted at −8° behind the hero's
+   visual, chamfered corners (45°, 14 px) on every card, a slanted volt mark
+   on the divider and lane stripes in the call to action. Text columns stay
+   on the plain dark field. */
+
+[data-mw-ds="arena"] {
+  --ar-chamfer: 14px;
+  --ar-light: rgb(255 255 255 / .09);
+  --ar-volt: #C8FF2E;
+}
+[data-mw-ds="arena"][data-mw-mode="light"] { --ar-light: rgb(255 255 255 / 0); }
+
+/* Hero: floodlight, two court lines and the volt band, on the visual half. */
+[data-mw-ds="arena"] .ds-motif--hero {
+  background: radial-gradient(60% 70% at 92% -10%, var(--ar-light), transparent 70%);
+}
+[data-mw-ds="arena"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 50%;
+  background:
+    linear-gradient(172deg, transparent 0 58%, var(--ar-volt) 58% 67%, transparent 67%),
+    linear-gradient(172deg, transparent 0 30%, var(--ds-line-strong) 30% calc(30% + 2px), transparent calc(30% + 2px)),
+    linear-gradient(172deg, transparent 0 82%, var(--ds-line-strong) 82% calc(82% + 2px), transparent calc(82% + 2px));
+  /* the band starts with a cut parallel to the chamfers, not a vertical edge */
+  -webkit-mask-image: linear-gradient(98deg, transparent 0 7%, #000 7%);
+  mask-image: linear-gradient(98deg, transparent 0 7%, #000 7%);
+}
+@media (max-width: 959px) {
+  [data-mw-ds="arena"] .ds-motif--hero::before { inset: 52% 0 0 0; }
+}
+
+/* Cards: the chamfer. Two corner triangles in the page colour, each with the
+   card's edge drawn along the cut, over the top-right and bottom-left corners. */
+[data-mw-ds="arena"] .ds-card::before,
+[data-mw-ds="arena"] .ds-card::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--ar-chamfer) + 1px);
+  height: calc(var(--ar-chamfer) + 1px);
+  pointer-events: none;
+}
+[data-mw-ds="arena"] .ds-card::before {
+  top: -1px;
+  right: -1px;
+  background: linear-gradient(to bottom left, var(--ds-background) calc(50% - 1px), var(--ds-line-strong) calc(50% - 1px) calc(50% + .5px), transparent calc(50% + .5px));
+}
+[data-mw-ds="arena"] .ds-card::after {
+  bottom: -1px;
+  left: -1px;
+  background: linear-gradient(to top right, var(--ds-background) calc(50% - 1px), var(--ds-line-strong) calc(50% - 1px) calc(50% + .5px), transparent calc(50% + .5px));
+}
+
+/* Divider: a 2 px line that starts with a slanted volt bar. */
+[data-mw-ds="arena"] .ds-rule {
+  height: 8px;
+  border: 0;
+  background:
+    linear-gradient(105deg, transparent 0 6px, var(--ds-accent) 6px calc(100% - 6px), transparent calc(100% - 6px)) 0 0 / 132px 8px no-repeat,
+    linear-gradient(var(--ds-line-strong), var(--ds-line-strong)) 0 3px / 100% 2px no-repeat;
+}
+
+/* Call to action (volt): black lane stripes at −8° on the right half. */
+[data-mw-ds="arena"] .ds-motif--band {
+  background: repeating-linear-gradient(172deg, transparent 0 22px, var(--ds-on-accent) 22px 30px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 58%, #000 72%);
+  mask-image: linear-gradient(90deg, transparent 58%, #000 72%);
+}
+@media (max-width: 959px) {
+  [data-mw-ds="arena"] .ds-motif--band { display: none; }
+}

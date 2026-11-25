@@ -1,0 +1,66 @@
+/* Cal.com: signature motif. The scheduling product on show: in the hero the
+   panels become white product windows (hairline and soft shadow, drawn by
+   the card's free ::before layer), and a month grid sits behind them with
+   the chosen day in near black and two open days in blue. */
+
+[data-mw-ds="cal"] .ds-hero .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid #E5E7EB;
+  border-radius: inherit;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 4px 12px rgb(0 0 0 / .08);
+  pointer-events: none;
+}
+
+/* The month grid: 7 × 5 cells in #F3F4F6, 5 px white gutters drawn on top,
+   one selected day and two open ones. Gutters first, then the marked days,
+   then the cell fill. */
+[data-mw-ds="cal"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: -5%;
+  width: min(300px, 56%);
+  aspect-ratio: 7 / 5.6;
+  box-sizing: border-box;
+  padding: 16px 13px 13px 16px;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  background-image:
+    linear-gradient(90deg, #FFFFFF 0 5px, transparent 5px),
+    linear-gradient(#FFFFFF 0 5px, transparent 5px),
+    linear-gradient(#111111, #111111),
+    linear-gradient(rgb(59 130 246 / .22), rgb(59 130 246 / .22)),
+    linear-gradient(rgb(59 130 246 / .22), rgb(59 130 246 / .22)),
+    linear-gradient(#F3F4F6, #F3F4F6),
+    linear-gradient(#FFFFFF, #FFFFFF);
+  background-size:
+    calc(100% / 7) 100%,
+    100% calc(100% / 5),
+    calc(100% / 7) calc(100% / 5),
+    calc(100% / 7) calc(100% / 5),
+    calc(100% / 7) calc(100% / 5),
+    100% 100%,
+    100% 100%;
+  background-position:
+    0 0,
+    0 0,
+    calc(100% * 1 / 6) calc(100% * 1 / 4),
+    calc(100% * 2 / 6) calc(100% * 0 / 4),
+    calc(100% * 0 / 6) calc(100% * 2 / 4),
+    0 0,
+    0 0;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-origin: content-box, content-box, content-box, content-box, content-box, content-box, padding-box;
+  background-clip: content-box, content-box, content-box, content-box, content-box, content-box, padding-box;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 4px 12px rgb(0 0 0 / .08);
+}
+
+[data-mw-ds="cal"] .ds-visual__backdrop { display: none; }
+
+@media (max-width: 599px) {
+  [data-mw-ds="cal"] .ds-motif--visual::before { top: -6%; left: -2%; width: 62%; }
+}

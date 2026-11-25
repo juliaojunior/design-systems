@@ -1,0 +1,103 @@
+/* Precisão: signature motif. A graduated scale, as engraved on an instrument:
+   a graduated bezel sits behind the hero's visual (a tick every 3°, a long
+   one every 15°, the orange pointer mark on the ring); every card carries a short scale along its top edge with its
+   own pointer, and the divider is the same scale. A faint light falls on the
+   page from above. */
+
+/* Page: light from above, only in the dark mode. */
+[data-mw-ds="precisao"] .ds-page::before {
+  background: radial-gradient(60% 46% at 50% -6%, rgb(255 255 255 / .05), transparent 72%);
+}
+[data-mw-ds="precisao"][data-mw-mode="light"] .ds-page::before { background: none; }
+
+/* Hero: a graduated bezel behind the visual, like the dial of an instrument:
+   a tick every 3°, a long one every 15°, and the orange pointer mark on the
+   ring. It stays right of the copy (masked from the middle of the hero). */
+[data-mw-ds="precisao"] .ds-motif--hero {
+  --_r: clamp(170px, 21vw, 300px);
+  --_x: 72%;
+  --_y: 50%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 47%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 47%, #000 55%);
+}
+[data-mw-ds="precisao"] .ds-motif--hero::before,
+[data-mw-ds="precisao"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--_x) - var(--_r));
+  top: calc(var(--_y) - var(--_r));
+  width: calc(2 * var(--_r));
+  height: calc(2 * var(--_r));
+  border-radius: 50%;
+}
+/* Short ticks every 3°, on a ring 12 px deep. */
+[data-mw-ds="precisao"] .ds-motif--hero::before {
+  background: repeating-conic-gradient(rgb(var(--ds-line-strong-rgb) / .75) 0 .35deg, transparent .35deg 3deg);
+  -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
+}
+/* Long ticks every 15°, the pointer mark at 58°, and a hairline ring inside. */
+[data-mw-ds="precisao"] .ds-motif--hero::after {
+  background:
+    conic-gradient(from 57deg, var(--ds-accent) 0 2.2deg, transparent 2.2deg),
+    repeating-conic-gradient(var(--ds-line-strong) 0 .45deg, transparent .45deg 15deg),
+    radial-gradient(closest-side, transparent calc(100% - 31px), var(--ds-line) calc(100% - 30px) calc(100% - 29px), transparent calc(100% - 28px));
+  -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - 31px), #000 calc(100% - 30px) calc(100% - 22px), transparent calc(100% - 22px), transparent calc(100% - 20px), #000 calc(100% - 19px));
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 31px), #000 calc(100% - 30px) calc(100% - 22px), transparent calc(100% - 22px), transparent calc(100% - 20px), #000 calc(100% - 19px));
+}
+
+/* Cards: a short engraved scale along the top edge, and its pointer. */
+[data-mw-ds="precisao"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 8px;
+  background:
+    linear-gradient(90deg, var(--ds-line-strong) 0 1px, transparent 1px) 0 0 / 40px 8px repeat-x,
+    linear-gradient(90deg, rgb(var(--ds-line-strong-rgb) / .6) 0 1px, transparent 1px) 0 0 / 8px 4px repeat-x;
+  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
+  mask-image: linear-gradient(90deg, #000 70%, transparent);
+  pointer-events: none;
+}
+[data-mw-ds="precisao"] .ds-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(20px + 40% );
+  width: 2px;
+  height: 12px;
+  border-radius: 0 0 1px 1px;
+  background: var(--ds-accent);
+  pointer-events: none;
+}
+
+/* Divider: the scale across the container. */
+[data-mw-ds="precisao"] .ds-rule {
+  height: 12px;
+  border: 0;
+  background:
+    linear-gradient(var(--ds-line-strong), var(--ds-line-strong)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--ds-line-strong) 0 1px, transparent 1px) 0 0 / 40px 12px repeat-x,
+    linear-gradient(90deg, rgb(var(--ds-line-strong-rgb) / .6) 0 1px, transparent 1px) 0 0 / 8px 6px repeat-x;
+}
+
+/* Narrow screens: the copy runs the full width above the visual, so the
+   drawing moves down behind the visual and never crosses the text. */
+@media (max-width: 959px) {
+  [data-mw-ds="precisao"] .ds-motif--hero {
+    --_x: 50%;
+    --_y: 76%;
+    --_r: clamp(140px, 42vw, 240px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 50%, #000 58%);
+    mask-image: linear-gradient(180deg, transparent 50%, #000 58%);
+  }
+}
+
+/* The accent band: the engraved scale along its foot, in the band's ink. */
+[data-mw-ds="precisao"] .ds-motif--band {
+  background:
+    linear-gradient(90deg, rgb(var(--ds-on-accent-rgb) / .45) 0 1px, transparent 1px) 0 100% / 40px 14px repeat-x,
+    linear-gradient(90deg, rgb(var(--ds-on-accent-rgb) / .3) 0 1px, transparent 1px) 0 100% / 8px 7px repeat-x;
+}

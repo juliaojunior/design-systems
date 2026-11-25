@@ -1,0 +1,19 @@
+/* Oura: signature motif. Colour discipline: blue is for the main button only,
+   so the closing band is not blue but a block of clay, one of the earth tones
+   that pace the scroll. Behind the visual of the hero, a soft warm glow lifts
+   the cards off the paper, as the product stage lifts the ring. */
+
+/* The closing band in clay: white text on it is 8.3:1; its button keeps the
+   cream fill and ink label, the cream pill the brand uses on dark surfaces. */
+[data-mw-ds="oura"] .ds-motif--band { background: #6B443D; }
+
+/* Warm glow instead of graph paper: pale gold fading into the cream. */
+[data-mw-ds="oura"] .ds-visual__backdrop {
+  inset: -14% -10% -16% -12%;
+  background: radial-gradient(closest-side, rgb(221 190 120 / .55), rgb(221 190 120 / .18) 55%, rgb(247 241 232 / 0));
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Sections part by silence: no rule between them. */
+[data-mw-ds="oura"] .ds-rule { border-top-color: transparent; }

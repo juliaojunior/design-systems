@@ -1,0 +1,89 @@
+/* Institucional: signature motif. The report cover. The hero's visual side is
+   a full-height navy cover panel (steel in the dark "capa" mode), ruled like
+   the index page of an annual report: index lines every 44 px with a short
+   page-number bar at their right end, and a double spine near the left edge.
+   The product sheets lie on the cover. Across the top of the hero, the 8 px
+   steel cover band with a 2 px navy line. The chapter mark (64 x 3 px) opens
+   the cards section and the divider; every card carries a 5 px navy top rule,
+   the frame of a report's highlight box. Colours come from the roles. */
+
+[data-mw-ds="institucional"] {
+  --in-steel: #8DA9C4;
+  --in-panel: var(--ds-accent);
+  --in-tick: var(--in-steel);
+}
+/* In the dark "capa" mode the cover is steel, quieter than the ice accent. */
+[data-mw-ds="institucional"][data-mw-mode="dark"],
+[data-mw-ds="institucional"] [data-mw-mode="dark"] {
+  --in-panel: var(--in-steel);
+  --in-tick: rgb(var(--ds-background-rgb) / .6);
+}
+[data-mw-ds="institucional"],
+[data-mw-ds="institucional"] [data-mw-mode] {
+  --in-cover:
+    repeating-linear-gradient(180deg, transparent 0 34px, var(--in-tick) 34px 37px, transparent 37px 44px) right 44px top 72px / 28px calc(100% - 144px) no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 43px, rgb(var(--ds-background-rgb) / .2) 43px 44px) left 72px top 72px / calc(100% - 144px) calc(100% - 144px) no-repeat,
+    linear-gradient(var(--in-tick), var(--in-tick)) left 36px top 0 / 1px 100% no-repeat,
+    linear-gradient(var(--in-tick), var(--in-tick)) left 40px top 0 / 1px 100% no-repeat,
+    var(--in-panel);
+}
+
+[data-mw-ds="institucional"] .ds-motif--hero {
+  background:
+    linear-gradient(var(--in-steel), var(--in-steel)) top / 100% 8px no-repeat,
+    linear-gradient(var(--ds-accent), var(--ds-accent)) 0 8px / 100% 2px no-repeat;
+}
+/* The cover panel: full height on the visual side of a two-column hero. */
+@media (min-width: 960px) {
+  [data-mw-ds="institucional"] .ds-motif--hero::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 0;
+    bottom: 0;
+    left: calc(50% + 88px);
+    background: var(--in-cover);
+  }
+}
+/* One column: the cover sits behind the visual and runs to the right edge. */
+@media (max-width: 959px) {
+  [data-mw-ds="institucional"] .ds-motif--visual {
+    inset: -36px calc(-1 * var(--ds-space-gutter)) -44px 14%;
+    background: var(--in-cover);
+  }
+}
+
+/* The chapter mark above the section label, aligned to the container. */
+[data-mw-ds="institucional"] .ds-motif--cards {
+  background: linear-gradient(var(--ds-accent), var(--ds-accent)) no-repeat;
+  background-size: 64px 3px;
+  background-position: max(var(--ds-space-gutter), calc(50% - var(--ds-space-container) / 2 + 32px)) calc(var(--ds-space-section-mobile) - 22px);
+}
+@media (min-width: 960px) {
+  [data-mw-ds="institucional"] .ds-motif--cards {
+    background-position: max(var(--ds-space-gutter), calc(50% - var(--ds-space-container) / 2 + 32px)) calc(var(--ds-space-section) - 26px);
+  }
+}
+[data-mw-ds="institucional"] .ds-motif--band {
+  background: linear-gradient(var(--in-steel), var(--in-steel)) top / 100% 8px no-repeat;
+}
+
+/* The highlight box: a 5 px navy rule on top of every card. */
+[data-mw-ds="institucional"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 5px;
+  border-radius: var(--ds-radius-md) var(--ds-radius-md) 0 0;
+  background: var(--ds-accent);
+  pointer-events: none;
+}
+
+/* The divider: a hairline that starts with the chapter mark. */
+[data-mw-ds="institucional"] .ds-rule {
+  height: 3px;
+  border: 0;
+  background:
+    linear-gradient(var(--ds-accent), var(--ds-accent)) left top / 64px 3px no-repeat,
+    linear-gradient(var(--ds-line), var(--ds-line)) left 1px / 100% 1px no-repeat;
+}

@@ -1,0 +1,30 @@
+/* Cohere: signature motif. The deep green field: the closing band becomes a
+   full-bleed #003c33 band with white type, and behind the hero cards a 22 px media
+   card mixes the deep green with night blue and two soft lights (coral and pale
+   green), like the brand's abstract renders. Buttons go back to the UI sans; the
+   label role is the mono, for system labels. */
+
+[data-mw-ds="cohere"] .ds-btn { font-family: var(--ds-body-family); font-weight: 500; letter-spacing: 0; }
+
+[data-mw-ds="cohere"] .ds-visual__backdrop { display: none; }
+
+/* The media card behind the hero cards. */
+[data-mw-ds="cohere"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: -6% -2% 2% 4%;
+  border-radius: 22px;
+  background:
+    radial-gradient(38% 46% at 24% 78%, rgb(255 119 89 / .62), transparent 70%),
+    radial-gradient(44% 40% at 82% 18%, rgb(237 252 233 / .3), transparent 72%),
+    radial-gradient(70% 60% at 60% 60%, rgb(24 99 220 / .18), transparent 75%),
+    linear-gradient(155deg, #003c33 0%, #032a2c 46%, #071829 78%, #050b14 100%);
+}
+
+/* The closing band as a deep green field. */
+[data-mw-ds="cohere"] .ds-motif--band {
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgb(11 90 76 / .55), transparent 70%),
+    #003c33;
+}
+[data-mw-ds="cohere"] .ds-band { --ds-focus: #ffffff; }

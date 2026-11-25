@@ -1,0 +1,81 @@
+/* Eclipse: signature motif. Totality behind the hero's glass: a disc in the
+   colour of the sky, ringed by a white-hot rim and a champagne and gold
+   corona that thins out in rays, with the diamond ring (one bright point) on
+   its edge. Stars sit on the right of the hero, away from the copy. Cards
+   carry a small corona disc sitting on their top edge; the divider is a horizon
+   of light with a disc at its centre. */
+
+[data-mw-ds="eclipse"] .ds-motif--hero {
+  --_x: 77%;
+  --_y: 52%;
+  --_r: clamp(84px, 10vw, 150px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 30%, rgb(var(--ds-text-rgb) / .55) 0 .7px, transparent 1.2px) 0 0 / 131px 149px,
+    radial-gradient(circle at 70% 60%, rgb(var(--ds-text-rgb) / .35) 0 .6px, transparent 1.1px) 0 0 / 83px 101px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 50%, #000 62%);
+  mask-image: linear-gradient(90deg, transparent 50%, #000 62%);
+}
+/* The corona: rays, then the glow, then the rim, then the disc. */
+[data-mw-ds="eclipse"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--_x) - 3 * var(--_r));
+  top: calc(var(--_y) - 3 * var(--_r));
+  width: calc(6 * var(--_r));
+  height: calc(6 * var(--_r));
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--ds-background) 0 32.6%, #FFF8E8 33.3%, rgb(var(--ds-accent-rgb) / .95) 34.4%, rgb(var(--ds-data-1-rgb) / .6) 37%, rgb(var(--ds-data-1-rgb) / .26) 45%, rgb(var(--ds-accent-rgb) / .1) 62%, transparent 92%),
+    repeating-conic-gradient(from 8deg, rgb(var(--ds-accent-rgb) / .16) 0 2deg, transparent 2deg 9deg, rgb(var(--ds-data-1-rgb) / .1) 9deg 10deg, transparent 10deg 17deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent 96%);
+  mask-image: radial-gradient(closest-side, #000 40%, transparent 96%);
+}
+/* The diamond ring: one white point on the rim, with its flare. */
+[data-mw-ds="eclipse"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--_x) + .7 * var(--_r) - 30px);
+  top: calc(var(--_y) - .72 * var(--_r) - 30px);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0 4px, rgb(255 248 232 / .8) 6px, rgb(var(--ds-accent-rgb) / .35) 14px, transparent 30px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-mw-ds="eclipse"] .ds-motif--hero::before { animation: eclipse-breathe 8s ease-in-out infinite alternate; }
+}
+@keyframes eclipse-breathe { to { scale: 1.03; opacity: .9; } }
+
+/* Cards: a small disc with its corona, sitting on the top edge. */
+[data-mw-ds="eclipse"] .ds-card::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  right: 26px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ds-background) 0 52%, var(--ds-accent) 58%, rgb(var(--ds-data-1-rgb) / .45) 70%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Divider: a horizon of light, with a disc at its centre. */
+[data-mw-ds="eclipse"] .ds-rule {
+  height: 14px;
+  border: 0;
+  background:
+    radial-gradient(circle, var(--ds-background) 0 4px, var(--ds-accent) 5px, rgb(var(--ds-data-1-rgb) / .4) 7px, transparent 7px) center / 14px 14px no-repeat,
+    linear-gradient(90deg, transparent, rgb(var(--ds-accent-rgb) / .7) 50%, transparent) 0 50% / 100% 1px no-repeat;
+}
+
+/* Narrow screens: the copy runs the full width above the visual, so the
+   drawing moves down behind the visual and never crosses the text. */
+@media (max-width: 959px) {
+  [data-mw-ds="eclipse"] .ds-motif--hero {
+    --_x: 64%;
+    --_y: 74%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 50%, #000 60%);
+    mask-image: linear-gradient(180deg, transparent 50%, #000 60%);
+  }
+}

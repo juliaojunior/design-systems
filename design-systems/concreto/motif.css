@@ -1,0 +1,83 @@
+/* Concreto: signature motif. Board-formed concrete (planks of 28 px with a
+   joint between them, shaded unevenly as real formwork leaves them) on the
+   visual side of the hero, a zarcão beam across its foot with the hard drop
+   of the free span below it, a zarcão node on every card and grey pillars
+   holding the call to action. Text columns stay on plain concrete. */
+
+[data-mw-ds="concreto"] {
+  --cc-plank: 28px;
+  --cc-board:
+    repeating-linear-gradient(180deg, rgb(var(--ds-text-rgb) / .16) 0 1px, transparent 1px var(--cc-plank)),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--cc-plank) * 2), rgb(var(--ds-text-rgb) / .06) calc(var(--cc-plank) * 2) calc(var(--cc-plank) * 3)),
+    repeating-linear-gradient(180deg, rgb(var(--ds-text-rgb) / .05) 0 var(--cc-plank), transparent var(--cc-plank) calc(var(--cc-plank) * 2));
+}
+
+/* Page: a little grit, 4 %. */
+[data-mw-ds="concreto"] .ds-page::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: .06;
+}
+[data-mw-ds="concreto"][data-mw-mode="dark"] .ds-page::before { filter: invert(1); opacity: .06; }
+
+/* Hero: a zarcão beam (16 px) right under the nav, full bleed, with the
+   hard drop of the free span below it; formwork on the visual half. */
+[data-mw-ds="concreto"] .ds-motif--hero {
+  background:
+    linear-gradient(var(--ds-accent), var(--ds-accent)) 0 0 / 100% 16px no-repeat,
+    linear-gradient(rgb(0 0 0 / .3), rgb(0 0 0 / .3)) 0 16px / 100% 10px no-repeat;
+}
+[data-mw-ds="concreto"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  inset: 26px 0 0 54%;
+  background: var(--cc-board);
+}
+@media (max-width: 959px) {
+  [data-mw-ds="concreto"] .ds-motif--hero::before { inset: auto 0 0 0; height: 46%; }
+}
+
+/* Cards: a zarcão node in the top-left corner, as on a structural drawing. */
+[data-mw-ds="concreto"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--ds-accent);
+  pointer-events: none;
+}
+
+/* Divider: a 2 px grafite line that starts with a short zarcão beam. */
+[data-mw-ds="concreto"] .ds-rule {
+  height: 10px;
+  border: 0;
+  background:
+    linear-gradient(var(--ds-accent), var(--ds-accent)) 0 0 / 96px 10px no-repeat,
+    linear-gradient(var(--ds-text), var(--ds-text)) 0 4px / 100% 2px no-repeat;
+}
+
+/* Call to action (zarcão): two grafite pillars on the right, clear of the text. */
+[data-mw-ds="concreto"] .ds-motif--band {
+  background:
+    linear-gradient(var(--ds-text), var(--ds-text)) right 12% top 0 / 28px 100% no-repeat,
+    linear-gradient(var(--ds-text), var(--ds-text)) right calc(12% + 120px) top 0 / 28px 100% no-repeat,
+    linear-gradient(var(--ds-text), var(--ds-text)) 0 0 / 100% 10px no-repeat;
+}
+@media (max-width: 959px) {
+  [data-mw-ds="concreto"] .ds-motif--band { background: linear-gradient(var(--ds-text), var(--ds-text)) 0 0 / 100% 10px no-repeat; }
+}
+
+/* Emphasis: the tarja, a zarcão block behind the whole word. Light: full
+   zarcão under grafite letters (5.0:1). Dark: the token's zarcão at 50 % under
+   the light letters (6.1:1), so the line above, if it touches the block, stays
+   legible too. */
+[data-mw-ds="concreto"] .ds-em {
+  background-image: linear-gradient(var(--ds-em-mark), var(--ds-em-mark));
+  background-size: 100% 100%;
+  background-position: 0 0;
+  padding-inline: .08em;
+  margin-inline: 0;
+}
+[data-mw-ds="concreto"]:not([data-mw-mode="dark"]) .ds-em { --ds-em-mark: var(--ds-accent); }

@@ -1,0 +1,85 @@
+/* Fósforo: signature motif. The hero is the tube itself: a screen with rounded
+   corners inside the page, lit by a green phosphor bloom, crossed by scanlines
+   (1 px every 3 px) and darkened at the edges like curved glass. Cards carry
+   the same scanlines on their own fill; the divider is a double phosphor line.
+   Scanlines only darken the ground, so every text pair only gains contrast. */
+
+/* Page: the raster over the bare background, with a trace of green so the
+   lines read on the near-black. */
+[data-mw-ds="fosforo"] .ds-page::before {
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / .32) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 35%, rgb(var(--ds-accent-rgb) / .035), transparent 70%);
+}
+
+/* Hero: the CRT screen. Inset from the page edge, rounded like a tube, a
+   phosphor bloom behind the visual, a faint one behind the title, scanlines
+   on top of both and a vignette that curves the corners. */
+[data-mw-ds="fosforo"] .ds-motif--hero {
+  inset: 6px clamp(6px, 1.2vw, 18px);
+  border: 1px solid var(--ds-line);
+  border-radius: clamp(18px, 3vw, 44px) / clamp(16px, 2.6vw, 38px);
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / .42) 0 1px, transparent 1px 3px),
+    radial-gradient(48% 62% at 74% 52%, rgb(var(--ds-accent-rgb) / .17), transparent 72%),
+    radial-gradient(60% 70% at 24% 42%, rgb(var(--ds-accent-rgb) / .055), transparent 70%),
+    var(--ds-background);
+  box-shadow:
+    inset 0 0 clamp(60px, 9vw, 150px) clamp(16px, 3vw, 44px) rgb(0 0 0 / .72),
+    0 0 0 1px rgb(var(--ds-accent-rgb) / .06),
+    0 0 60px rgb(var(--ds-accent-rgb) / .05);
+  overflow: hidden;
+}
+/* The refresh band: a soft brighter row that rolls down the tube every 9 s. */
+[data-mw-ds="fosforo"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22%;
+  background: linear-gradient(transparent, rgb(var(--ds-accent-rgb) / .045), transparent);
+  translate: 0 -100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-mw-ds="fosforo"] .ds-motif--hero::after { animation: fosforo-refresh 9s linear infinite; }
+}
+@keyframes fosforo-refresh { to { translate: 0 460%; } }
+
+/* Cards section and the accent band: only the raster, so it darkens the
+   green band and lightens nothing. */
+[data-mw-ds="fosforo"] :is(.ds-motif--cards, .ds-motif--band) {
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / .22) 0 1px, transparent 1px 3px);
+}
+
+/* Cards: scanlines on the panel's own fill, under its text. */
+[data-mw-ds="fosforo"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / .3) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+/* The emphasised word: phosphor bloom a little wider than the token's glow. */
+[data-mw-ds="fosforo"] .ds-em {
+  text-shadow: 0 0 .05em rgb(var(--ds-accent-rgb) / .7), 0 0 .3em rgb(var(--ds-accent-rgb) / .45), 0 0 .8em rgb(var(--ds-accent-rgb) / .25);
+}
+
+/* Divider: a double phosphor line, like ═ across the screen. */
+[data-mw-ds="fosforo"] .ds-rule {
+  height: 5px;
+  border-top: 1px solid var(--ds-line-strong);
+  border-bottom: 1px solid var(--ds-line-strong);
+  box-shadow: 0 0 10px rgb(var(--ds-accent-rgb) / .18);
+}
+
+/* Double frame: an inner 1 px line 3 px inside the card's own border, so
+   every panel reads as a ╔═╗ window even where the frame preset is single. */
+[data-mw-ds="fosforo"] .ds-card::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgb(var(--ds-line-strong-rgb) / .7);
+  pointer-events: none;
+}

@@ -1,0 +1,56 @@
+/* Clínica: signature motif. Clean discs: behind the hero's visual a large mint
+   disc and, overlapping it, a disc filled with small teal plus signs; every
+   card carries the 4 px teal care stripe on its left edge; the divider is one
+   soft pulse on a hairline. No grain, no texture: cleanliness is the message.
+   No text, no network. */
+
+[data-mw-ds="clinica"] {
+  --cl-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cdefs%3E%3Cpattern id='p' width='28' height='28' patternUnits='userSpaceOnUse'%3E%3Cpath d='M14 9.5v9M9.5 14h9' stroke='%230B7A70' stroke-opacity='.38' stroke-width='2' stroke-linecap='round'/%3E%3C/pattern%3E%3C/defs%3E%3Ccircle cx='210.0' cy='210.0' r='210.0' fill='url(%23p)'/%3E%3C/svg%3E");
+  --cl-pulse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 12H40L46 6L52 18L58 2L64 22L70 12H120' fill='none' stroke='%230B7A70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Sections with a motif: a large disc in the section's ink at 6 %, cropped
+   at the right edge (on the teal band it reads as a lighter disc). */
+[data-mw-ds="clinica"] .ds-motif {
+  background: radial-gradient(circle 280px at calc(100% - 60px) 50%, color-mix(in srgb, currentColor 6%, transparent) 99.6%, transparent 100%);
+}
+@media (max-width: 959px) {
+  [data-mw-ds="clinica"] .ds-motif { background: none; }
+}
+
+/* Hero: the mint disc, a smaller teal disc and the disc of plus signs. */
+[data-mw-ds="clinica"] .ds-motif.ds-motif--hero {
+  background:
+    var(--cl-plus) right calc(max(24px, 50vw - 580px) + 330px) top 52px / 300px 300px no-repeat,
+    radial-gradient(circle 74px at calc(100% - max(24px, 50vw - 580px) - 20px) calc(100% - 140px), rgb(var(--ds-accent-rgb) / .12) 99%, transparent 100%),
+    radial-gradient(circle 330px at calc(100% - max(24px, 50vw - 580px) - 230px) 52%, var(--ds-surface-2) 99.7%, transparent 100%);
+}
+@media (max-width: 959px) {
+  [data-mw-ds="clinica"] .ds-motif.ds-motif--hero {
+    background:
+      radial-gradient(circle 240px at 70% calc(100% - 220px), var(--ds-surface-2) 99.6%, transparent 100%);
+  }
+}
+
+/* Cards: the care stripe, 4 px of teal on the left edge, rounded at the ends. */
+[data-mw-ds="clinica"] .ds-card::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 18px;
+  bottom: 18px;
+  width: 4px;
+  z-index: -1;
+  border-radius: 0 4px 4px 0;
+  pointer-events: none;
+  background: var(--ds-accent);
+}
+
+/* Rule: a hairline with one soft pulse at the centre. */
+[data-mw-ds="clinica"] .ds-rule {
+  height: 24px;
+  border: 0;
+  background:
+    var(--cl-pulse) center / 120px 24px no-repeat,
+    linear-gradient(90deg, var(--ds-line) calc(50% - 60px), transparent calc(50% - 60px) calc(50% + 60px), var(--ds-line) calc(50% + 60px)) center / 100% 1px no-repeat;
+}

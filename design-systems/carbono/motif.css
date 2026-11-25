@@ -1,0 +1,49 @@
+/* Carbono: signature motif. The grid is shown, not implied: the hero carries
+   the sixteen columns of the layout as a grid overlay (teal bands at 8 %
+   with hairline edges) aligned to the container, cards sit butted in the grid (the system's gap is 1 px, so the
+   page shows through as a seam) and each tile wears a 2 px teal tab on its
+   top edge. The emphasised word is teal and heavier than the light title. */
+
+/* Hero: the layout grid as a design tool overlays it, sixteen teal columns
+   at 8 % with their 16 px gutters, edged by hairlines and centred on the
+   container, and a baseline rule at the foot of the hero. */
+[data-mw-ds="carbono"] .ds-motif--hero {
+  --_cols: calc(min(100% - 2 * var(--ds-space-gutter), var(--ds-space-container)) / 16);
+  background:
+    linear-gradient(var(--ds-line), var(--ds-line)) 0 100% / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--ds-line) 0 1px, transparent 1px calc(100% - 16px), var(--ds-line) calc(100% - 16px) calc(100% - 15px), transparent 0) center 0 / var(--_cols) 100% repeat-x,
+    linear-gradient(90deg, rgb(var(--ds-accent-rgb) / .08) 0 calc(100% - 16px), transparent 0) center 0 / var(--_cols) 100% repeat-x;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000);
+  mask-image: linear-gradient(transparent, #000 14%, #000);
+}
+
+/* Cards: the tab, 2 px of teal along the first 48 px of the top edge. */
+[data-mw-ds="carbono"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 2px;
+  background: var(--ds-accent);
+  pointer-events: none;
+}
+
+/* The emphasised word: the token's teal, in the semibold of the family. */
+[data-mw-ds="carbono"] .ds-em { font-weight: 600; }
+
+/* Divider: a column ruler, a hairline with a tick at every column. */
+[data-mw-ds="carbono"] .ds-rule {
+  height: 7px;
+  border: 0;
+  background:
+    linear-gradient(var(--ds-line-strong), var(--ds-line-strong)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--ds-line-strong) 0 1px, transparent 1px) 0 0 / calc(100% / 16) 100% repeat-x;
+}
+
+/* Narrow screens: four columns instead of sixteen, as the layout itself. */
+@media (max-width: 959px) {
+  [data-mw-ds="carbono"] .ds-motif--hero {
+    --_cols: calc((100% - 2 * var(--ds-space-gutter)) / 4);
+  }
+}

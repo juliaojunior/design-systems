@@ -1,0 +1,37 @@
+/* IBM: signature motif. Behind the hero image, the soft blue wash and the dot
+   matrix of the brand's geometric illustration, on a 16 px step; and the
+   Carbon button: label on the left, the arrow pinned 16 px from the right
+   edge inside the 64 px slot. Dots and a wash only; no stripes, which belong
+   to the logotype. */
+
+/* Dot matrix and blue wash, fading out towards the left, where the copy is. */
+[data-mw-ds="ibm"] .ds-visual__backdrop {
+  inset: -10% -4% -12% -2%;
+  background-image:
+    radial-gradient(circle, rgb(15 98 254 / .42) 1.2px, transparent 1.7px),
+    linear-gradient(160deg, rgb(15 98 254 / .14), rgb(15 98 254 / 0) 62%);
+  background-size: 16px 16px, 100% 100%;
+  background-position: 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(100deg, transparent 4%, #000 34%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(100deg, transparent 4%, #000 34%, #000 86%, transparent 100%);
+}
+[data-mw-ds="ibm"][data-mw-mode="dark"] .ds-visual__backdrop,
+[data-mw-ds="ibm"] [data-mw-mode="dark"] .ds-visual__backdrop {
+  background-image:
+    radial-gradient(circle, rgb(69 137 255 / .36) 1.1px, transparent 1.6px),
+    linear-gradient(160deg, rgb(15 98 254 / .2), rgb(15 98 254 / 0) 62%);
+}
+
+/* The Carbon button: left-aligned label, arrow in the right slot. */
+[data-mw-ds="ibm"] .ds-btn {
+  position: relative;
+  justify-content: flex-start;
+}
+[data-mw-ds="ibm"] .ds-btn .ds-btn__arrow {
+  position: absolute;
+  right: 16px;
+}
+/* The ghost button is a text action: no slot. */
+[data-mw-ds="ibm"] .ds-btn--ghost {
+  padding-inline: 16px;
+}

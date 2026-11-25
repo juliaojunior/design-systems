@@ -1,0 +1,42 @@
+/* Zapier: signature motif. The workflow: steps joined by thin connector lines
+   with orange nodes, drawn behind the cards of the hero visual, so the
+   product cards read as the steps of one automation. Lines take the strong
+   line colour (a mask); nodes take the accent. No glyphs, no text. */
+
+/* Connector lines: one trunk down the left edge into the first step, one
+   elbow from the second step to the third. Drawn in a 600 × 500 box so the
+   stroke stays near 1.5 px when the mask is stretched. */
+[data-mw-ds="zapier"] .ds-motif--visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ds-line-strong);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 500' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6' stroke-dasharray='6 5'%3E%3Cpath d='M24 0V300'/%3E%3Cpath d='M144 380V480H306'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 500' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6' stroke-dasharray='6 5'%3E%3Cpath d='M24 0V300'/%3E%3Cpath d='M144 380V480H306'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Orange nodes where the lines start and turn: small rings in the accent,
+   drawn as masks so they follow the token. */
+[data-mw-ds="zapier"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ds-accent);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23000'/%3E%3C/svg%3E") 4% 0% / 18px 18px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23000'/%3E%3C/svg%3E") 24.2% 96% / 14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23000'/%3E%3C/svg%3E") 51% 96% / 14px 14px no-repeat;
+          mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23000'/%3E%3C/svg%3E") 4% 0% / 18px 18px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23000'/%3E%3C/svg%3E") 24.2% 96% / 14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23000'/%3E%3C/svg%3E") 51% 96% / 14px 14px no-repeat;
+}
+
+/* The lines draw themselves once, top to bottom, when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-mw-ds="zapier"] .ds-motif--visual::after { animation: zapier-draw 1.2s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes zapier-draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+}
+
+/* No checkered backdrop: the flow is the ornament. */
+[data-mw-ds="zapier"] .ds-visual__backdrop { display: none; }

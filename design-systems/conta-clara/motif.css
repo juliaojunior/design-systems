@@ -1,0 +1,44 @@
+/* Conta Clara: signature motif. The lime marker: a full lime stroke behind the
+   key word of the title in the light mode (forest ink on lime, 11.6:1), a big
+   lime disc behind the phone or the product panel, and a short marker stroke
+   as the divider between sections. In the dark mode the title's marker drops
+   to the token (lime at 35 %, light ink) and the disc stays lime. */
+
+[data-mw-ds="conta-clara"]:not([data-mw-mode="dark"]) .ds-em { --ds-em-mark: var(--ds-accent); --ds-em-color: var(--ds-on-accent); }
+
+[data-mw-ds="conta-clara"] .ds-motif--hero::before,
+[data-mw-ds="conta-clara"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+/* The disc, behind the visual column. */
+[data-mw-ds="conta-clara"] .ds-motif--hero::before {
+  top: 50%;
+  right: max(16px, calc(50% - 560px));
+  width: min(520px, 40vw);
+  aspect-ratio: 1;
+  translate: 0 -46%;
+  background: var(--ds-accent);
+}
+/* A forest ring, offset from the disc. */
+[data-mw-ds="conta-clara"] .ds-motif--hero::after {
+  top: 12%;
+  right: max(8px, calc(50% - 650px));
+  width: 120px;
+  aspect-ratio: 1;
+  border: 14px solid var(--ds-accent-text);
+}
+@media (max-width: 959px) {
+  [data-mw-ds="conta-clara"] .ds-motif--hero::before { top: auto; bottom: 4%; right: 50%; translate: 50% 0; width: min(88vw, 460px); }
+  [data-mw-ds="conta-clara"] .ds-motif--hero::after { display: none; }
+}
+
+/* The divider: a short lime marker stroke with slanted ends. */
+[data-mw-ds="conta-clara"] .ds-rule {
+  width: 132px;
+  height: 12px;
+  border: 0;
+  background: linear-gradient(100deg, transparent 6px, var(--ds-accent) 6px, var(--ds-accent) calc(100% - 6px), transparent calc(100% - 6px));
+}
+[data-mw-ds="conta-clara"] :is(.ds-motif--cards, .ds-motif--band) { display: none; }

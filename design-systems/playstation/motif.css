@@ -1,0 +1,25 @@
+/* PlayStation: signature motif. Chapters, not ornaments. At the top of the
+   hero the dark band dims from the elevated near-black into pure black, the
+   one gradient the brand allows on its chrome; the visual sits on that dark
+   stage with no graph paper. In the light utility mode the hero stays white. */
+[data-mw-ds="playstation"] .ds-motif--hero {
+  background: linear-gradient(180deg, #121314 0%, #000000 78%);
+}
+[data-mw-ds="playstation"][data-mw-mode="light"] .ds-motif--hero { background: none; }
+
+[data-mw-ds="playstation"] .ds-visual__backdrop { display: none; }
+
+/* Cards of the visual float as a lifted product card does on press. */
+[data-mw-ds="playstation"] .ds-visual .ds-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 4px 12px rgb(0 0 0 / .16), 0 24px 48px -16px rgb(0 0 0 / .5);
+  pointer-events: none;
+}
+[data-mw-ds="playstation"][data-mw-mode="light"] .ds-visual .ds-card::after { box-shadow: 0 4px 12px rgb(0 0 0 / .16); }
+
+/* The section change is the divider: no rule between chapters. */
+[data-mw-ds="playstation"] .ds-rule { border-top-color: transparent; }

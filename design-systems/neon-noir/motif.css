@@ -1,0 +1,67 @@
+/* Neon Noir: signature motif. Rain falls across the hero in fine diagonal
+   streaks, and a hazard band (yellow and black at 45°, 10 px stripes) cuts
+   across its foot. Cards are plates with a hard cyan offset shadow (the
+   token) and a striped tab on the top edge; the divider is a hazard strip.
+   In the "alerta" mode the stripes invert with the roles, the rain stops
+   and the emphasised word gets a heavy underline. */
+
+[data-mw-ds="neon-noir"] .ds-motif--hero {
+  overflow: hidden;
+  background:
+    /* hazard band at the foot */
+    repeating-linear-gradient(-45deg, var(--ds-accent) 0 10px, var(--ds-on-accent) 10px 20px) 0 100% / 100% 34px no-repeat,
+    /* a cold sign glow on the wet street */
+    radial-gradient(40% 50% at 82% 30%, rgb(var(--ds-focus-rgb) / .1), transparent 70%),
+    /* rain */
+    repeating-linear-gradient(104deg, rgb(var(--ds-text-rgb) / .075) 0 1px, transparent 1px 11px);
+}
+/* Long streaks: a second, sparser rain falling faster. */
+[data-mw-ds="neon-noir"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  inset: -20% 0 34px;
+  background: repeating-linear-gradient(104deg, rgb(var(--ds-focus-rgb) / .16) 0 1px, transparent 1px 37px);
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 64px, transparent 64px 150px);
+  mask-image: repeating-linear-gradient(180deg, #000 0 64px, transparent 64px 150px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-mw-ds="neon-noir"] .ds-motif--hero::before { animation: neon-noir-rain 1.6s linear infinite; }
+}
+@keyframes neon-noir-rain { to { translate: -36px 150px; } }
+/* Alert mode (the yellow page): no rain, only the band; the emphasised
+   word gets a heavy black underline, since the accent text and the body
+   text are both black there. */
+[data-mw-ds="neon-noir"][data-mw-mode="light"] .ds-motif--hero {
+  background: repeating-linear-gradient(-45deg, var(--ds-accent) 0 10px, var(--ds-on-accent) 10px 20px) 0 100% / 100% 34px no-repeat;
+}
+[data-mw-ds="neon-noir"][data-mw-mode="light"] .ds-motif--hero::before { content: none; }
+[data-mw-ds="neon-noir"][data-mw-mode="light"] .ds-em {
+  text-decoration: underline;
+  text-decoration-thickness: .1em;
+  text-underline-offset: .08em;
+  text-decoration-skip-ink: none;
+}
+
+/* Cards: a striped tab on the top edge, right side. */
+[data-mw-ds="neon-noir"] .ds-card::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: 20px;
+  width: 56px;
+  height: 8px;
+  background: repeating-linear-gradient(-45deg, var(--ds-accent) 0 5px, var(--ds-on-accent) 5px 10px);
+  pointer-events: none;
+}
+
+/* Divider: a hazard strip across the container. */
+[data-mw-ds="neon-noir"] .ds-rule {
+  height: 10px;
+  border: 0;
+  background: repeating-linear-gradient(-45deg, var(--ds-accent) 0 7px, var(--ds-on-accent) 7px 14px);
+}
+
+/* The accent band: a hazard edge along its top, in the band's own pair. */
+[data-mw-ds="neon-noir"] .ds-motif--band {
+  background: repeating-linear-gradient(-45deg, var(--ds-on-accent) 0 10px, transparent 10px 20px) 0 0 / 100% 14px no-repeat;
+}

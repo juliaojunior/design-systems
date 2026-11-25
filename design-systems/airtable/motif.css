@@ -1,0 +1,26 @@
+/* Airtable: signature motif. The signature card: the interface fragments of
+   the hero sit on a full rust-coral card with 12 px corners, and the cards
+   section rests on a cream callout band, so the page runs white, coral,
+   white, cream. Flat colour only; the hero copy stays on plain white. */
+
+/* Rust-coral signature card behind the hero visual. */
+[data-mw-ds="airtable"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: -7% -3% -9% -5%;
+  border-radius: 12px;
+  background: #AA2D00;
+}
+
+/* No checkered backdrop: the hero has no ornament but the card. */
+[data-mw-ds="airtable"] .ds-visual__backdrop { display: none; }
+
+/* Cream callout band under the cards section, inset from the page edge. */
+[data-mw-ds="airtable"] .ds-motif--cards {
+  inset: 0 max(12px, calc(50% - 664px));
+  border-radius: 12px;
+  background: #F5E9D4;
+}
+@media (max-width: 767px) {
+  [data-mw-ds="airtable"] .ds-motif--cards { inset: 0; border-radius: 0; }
+}

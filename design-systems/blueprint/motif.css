@@ -1,0 +1,128 @@
+/* Blueprint: signature motif. The whole page is graph paper (a line every
+   8 px, a heavier one every 40 px, in the ink colour). The hero is a drawing
+   sheet: construction circles and dash-dot centre lines cross behind the
+   visual, a dimension line with extension lines measures it from above, and
+   registration crosses sit in the corners. Cards carry corner marks; the
+   emphasised word is measured by a dimension line with end ticks. Every line
+   stays on the right half of the hero, away from the copy. */
+
+/* Page: graph paper. Alphas .10 and .04: where a heavy and a light line meet
+   under a glyph the muted text still holds 4.8:1 (measured on pixels). */
+[data-mw-ds="blueprint"] .ds-page::before {
+  background-image:
+    linear-gradient(rgb(var(--ds-text-rgb) / .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ds-text-rgb) / .10) 1px, transparent 1px),
+    linear-gradient(rgb(var(--ds-text-rgb) / .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ds-text-rgb) / .04) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  background-position: -1px -1px;
+}
+
+/* Hero: the drawing. */
+[data-mw-ds="blueprint"] .ds-motif--hero {
+  --_ink: rgb(var(--ds-accent-rgb) / .5);
+  --_cx: 73%;
+  --_cy: 50%;
+  overflow: hidden;
+  background:
+    /* dimension line above the visual: two ticks and the line between them */
+    linear-gradient(var(--_ink), var(--_ink)) 54% 9% / 1.5px 26px no-repeat,
+    linear-gradient(var(--_ink), var(--_ink)) 93% 9% / 1.5px 26px no-repeat,
+    linear-gradient(var(--_ink), var(--_ink)) 54% calc(9% - 12px) / calc(39% + 1px) 1px no-repeat,
+    /* dash-dot centre lines through the visual */
+    repeating-linear-gradient(90deg, var(--_ink) 0 22px, transparent 22px 28px, var(--_ink) 28px 31px, transparent 31px 37px) 100% var(--_cy) / 50% 1px no-repeat,
+    repeating-linear-gradient(180deg, var(--_ink) 0 22px, transparent 22px 28px, var(--_ink) 28px 31px, transparent 31px 37px) var(--_cx) 0 / 1px 100% no-repeat,
+    /* construction circles */
+    radial-gradient(circle at var(--_cx) var(--_cy), transparent 0 clamp(150px, 21vw, 300px), var(--_ink) calc(clamp(150px, 21vw, 300px) + .5px) calc(clamp(150px, 21vw, 300px) + 1.5px), transparent calc(clamp(150px, 21vw, 300px) + 2px)),
+    radial-gradient(circle at var(--_cx) var(--_cy), transparent 0 clamp(70px, 9vw, 128px), rgb(var(--ds-accent-rgb) / .3) calc(clamp(70px, 9vw, 128px) + .5px) calc(clamp(70px, 9vw, 128px) + 1.5px), transparent calc(clamp(70px, 9vw, 128px) + 2px));
+  -webkit-mask-image: linear-gradient(90deg, transparent 47%, #000 54%);
+  mask-image: linear-gradient(90deg, transparent 47%, #000 54%);
+}
+/* Registration crosses in the two right corners of the sheet. */
+[data-mw-ds="blueprint"] .ds-motif--hero::before,
+[data-mw-ds="blueprint"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  right: clamp(12px, 2vw, 32px);
+  width: 34px;
+  height: 34px;
+  background:
+    linear-gradient(var(--ds-accent), var(--ds-accent)) center / 34px 1px no-repeat,
+    linear-gradient(var(--ds-accent), var(--ds-accent)) center / 1px 34px no-repeat,
+    radial-gradient(circle, transparent 0 9px, var(--ds-accent) 9.5px 10.5px, transparent 11px);
+  opacity: .6;
+}
+[data-mw-ds="blueprint"] .ds-motif--hero::before { top: clamp(12px, 2vw, 28px); }
+[data-mw-ds="blueprint"] .ds-motif--hero::after { bottom: clamp(12px, 2vw, 28px); }
+
+/* Other sections: the page's graph paper is enough. */
+
+/* Cards: four corner marks just inside the sheet's border. */
+[data-mw-ds="blueprint"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  --_c: rgb(var(--ds-accent-rgb) / .85);
+  background:
+    linear-gradient(var(--_c), var(--_c)) 0 0 / 14px 1.5px no-repeat,
+    linear-gradient(var(--_c), var(--_c)) 0 0 / 1.5px 14px no-repeat,
+    linear-gradient(var(--_c), var(--_c)) 100% 0 / 14px 1.5px no-repeat,
+    linear-gradient(var(--_c), var(--_c)) 100% 0 / 1.5px 14px no-repeat,
+    linear-gradient(var(--_c), var(--_c)) 0 100% / 14px 1.5px no-repeat,
+    linear-gradient(var(--_c), var(--_c)) 0 100% / 1.5px 14px no-repeat,
+    linear-gradient(var(--_c), var(--_c)) 100% 100% / 14px 1.5px no-repeat,
+    linear-gradient(var(--_c), var(--_c)) 100% 100% / 1.5px 14px no-repeat;
+  pointer-events: none;
+}
+
+/* The emphasised word: a dimension line under it, with end ticks, in place of
+   the plain underline. */
+[data-mw-ds="blueprint"] .ds-em {
+  position: relative;
+  text-decoration: none;
+  padding-bottom: .08em;
+}
+/* Drawn on a layer of its own, under the letters' baseline, so nothing paints behind the glyphs. */
+[data-mw-ds="blueprint"] .ds-em::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: .32em;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ds-accent), var(--ds-accent)) 0 100% / 100% max(2px, .035em) no-repeat,
+    linear-gradient(var(--ds-accent), var(--ds-accent)) 0 100% / max(2px, .035em) 100% no-repeat,
+    linear-gradient(var(--ds-accent), var(--ds-accent)) 100% 100% / max(2px, .035em) 100% no-repeat;
+}
+
+/* Divider: a dimension line across the container, ticks at both ends. */
+[data-mw-ds="blueprint"] .ds-rule {
+  height: 13px;
+  border: 0;
+  background:
+    linear-gradient(var(--ds-line-strong), var(--ds-line-strong)) 0 50% / 100% 1px no-repeat,
+    linear-gradient(var(--ds-line-strong), var(--ds-line-strong)) 0 0 / 1px 100% no-repeat,
+    linear-gradient(var(--ds-line-strong), var(--ds-line-strong)) 100% 0 / 1px 100% no-repeat;
+}
+
+/* Narrow screens: the copy runs the full width above the visual, so the
+   drawing moves down behind the visual and never crosses the text. */
+@media (max-width: 959px) {
+  [data-mw-ds="blueprint"] .ds-motif--hero {
+    --_cx: 50%;
+    --_cy: 78%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 52%, #000 60%);
+    mask-image: linear-gradient(180deg, transparent 52%, #000 60%);
+  }
+}
+
+/* The accent band (white in the native mode, blue in the whiteprint): the
+   graph paper again, in the band's own ink, so the band reads as a clean
+   copy of the sheet. */
+[data-mw-ds="blueprint"] .ds-motif--band {
+  background-image:
+    linear-gradient(rgb(var(--ds-on-accent-rgb) / .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ds-on-accent-rgb) / .09) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px;
+}

@@ -1,0 +1,67 @@
+/* Tropicália: signature motif. The echo outline (contorno em eco): a sun in
+   sun-yellow ringed by three parallel bands in pink, orange and green, cut
+   by the hero's right edge behind the visual; three parallel waves closing
+   the hero; a bubble with its own ring peeking over every card; a wavy rule;
+   waves at the foot of the call to action. The headline word is pink with a
+   stepped echo behind it. */
+
+[data-mw-ds="tropicalia"] {
+  --tr-sun: #FFC300;
+  --tr-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='72' viewBox='0 0 240 72'%3E%3Cg fill='none' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M0 16 Q30 4 60 16 T120 16 T180 16 T240 16' stroke='%23CF1A70'/%3E%3Cpath d='M0 36 Q30 24 60 36 T120 36 T180 36 T240 36' stroke='%23D9520B'/%3E%3Cpath d='M0 56 Q30 44 60 56 T120 56 T180 56 T240 56' stroke='%231E7F45'/%3E%3C/g%3E%3C/svg%3E");
+  --tr-band-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='72' viewBox='0 0 240 72'%3E%3Cg fill='none' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M0 16 Q30 4 60 16 T120 16 T180 16 T240 16' stroke='%23FFC300'/%3E%3Cpath d='M0 36 Q30 24 60 36 T120 36 T180 36 T240 36' stroke='%23D9520B'/%3E%3Cpath d='M0 56 Q30 44 60 56 T120 56 T180 56 T240 56' stroke='%230F3B27'/%3E%3C/g%3E%3C/svg%3E");
+  --tr-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'%3E%3Cpath d='M0 8 Q15 0 30 8 T60 8 T90 8 T120 8' fill='none' stroke='%23CF1A70' stroke-width='3'/%3E%3C/svg%3E");
+  /* sun 0-150, gap, pink, gap, orange, gap, green: the echo, in px */
+  --tr-echo: radial-gradient(circle closest-side,
+    var(--tr-sun) 0 150px, transparent 150px 162px,
+    var(--ds-data-1) 162px 176px, transparent 176px 188px,
+    var(--ds-data-2) 188px 202px, transparent 202px 214px,
+    var(--ds-data-3) 214px 228px, transparent 228px);
+}
+
+/* Hero: the sun with its echo at the top right, the waves along the foot. */
+[data-mw-ds="tropicalia"] .ds-motif--hero {
+  background:
+    var(--tr-waves) 0 calc(100% - 10px) / 240px 72px repeat-x,
+    var(--tr-echo) right -150px top -110px / 456px 456px no-repeat;
+}
+@media (max-width: 959px) {
+  [data-mw-ds="tropicalia"] .ds-motif--hero {
+    background:
+      var(--tr-waves) 0 calc(100% - 6px) / 180px 54px repeat-x,
+      var(--tr-echo) right -170px bottom 40px / 456px 456px no-repeat;
+  }
+}
+
+/* Cards: a bubble with one ring peeking over the top edge, in turn pink,
+   orange and green. */
+[data-mw-ds="tropicalia"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  right: 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--ds-data-1) 0 9px, var(--tr-sun) 9px 12px, var(--ds-data-1) 12px 15px, transparent 15px);
+  pointer-events: none;
+}
+[data-mw-ds="tropicalia"] .ds-card:nth-child(3n + 2)::before { background: radial-gradient(circle closest-side, var(--ds-data-2) 0 9px, var(--tr-sun) 9px 12px, var(--ds-data-2) 12px 15px, transparent 15px); }
+[data-mw-ds="tropicalia"] .ds-card:nth-child(3n)::before { background: radial-gradient(circle closest-side, var(--ds-data-3) 0 9px, var(--tr-sun) 9px 12px, var(--ds-data-3) 12px 15px, transparent 15px); }
+
+/* Divider: one pink wave. */
+[data-mw-ds="tropicalia"] .ds-rule {
+  height: 16px;
+  border: 0;
+  background: var(--tr-rule) 0 0 / 120px 16px repeat-x;
+}
+
+/* Call to action (pink): waves in sun, orange and green along the foot. */
+[data-mw-ds="tropicalia"] .ds-motif--band {
+  background: var(--tr-band-waves) 0 calc(100% - 8px) / 240px 72px repeat-x;
+}
+
+/* Emphasis: the pink word (token) with a stepped echo behind it, orange then
+   green, offset down and right; the letters themselves stay solid pink. */
+[data-mw-ds="tropicalia"] .ds-em {
+  text-shadow: .04em .04em 0 var(--ds-surface-2), .07em .07em 0 var(--ds-data-2);
+}

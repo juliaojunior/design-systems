@@ -1,0 +1,40 @@
+/* Spotify: signature motif. The colour of the page comes from the cover art:
+   at the top of the hero, the dominant colour of a cover (here an indigo, as
+   on a playlist header) washes down and dissolves into the charcoal. Buttons
+   speak in tracked capitals, the label voice of the brand. Green stays on the
+   buttons only. */
+
+/* The cover wash: indigo at the top edge, gone by two thirds of the hero.
+   Text over it stays above 6:1 (silver on the strongest point). */
+[data-mw-ds="spotify"] .ds-motif--hero {
+  background:
+    radial-gradient(80% 60% at 18% 0%, rgb(96 72 196 / .55), rgb(96 72 196 / 0) 70%),
+    linear-gradient(180deg, rgb(72 52 150 / .62) 0%, rgb(72 52 150 / .22) 38%, rgb(18 18 18 / 0) 72%);
+}
+
+/* The visual sits on the charcoal, not on graph paper. */
+[data-mw-ds="spotify"] .ds-visual__backdrop { display: none; }
+
+/* Tracked capitals on every button, as the label tier of the reference
+   (1.4 px at 14 px). */
+[data-mw-ds="spotify"] .ds-btn {
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+/* Cards in the visual float with the heavy dialog shadow, drawn on the free
+   ::after so the card fill is untouched. */
+[data-mw-ds="spotify"] .ds-visual .ds-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .5);
+  pointer-events: none;
+}
+
+/* The closing band never turns green (green is functional only): it takes a
+   cover colour instead, indigo fading into deep violet, like a playlist card.
+   White text on it stays above 8.5:1; the button keeps the charcoal fill. */
+[data-mw-ds="spotify"] .ds-motif--band { background: linear-gradient(135deg, #5038A0 0%, #2E2266 100%); }

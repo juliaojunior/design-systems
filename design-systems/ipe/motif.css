@@ -1,0 +1,78 @@
+/* Ipê: signature motif. Estratos de chapada, the layered sandstone of the
+   Brazilian plateaus, in three earth tapes (terra, ocre, capim), plus one
+   ipê-yellow disc, the flowering crown, behind the hero's visual. The strata
+   close the hero, top every card, divide the sections and close the call to
+   action; the page keeps a fine dust grain. No band ever runs under text. */
+
+[data-mw-ds="ipe"] {
+  /* terra 6, gap 3, ocre 3, gap 3, capim 1.5 (doubled in the hero) */
+  --ipe-strata: linear-gradient(var(--ds-data-2), var(--ds-data-2)) 0 0 / 100% 6px no-repeat,
+    linear-gradient(var(--ds-data-1), var(--ds-data-1)) 0 9px / 100% 3px no-repeat,
+    linear-gradient(var(--ds-data-3), var(--ds-data-3)) 0 15px / 100% 1.5px no-repeat;
+}
+
+/* Page: dust grain, warm, about 4 %. */
+[data-mw-ds="ipe"] .ds-page::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .16 0 0 0 0 .06 0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: .08;
+}
+[data-mw-ds="ipe"][data-mw-mode="dark"] .ds-page::before { filter: invert(1); opacity: .05; }
+
+/* Hero: the plateau. Thick strata along the bottom edge of the hero (terra
+   18, ocre 8, capim 3, with sand between), and the ipê disc behind the
+   visual, cut by the right edge. On narrow screens the disc sits low, behind
+   the cards, never behind the title or the lead. */
+[data-mw-ds="ipe"] .ds-motif--hero {
+  background:
+    linear-gradient(var(--ds-data-3), var(--ds-data-3)) 0 calc(100% - 38px) / 100% 3px no-repeat,
+    linear-gradient(var(--ds-data-1), var(--ds-data-1)) 0 calc(100% - 24px) / 100% 8px no-repeat,
+    linear-gradient(var(--ds-data-2), var(--ds-data-2)) 0 100% / 100% 18px no-repeat,
+    radial-gradient(circle closest-side, var(--ds-accent) 99.4%, transparent 100%) right -150px top 6% / 560px 560px no-repeat;
+}
+@media (max-width: 959px) {
+  [data-mw-ds="ipe"] .ds-motif--hero {
+    background:
+      linear-gradient(var(--ds-data-3), var(--ds-data-3)) 0 calc(100% - 30px) / 100% 2px no-repeat,
+      linear-gradient(var(--ds-data-1), var(--ds-data-1)) 0 calc(100% - 20px) / 100% 6px no-repeat,
+      linear-gradient(var(--ds-data-2), var(--ds-data-2)) 0 100% / 100% 12px no-repeat,
+      radial-gradient(circle closest-side, var(--ds-accent) 99.4%, transparent 100%) right -90px bottom 70px / 300px 300px no-repeat;
+  }
+}
+
+/* Cards: a small stratum along the top edge, inside the border. */
+[data-mw-ds="ipe"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 11px;
+  border-radius: var(--ds-radius-md) var(--ds-radius-md) 0 0;
+  background:
+    linear-gradient(var(--ds-data-2), var(--ds-data-2)) 0 0 / 100% 4px no-repeat,
+    linear-gradient(var(--ds-data-1), var(--ds-data-1)) 0 6px / 100% 2px no-repeat,
+    linear-gradient(var(--ds-data-3), var(--ds-data-3)) 0 10px / 100% 1px no-repeat;
+  pointer-events: none;
+}
+
+/* Divider: a short stratum, centred like a section ornament, so it never
+   doubles the full-bleed strata of the hero and the call to action. */
+[data-mw-ds="ipe"] .ds-rule {
+  width: min(168px, 40%);
+  height: 17px;
+  margin-block: clamp(28px, 4vw, 48px) 0;
+  border: 0;
+  background: var(--ipe-strata);
+}
+
+/* Call to action band (ipê yellow): earth strata along its foot. */
+[data-mw-ds="ipe"] .ds-motif--band {
+  background:
+    linear-gradient(var(--ds-data-3), var(--ds-data-3)) 0 calc(100% - 28px) / 100% 3px no-repeat,
+    linear-gradient(var(--ds-on-accent), var(--ds-on-accent)) 0 calc(100% - 16px) / 100% 6px no-repeat,
+    linear-gradient(var(--ds-data-2), var(--ds-data-2)) 0 100% / 100% 10px no-repeat;
+}
+
+/* Emphasis: the pollen marker, at full strength on the light page. At night
+   the marker would turn olive, so the word itself goes ipê yellow (9.4:1). */
+[data-mw-ds="ipe"]:not([data-mw-mode="dark"]) .ds-em { --ds-em-mark: rgb(var(--ds-accent-rgb) / .9); }
+[data-mw-ds="ipe"][data-mw-mode="dark"] .ds-em { background: none; color: var(--ds-accent-text); }

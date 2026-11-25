@@ -1,0 +1,55 @@
+/* Lamborghini: signature motif. The hexagonal construction of the brand's type
+   returns in the interface: a large hairline hexagon frames the hero visual, a
+   small hexagonal pause control sits in the hero's lower right corner, and the
+   brand's thin progress bar runs along the foot of the hero. All in white
+   hairline; gold stays on the button and the emphasised word. */
+
+[data-mw-ds="lamborghini"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  left: 52%;
+  top: 50%;
+  width: 98%;
+  aspect-ratio: 200 / 174;
+  translate: -50% -50%;
+  background: rgb(var(--ds-text-rgb) / .22);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 174'%3E%3Cpath d='M50 1h100l49 86-49 86H50L1 87z' fill='none' stroke='%23000' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 174'%3E%3Cpath d='M50 1h100l49 86-49 86H50L1 87z' fill='none' stroke='%23000' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+[data-mw-ds="lamborghini"] .ds-visual__backdrop { display: none; }
+
+/* The progress bar along the foot of the hero: the first third lit. */
+[data-mw-ds="lamborghini"] .ds-motif--hero::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ds-text) 0 33%, rgb(var(--ds-text-rgb) / .2) 33%);
+}
+
+/* The hexagonal pause control, lower right. */
+[data-mw-ds="lamborghini"] .ds-motif--hero::after {
+  content: "";
+  position: absolute;
+  right: var(--ds-space-gutter);
+  bottom: 28px;
+  width: 52px;
+  aspect-ratio: 200 / 174;
+  background: var(--ds-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 174'%3E%3Cpath d='M50 4h100l47 83-47 83H50L3 87z' fill='none' stroke='%23000' stroke-width='7'/%3E%3Cpath d='M86 62v50M114 62v50' stroke='%23000' stroke-width='9'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 174'%3E%3Cpath d='M50 4h100l47 83-47 83H50L3 87z' fill='none' stroke='%23000' stroke-width='7'/%3E%3Cpath d='M86 62v50M114 62v50' stroke='%23000' stroke-width='9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (max-width: 959px) {
+  [data-mw-ds="lamborghini"] .ds-motif--hero::after { display: none; }
+}
+
+/* Buttons and navigation in capitals; interactions change colour only. */
+[data-mw-ds="lamborghini"] .ds-btn {
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+[data-mw-ds="lamborghini"] .ds-nav .ds-nav__link {
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+[data-mw-ds="lamborghini"] .ds-btn:hover { translate: none; box-shadow: none; }

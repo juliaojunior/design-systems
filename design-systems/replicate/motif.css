@@ -1,0 +1,19 @@
+/* Replicate: signature motif. The orange light mesh of the brand's hero band, held
+   in a 16 px panel behind the hero cards: an orange core, a lighter orange middle
+   and a pink wash at the edges, with a fine grain like print. The white cards float
+   on it. No text sits on the mesh. */
+
+[data-mw-ds="replicate"] .ds-visual__backdrop { display: none; }
+
+[data-mw-ds="replicate"] .ds-motif--visual::before {
+  content: "";
+  position: absolute;
+  inset: 0 -3% -4% 2%;
+  border-radius: 16px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px,
+    radial-gradient(55% 60% at 38% 58%, #ea2804 0%, rgb(234 40 4 / .85) 30%, transparent 72%),
+    radial-gradient(50% 55% at 78% 30%, #ff6a3d 0%, rgb(255 106 61 / .7) 40%, transparent 80%),
+    radial-gradient(70% 60% at 50% 105%, #f4a8a0 0%, transparent 70%),
+    linear-gradient(160deg, #ff6a3d 0%, #ea2804 45%, #f4a8a0 100%);
+}

@@ -1,0 +1,25 @@
+/* NVIDIA: signature motif. Every card carries a solid green square in its top
+   left corner, the brand's identity tag (12 px, 16 px on the hero visual).
+   Behind the hero visual, the 40 px grid becomes a green drafting grid, like
+   CAD output. Nothing else decorates the page. */
+
+[data-mw-ds="nvidia"] .ds-card::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 12px;
+  height: 12px;
+  background: var(--ds-accent);
+  pointer-events: none;
+}
+[data-mw-ds="nvidia"] .ds-visual .ds-card::after { width: 16px; height: 16px; }
+
+[data-mw-ds="nvidia"] .ds-visual__backdrop {
+  background-image:
+    linear-gradient(rgb(var(--ds-accent-rgb) / .3) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ds-accent-rgb) / .3) 1px, transparent 1px);
+}
+
+/* Interactions change colour and outline only. */
+[data-mw-ds="nvidia"] .ds-btn:hover { translate: none; box-shadow: none; }

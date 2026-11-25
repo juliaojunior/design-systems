@@ -1,0 +1,20 @@
+/* WIRED: signature motif. The black masthead strip on top of the navigation,
+   a heavy 2 px black rule between sections, and a bare white canvas: the
+   hero image column loses the grid, because the magazine has no decorative
+   chrome. Colour bands and rules only. */
+
+/* The masthead strip: a solid band of ink above the nav, as on the printed
+   masthead. It carries nothing; the user's own name stays in the nav. */
+[data-mw-ds="wired"] .ds-nav {
+  border-top: 10px solid var(--ds-text);
+}
+
+/* The section rule: one heavy line of ink instead of the grey hairline. */
+[data-mw-ds="wired"] .ds-rule {
+  border-top: 2px solid var(--ds-text);
+}
+
+/* No graph paper behind the hero image: white canvas, square frames. */
+[data-mw-ds="wired"] .ds-visual__backdrop {
+  display: none;
+}

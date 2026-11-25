@@ -1,0 +1,37 @@
+/* Malha: signature motif. The gradient mesh as a band across the top of the
+   hero, cut in a straight line that falls at -8 degrees toward the right, so it
+   runs behind the title and the product panel and stops above the lead.
+   Five radial stains (coral, rose, lilac, water, apricot), static. The divider
+   between sections is a 2 px line of the same colours. */
+
+[data-mw-ds="malha"] {
+  --ml-1: #FF8A65; --ml-2: #FFC2E2; --ml-3: #D7C9FF; --ml-4: #9EE3DA; --ml-5: #FFB38A;
+}
+[data-mw-ds="malha"][data-mw-mode="dark"],
+[data-mw-ds="malha"] [data-mw-mode="dark"] {
+  --ml-1: #8A3A26; --ml-2: #7A2A5A; --ml-3: #3A3480; --ml-4: #11605A; --ml-5: #6E3A1E;
+}
+
+[data-mw-ds="malha"] .ds-motif--hero {
+  background:
+    radial-gradient(42% 70% at 8% 20%, var(--ml-5), transparent 72%),
+    radial-gradient(36% 80% at 34% 0%, var(--ml-1), transparent 70%),
+    radial-gradient(40% 90% at 62% 30%, var(--ml-2), transparent 72%),
+    radial-gradient(34% 80% at 84% 10%, var(--ml-3), transparent 70%),
+    radial-gradient(30% 70% at 100% 60%, var(--ml-4), transparent 70%),
+    var(--ml-2);
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 0 15%);
+}
+@media (max-width: 959px) {
+  [data-mw-ds="malha"] .ds-motif--hero { clip-path: polygon(0 0, 100% 0, 100% 15%, 0 9%); }
+}
+
+[data-mw-ds="malha"] .ds-rule {
+  height: 2px;
+  border: 0;
+  background: linear-gradient(90deg, var(--ml-5), var(--ml-1) 25%, var(--ml-2) 50%, var(--ml-3) 75%, var(--ml-4));
+}
+[data-mw-ds="malha"] :is(.ds-motif--cards, .ds-motif--band) { display: none; }
+
+/* Emphasis by weight: the thin display rises from 300 to 500 on the key word. */
+[data-mw-ds="malha"] .ds-em { font-weight: 500; }

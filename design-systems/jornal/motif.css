@@ -1,0 +1,58 @@
+/* Jornal: signature motif. Newsprint grain on the whole page; in the hero, the
+   front-page furniture: a 1 px column rule between text and picture and a
+   halftone screen behind the picture, as a printed photo; every box opens with
+   a 3 px ink rule; sections are divided by a thick-thin rule. */
+
+/* Newsprint: coarser and denser than magazine paper. */
+[data-mw-ds="jornal"] .ds-page::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.8 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: .1;
+}
+
+/* Hero (the section that holds the display title): aligned to the container. */
+[data-mw-ds="jornal"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+  inset: 0 max(var(--ds-space-gutter), calc((100% - var(--ds-space-container)) / 2));
+}
+@media (min-width: 960px) {
+  /* Column rule in the middle of the gutter between text and picture. */
+  [data-mw-ds="jornal"] :has(> .ds-motif):has(.ds-display) > .ds-motif {
+    background-image: linear-gradient(var(--ds-text), var(--ds-text));
+    background-size: 1px 78%;
+    background-position: 50% 52%;
+    background-repeat: no-repeat;
+  }
+  /* Halftone screen behind the picture: ink dots on a 6 px grid, fading out at the edges. */
+  [data-mw-ds="jornal"] :has(> .ds-motif):has(.ds-display) > .ds-motif::after {
+    content: "";
+    position: absolute;
+    inset: 8% 0 6% calc(50% + 36px);
+    background-image: radial-gradient(circle at center, rgb(var(--ds-text-rgb) / .3) 1.3px, transparent 1.75px);
+    background-size: 6px 6px;
+    -webkit-mask-image: radial-gradient(ellipse 62% 58% at 60% 50%, #000 45%, transparent 100%);
+    mask-image: radial-gradient(ellipse 62% 58% at 60% 50%, #000 45%, transparent 100%);
+  }
+}
+
+/* The box: a 3 px ink rule across the top, over the paper edge. */
+[data-mw-ds="jornal"] .ds-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto -1px;
+  height: 3px;
+  background: var(--ds-text);
+  pointer-events: none;
+}
+
+/* Thick-thin rule between sections. */
+[data-mw-ds="jornal"] .ds-rule {
+  height: 6px;
+  border-top: 3px solid var(--ds-text);
+  border-bottom: 1px solid var(--ds-text);
+}
+
+/* The closing band (ink): a reversed box, a paper hairline inside its edges. */
+[data-mw-ds="jornal"] :has(> .ds-motif):not(:has(.ds-display, .ds-card)) > .ds-motif {
+  inset: 18px max(var(--ds-space-gutter), calc((100% - var(--ds-space-container)) / 2));
+  border-block: 1px solid rgb(var(--ds-on-accent-rgb) / .45);
+}

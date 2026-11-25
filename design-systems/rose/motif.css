@@ -1,0 +1,86 @@
+/* Rosé: signature motif. Candlelight: a halo of rose and amber pools behind
+   the hero's visual among out-of-focus discs of light, and breathes slowly; the page darkens towards its edges as
+   a room lit by one flame; every card catches the light on its upper rim; the
+   divider is a rose hairline that glows at its centre. No text, no network. */
+
+/* Sections with a motif: a low halo in the section's own ink. */
+[data-mw-ds="rose"] .ds-motif {
+  background: radial-gradient(ellipse 42% 60% at 80% 40%, color-mix(in srgb, currentColor 9%, transparent), transparent 70%);
+}
+
+/* Hero: candlelight bokeh (soft discs of rose, amber and iris, brighter at the
+   rim) on the right, the flame's halo behind the visual (amber core, rose
+   body) and its reflection, much fainter, behind the title. */
+[data-mw-ds="rose"] .ds-motif.ds-motif--hero {
+  background:
+    radial-gradient(circle 38px at 62% 16%, rgb(var(--ds-accent-rgb) / 0.13) 0 88%, rgb(var(--ds-accent-rgb) / 0.23) 95%, transparent 100%),
+    radial-gradient(circle 22px at 88% 11%, rgb(var(--ds-data-2-rgb) / 0.12) 0 88%, rgb(var(--ds-data-2-rgb) / 0.21) 95%, transparent 100%),
+    radial-gradient(circle 46px at 94% 40%, rgb(var(--ds-accent-rgb) / 0.10) 0 88%, rgb(var(--ds-accent-rgb) / 0.19) 95%, transparent 100%),
+    radial-gradient(circle 28px at 57% 80%, rgb(var(--ds-data-4-rgb) / 0.13) 0 88%, rgb(var(--ds-data-4-rgb) / 0.23) 95%, transparent 100%),
+    radial-gradient(circle 34px at 85% 88%, rgb(var(--ds-data-2-rgb) / 0.10) 0 88%, rgb(var(--ds-data-2-rgb) / 0.19) 95%, transparent 100%),
+    radial-gradient(circle 14px at 71% 6%, rgb(var(--ds-accent-rgb) / 0.16) 0 88%, rgb(var(--ds-accent-rgb) / 0.28) 95%, transparent 100%),
+    radial-gradient(circle 18px at 98% 72%, rgb(var(--ds-data-4-rgb) / 0.13) 0 88%, rgb(var(--ds-data-4-rgb) / 0.23) 95%, transparent 100%),
+    radial-gradient(ellipse 16% 22% at 72% 50%, rgb(var(--ds-data-2-rgb) / .22), transparent 70%),
+    radial-gradient(ellipse 34% 52% at 72% 52%, rgb(var(--ds-accent-rgb) / .30), rgb(var(--ds-accent-rgb) / .10) 50%, transparent 74%),
+    radial-gradient(ellipse 40% 36% at 28% 28%, rgb(var(--ds-accent-rgb) / .09), transparent 72%);
+}
+[data-mw-ds="rose"][data-mw-mode="light"] .ds-motif.ds-motif--hero {
+  background:
+    radial-gradient(circle 38px at 62% 16%, rgb(var(--ds-accent-rgb) / 0.10) 0 88%, rgb(var(--ds-accent-rgb) / 0.18) 95%, transparent 100%),
+    radial-gradient(circle 22px at 88% 11%, rgb(var(--ds-data-2-rgb) / 0.09) 0 88%, rgb(var(--ds-data-2-rgb) / 0.16) 95%, transparent 100%),
+    radial-gradient(circle 46px at 94% 40%, rgb(var(--ds-accent-rgb) / 0.08) 0 88%, rgb(var(--ds-accent-rgb) / 0.14) 95%, transparent 100%),
+    radial-gradient(circle 28px at 57% 80%, rgb(var(--ds-data-4-rgb) / 0.10) 0 88%, rgb(var(--ds-data-4-rgb) / 0.18) 95%, transparent 100%),
+    radial-gradient(circle 34px at 85% 88%, rgb(var(--ds-data-2-rgb) / 0.08) 0 88%, rgb(var(--ds-data-2-rgb) / 0.14) 95%, transparent 100%),
+    radial-gradient(circle 14px at 71% 6%, rgb(var(--ds-accent-rgb) / 0.12) 0 88%, rgb(var(--ds-accent-rgb) / 0.22) 95%, transparent 100%),
+    radial-gradient(circle 18px at 98% 72%, rgb(var(--ds-data-4-rgb) / 0.10) 0 88%, rgb(var(--ds-data-4-rgb) / 0.18) 95%, transparent 100%),
+    radial-gradient(ellipse 16% 22% at 72% 50%, rgb(var(--ds-data-2-rgb) / .14), transparent 70%),
+    radial-gradient(ellipse 34% 52% at 72% 52%, rgb(var(--ds-accent-rgb) / .16), rgb(var(--ds-accent-rgb) / .05) 50%, transparent 74%);
+}
+@media (max-width: 959px) {
+  /* One column: the flame sits behind the visual, below the copy. */
+  [data-mw-ds="rose"] .ds-motif.ds-motif--hero,
+  [data-mw-ds="rose"][data-mw-mode="light"] .ds-motif.ds-motif--hero {
+    background:
+      radial-gradient(circle 110px at 62% calc(100% - 300px), rgb(var(--ds-data-2-rgb) / .16), transparent 70%),
+      radial-gradient(circle 300px at 62% calc(100% - 300px), rgb(var(--ds-accent-rgb) / .22), rgb(var(--ds-accent-rgb) / .07) 50%, transparent 74%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Three slow breaths of the flame (4.8 s in all), then it rests at full light. */
+  [data-mw-ds="rose"] .ds-motif.ds-motif--hero { animation: rs-flame 1.6s ease-in-out 3 both; }
+  @keyframes rs-flame { 0%, 100% { opacity: 1; } 50% { opacity: .78; } }
+}
+
+/* Page: the room darkens towards the edges (light mode: a faint warm edge). */
+[data-mw-ds="rose"] .ds-page::before {
+  background: radial-gradient(ellipse 85% 75% at 50% 40%, transparent 55%, rgb(12 10 24 / .42) 100%);
+}
+[data-mw-ds="rose"][data-mw-mode="light"] .ds-page::before {
+  background: radial-gradient(ellipse 85% 75% at 50% 40%, transparent 60%, rgb(var(--ds-accent-rgb) / .06) 100%);
+}
+
+/* Cards: candlelight on the upper rim, rose at the centre, gone at the ends. */
+[data-mw-ds="rose"] .ds-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--ds-accent), transparent);
+  box-shadow: 0 0 14px 1px rgb(var(--ds-accent-rgb) / .45);
+}
+
+/* Rule: a rose hairline with a glowing centre. */
+[data-mw-ds="rose"] .ds-rule {
+  width: min(100% - 2 * var(--ds-space-gutter), 420px);
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--ds-accent), transparent);
+  box-shadow: 0 0 18px 1px rgb(var(--ds-accent-rgb) / .35);
+}
+
+/* Emphasis: the glowing word in Spectral italic. */
+[data-mw-ds="rose"] .ds-em { font-style: italic; }
